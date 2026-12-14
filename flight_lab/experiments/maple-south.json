@@ -1,0 +1,32 @@
+{
+  "pack": "maple-crossing",
+  "variants": [
+    "v1",
+    "v2"
+  ],
+  "variant": "v1",
+  "seeds": [
+    42
+  ],
+  "profile": "f450-v1",
+  "strategy": "all",
+  "start": [
+    0,
+    0
+  ],
+  "heading": 180,
+  "altitude": 18,
+  "tilt": 55,
+  "bounds": [
+    0,
+    0,
+    2,
+    2
+  ],
+  "budget_s": 90,
+  "overlap": 0.35,
+  "confidence": 0.75,
+  "confirmations": 2,
+  "iterations": 48,
+  "depth": 3
+}

@@ -1,0 +1,117 @@
+{
+  "version": "1.0",
+  "locked_utc": "2026-12-14T21:18:02.473228+00:00",
+  "timing": {
+    "sample_s": 1,
+    "delay_s": 0.25,
+    "confidence": 0.75,
+    "confirmations": 2
+  },
+  "model": {
+    "sha256": "2c6605dca4efbce148ffa76c7a3346a2ae262697a4e26469ea7d251c6dac7b7b",
+    "source_sha256": "f1dfdb4f35c2a2a7bdcc9ca2c5330a8f7527e268ee2eed4559dbc42aa903dd56",
+    "labels": [
+      "collapsed_building",
+      "fire",
+      "flooded_areas",
+      "normal",
+      "traffic_incident"
+    ],
+    "preprocessing": {
+      "color": "RGB",
+      "resize": "short edge 224, bilinear",
+      "crop": "center 224 x 224",
+      "layout": "NCHW float32",
+      "scale": "1/255",
+      "mean": [
+        0,
+        0,
+        0
+      ],
+      "std": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "protocol": "# Blind review and scoring protocol v1\n\nReview every flight in the frozen manifest before revealing model output. Include the entire encoded duration of each clip. No clip substitutions or exclusions after freezing. Clip time starts at the first decoded presentation timestamp (PTS) of the excerpt. Conversion to 24 frames per second preserves playback speed. The time base is seconds and frame i has time i/24. Do not infer visibility from labels or scores.\n\nA human reviews each anonymous video at full frame and in its RGB 224 × 224 model crop. Mark inclusive start and end frames of each continuous interval with clear water over normally dry land, infrastructure, or roadways. Ordinary river surfaces, reflections and damp pavement alone do not qualify. When evidence is ambiguous, wait for the first unambiguous frame. Review original and crop independently. Check “never” separately for each that never qualifies. Record every interval, including those starting at frame zero. Submit all flights in one immutable review before opening predictions.\n\nTake A and B as the first original and crop interval starts. Deliver scores 0.25 s after each 1 s sample, starting at 0. A score arriving after the end is undelivered. Two consecutive delivered top scores for the same emergency class, each at least 0.75, generate one alert per uninterrupted episode. A normal, invalid, or subthreshold sample resets the streak. A different emergency starts a new streak. Reset between clips.\n\nUse the original evaluator convention for correctness. C is the first confirmed flood alert's delivery time on a flood flight whose confirming capture falls inside a human-marked original visibility interval. A correct alert need not fall inside a crop interval. Preserve early, wrong-class, and other false alerts, and negative or unexpected event orderings. Every alert on a normal flight counts as false. Do not discard misses or replace missing times with zero. Report B−A, C−B and C−A when defined. Report all flood flights, correct alert episodes, flights with a correct alert and misses, including whether the crop ever shows the flood. Divide normal false alerts by the sum of normal video durations in minutes. Report processing time and browser presentation latency independently of PTS. No reruns with tuned settings.\n\nDemo imagery and Maple Crossing are excluded from this study. Site separation and capture dates support independence. Missing original event metadata precludes proof that a landscape never appeared elsewhere. A matched ordinary river control can differ in location, lighting or scale. This small experiment cannot establish a population accuracy rate.\n",
+  "demo_manifest_sha256": "e8f9577119b0ec7f80ec2626c4ecafcbf6fcc9daabdb257ee652e668efdede90",
+  "clips": [
+    {
+      "id": "a",
+      "label": "normal",
+      "title": "Monongahela River navigation lock",
+      "event": "Routine aerial survey of the new lock chamber",
+      "location": "John P. Murtha Locks and Dam, Monessen, Pennsylvania, USA",
+      "date": "2024-12-10",
+      "flight": "DVIDS 946245 · VIRIN 241210-O-TI382-9309 · opening continuous shot, 0–60 s",
+      "source": "https://www.dvidshub.net/video/946245/b-roll-drone-footage-john-p-murtha-locks-and-dam",
+      "author": "Michel Sauret and the GIS Team, U.S. Army Corps of Engineers Pittsburgh District, via DVIDS",
+      "license": "Public domain (U.S. federal work, per DVIDS)",
+      "license_url": "https://www.dvidshub.net/about/copyright",
+      "description": "Daylight drone view across river infrastructure, turbulent water and dry banks under ordinary operating conditions. The appearance of U.S. Department of Defense (DoD) visual information does not imply or constitute DoD endorsement.",
+      "source_title": "B-Roll: Drone footage of John P. Murtha Locks and Dam",
+      "source_origin": "https://www.dvidshub.net/video/946245.m3u8",
+      "download_url": "https://d34w7g4gy10iej.cloudfront.net/video/2412/DOD_110725443/DOD_110725443-960x540-1918k-hls_4.m3u8",
+      "changes": "Silent first 60 seconds of the DVIDS 960 × 540 HLS stream, encoded at 24 fps. Original hash applies to all ten unmodified transport stream segments concatenated in playlist order.",
+      "original_sha256": "a869fa5468319555ef5a46abc06e6853ec276eee10e2b9f279be3f9b4c43d500",
+      "sha256": "63e906f518f0f485e688c5bdf38b58ee263415e53aabdad1f965834cef10c264",
+      "duration_s": 60.0,
+      "source_offset_s": 0,
+      "ffmpeg_version": "9.0.2",
+      "selection": "First uninterrupted 60 s of this drone shot. A waterway control matched for duration, daylight, drone viewpoint, water and built infrastructure. Different river, site, pilot and recording conditions.",
+      "independence": "The DVIDS capture date follows AIDER v1 (10 June 2020, https://doi.org/10.5281/zenodo.3888300). The project mirror audit matched all 6,433 source image filenames and hashes, covering both AIDER splits. The flight was reserved for blind evaluation and is separate from the Oregon bridge demo. Neither the DVIDS ID nor the facility appears in the checked project source and event manifests. Earlier imagery of the same location cannot be ruled out.",
+      "acquisition": "(set -e; url='https://d34w7g4gy10iej.cloudfront.net/video/2412/DOD_110725443/DOD_110725443-960x540-1918k-hls_4.m3u8'; curl -fLsS \"$url\" -o murtha.m3u8; grep '^DOD_' murtha.m3u8 | while IFS= read -r file; do curl -fLsS \"${url%/*}/$file\"; done > heldout-murtha.ts; ffmpeg -hide_banner -loglevel error -i heldout-murtha.ts -map 0:v:0 -an -map_metadata -1 -vf 'trim=start=0,setpts=PTS-STARTPTS,fps=24,scale=960:-2:flags=lanczos,setsar=1' -t 60 -c:v libx264 -threads:v 4 -preset medium -crf 20 -pix_fmt yuv420p -g 24 -keyint_min 24 -sc_threshold 0 -movflags +faststart a.mp4)",
+      "width": 960,
+      "height": 540,
+      "frames": 1440,
+      "fps": 24,
+      "crop_fraction": [
+        0.2185929648241206,
+        0.0,
+        0.5628140703517588,
+        1.0
+      ]
+    },
+    {
+      "id": "b",
+      "label": "flooded_areas",
+      "title": "Minnesota River flood approach",
+      "event": "June 2024 Minnesota River flood",
+      "location": "Minnesota Highway 41 crossing, Chaska, Minnesota, USA",
+      "date": "2024-06-30",
+      "flight": "Skye Kiefer · xYFWHekXPKA · continuous approach, 36–96 s",
+      "source": "https://commons.wikimedia.org/wiki/File:Minnesota_River_Flooding_6-30-2024_Drone_Footage_Hwy_41.webm",
+      "author": "Skye Kiefer",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "description": "The drone follows a highway from the wooded river crossing into the floodplain. The original creator explicitly allows reuse and the Commons record identifies the license as CC BY 3.0.",
+      "source_title": "Minnesota River Flooding 6/30/2024 Drone Footage Hwy 41",
+      "source_origin": "https://www.youtube.com/watch?v=xYFWHekXPKA",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3b/Minnesota_River_Flooding_6-30-2024_Drone_Footage_Hwy_41.webm/Minnesota_River_Flooding_6-30-2024_Drone_Footage_Hwy_41.webm.1080p.vp9.webm",
+      "changes": "Silent 60-second excerpt of the Wikimedia Commons 1080p VP9 transcode, scaled to 960 × 540 and encoded at 24 fps. Original hash refers to the full downloaded 1080p source.",
+      "duration_s": 60.0,
+      "source_offset_s": 36,
+      "ffmpeg_version": "9.0.2",
+      "selection": "First full minute from an integer timestamp following the opening shot transition. The two recordings share daylight, drone viewpoint, river and human-built infrastructure. Weather, site, camera and pilot were not experimentally controlled.",
+      "independence": "This flood occurred four years after AIDER v1 (10 June 2020, https://doi.org/10.5281/zenodo.3888300). The project mirror audit matched all 6,433 source image filenames and hashes, covering both AIDER splits. Reserved solely for blind evaluation, this flight is a different event, source and country from the Iran flood demonstration. Neither this video ID nor this event appears in the checked project source and event manifests. Earlier imagery of the same location cannot be ruled out.",
+      "event_source": "https://chaskamn.gov/m/newsflash/Archive/Item/575?arcId=1138",
+      "original_wikimedia_sha1": "586d3911aae17fd66d6dac7f9754db095980eb32",
+      "transcode_sha1": "e2e2a11c89e703bb4eaae58b77b11d43719e57d0",
+      "acquisition": "curl -fLsS 'https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3b/Minnesota_River_Flooding_6-30-2024_Drone_Footage_Hwy_41.webm/Minnesota_River_Flooding_6-30-2024_Drone_Footage_Hwy_41.webm.1080p.vp9.webm' -o heldout-mn.webm && ffmpeg -hide_banner -loglevel error -i heldout-mn.webm -map 0:v:0 -an -map_metadata -1 -vf 'trim=start=36,setpts=PTS-STARTPTS,fps=24,scale=960:-2:flags=lanczos,setsar=1' -t 60 -c:v libx264 -threads:v 4 -preset medium -crf 20 -pix_fmt yuv420p -g 24 -keyint_min 24 -sc_threshold 0 -movflags +faststart b.mp4",
+      "sha256": "c6cf72cc2130143615aec6aa3b1d37b59b33b39784b2e0e9b96a5c50323752b9",
+      "original_sha256": "a26ee323696844fab86a0a0eb3c3a8887397290879edc91c4f94eda2d7e20279",
+      "width": 960,
+      "height": 540,
+      "frames": 1440,
+      "fps": 24,
+      "crop_fraction": [
+        0.2185929648241206,
+        0.0,
+        0.5628140703517588,
+        1.0
+      ]
+    }
+  ]
+}

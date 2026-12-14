@@ -1,0 +1,16 @@
+.DS_Store
+.env*
+.venv*/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[co]
+*.pt
+*.onnx
+*.zip
+*.mp4
+*.webm
+assets/
+build/
+exports/
+test-results/

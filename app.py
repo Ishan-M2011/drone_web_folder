@@ -1,34 +1,200 @@
-import cv2
-import socketio
-import base64
-import numpy as np
-from ultralytics import YOLO
+"""AIDER Flight Lab. No upload, desktop display, local camera or third-party stream."""
 
-# Connect to your Render server
-sio = socketio.Client()
-sio.connect("https://drone-stream-server.onrender.com")
+import io
+from typing import Literal
+from urllib.parse import urlsplit
+from functools import lru_cache
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, Response, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, ConfigDict, Field
+from flight_lab.core import (
+    ASSETS,
+    BUILD,
+    ROOT,
+    LABELS,
+    ARCHIVES,
+    pack,
+    model,
+    read,
+    digest,
+)
+from flight_lab.media import source, capture
+from flight_lab.routes import archive, compare
+from flight_lab.study import Submission, frozen, evaluate
+from flight_lab.model import sha256_file
 
-# Load the AI model
-model = YOLO("yolov8n.pt")
+app = FastAPI(title="AIDER Flight Lab", docs_url=None, redoc_url=None, openapi_url=None)
+app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
+library = read(ROOT / "protocols" / "library.json")
+study, protocol_id = frozen()
+videos = {c["id"]: c for c in library + study["clips"]}
+ready = read(BUILD / "ready.json")
+if ready["study"] != protocol_id or ready["assets"] != digest(
+    (ROOT / "protocols" / "assets.json").read_bytes()
+):
+    raise RuntimeError("Run python -m tools.build for these assets")
+model()
+pack()
 
-@sio.on('video_frame') # The event the Pi is sending to
-def on_frame(data):
-    # 1. Decode the raw frame from the drone
-    nparr = np.frombuffer(base64.b64decode(data['image']), np.uint8)
-    frame = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
 
-    # 2. Run AI and get the crisp boxes
-    results = model(frame)
-    annotated_frame = results[0].plot()
+@app.middleware("http")
+async def security(request: Request, call_next):
+    if request.method == "POST":
+        origin = request.headers.get("origin")
+        if origin and (
+            urlsplit(origin).scheme not in {"https", "http"}
+            or urlsplit(origin).netloc.lower()
+            != request.headers.get("host", "").lower()
+        ):
+            return Response(status_code=403)
+        if int(request.headers.get("content-length", "0")) > 100000:
+            return Response(status_code=413)
+    r = await call_next(request)
+    r.headers["Content-Security-Policy"] = (
+        "default-src 'self'; object-src 'none'; frame-ancestors 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self'; base-uri 'self'"
+    )
+    r.headers["X-Content-Type-Options"] = "nosniff"
+    r.headers["Referrer-Policy"] = "no-referrer"
+    return r
 
-    # 3. Show it on your laptop screen (the "perfect window" you wanted)
-    cv2.imshow("Remote AI Mission Control", annotated_frame)
-    cv2.waitKey(1)
 
-    # 4. Send the finished frame back to the website
-    _, buffer = cv2.imencode('.jpg', annotated_frame, [cv2.IMWRITE_JPEG_QUALITY, 50])
-    b64_frame = base64.b64encode(buffer).decode('utf-8')
-    sio.emit('processed_feed', {'image': b64_frame})
+@app.get("/")
+def home():
+    return FileResponse(ROOT / "static" / "index.html")
 
-print("Brain active. Waiting for drone feed...")
-sio.wait()
+
+@app.get("/healthz")
+def health():
+    ok = all(source(k, k not in LABELS).is_file() for k in videos) and all(
+        (BUILD / k / "trace.json").is_file() for k in LABELS
+    )
+    return JSONResponse(
+        {"ready": ok, "videos": len(library), "views": len(pack().files)},
+        status_code=200 if ok else 503,
+    )
+
+
+@app.get("/api/library")
+def catalog():
+    return {"clips": library, "model": model().info}
+
+
+@app.get("/api/demo/{key}")
+def demo(key: str):
+    if key not in LABELS:
+        raise HTTPException(404)
+    return FileResponse(BUILD / key / "trace.json")
+
+
+@app.get("/media/{key}.mp4")
+def movie(key: str):
+    if key not in videos:
+        raise HTTPException(404)
+    return FileResponse(source(key, key not in LABELS), media_type="video/mp4")
+
+
+@app.get("/poster/{key}.jpg")
+def poster(key: str):
+    if key not in LABELS:
+        raise HTTPException(404)
+    return FileResponse(BUILD / key / "poster.jpg")
+
+
+@lru_cache(maxsize=18)
+def decoded(key, index, kind):
+    rgb, crop = capture(source(key, key not in LABELS), index)
+    b = io.BytesIO()
+    (crop if kind == "crop" else rgb).save(b, format="PNG", compress_level=2)
+    return b.getvalue()
+
+
+@app.get("/frames/{key}/{index}/{kind}.png")
+def still(key: str, index: int, kind: Literal["full", "crop"]):
+    if key not in videos or not 0 <= index < videos[key]["frames"]:
+        raise HTTPException(404)
+    if key in LABELS and kind == "crop" and (BUILD / key / f"{index}.png").is_file():
+        return FileResponse(BUILD / key / f"{index}.png")
+    return Response(decoded(key, index, kind), media_type="image/png")
+
+
+@app.get("/api/study")
+def review():
+    return dict(
+        protocol_sha256=protocol_id,
+        clips=[
+            {
+                k: c[k]
+                for k in [
+                    "id",
+                    "duration_s",
+                    "frames",
+                    "fps",
+                    "width",
+                    "height",
+                    "crop_fraction",
+                ]
+            }
+            for c in study["clips"]
+        ],
+    )
+
+
+@app.post("/api/study/score")
+def score(sub: Submission):
+    try:
+        return evaluate(sub)
+    except ValueError as error:
+        raise HTTPException(422, str(error)) from error
+
+
+@app.get("/api/baseline")
+def saved(heading: int = 180, variant: Literal["v1", "v2"] = "v1"):
+    if (heading, variant) not in ARCHIVES:
+        raise HTTPException(404)
+    return archive(heading, variant)
+
+
+class RequestComparison(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    heading: Literal[0, 90, 180, 270]
+    variant: Literal["v1", "v2"]
+    x: int = Field(ge=0, le=2)
+    y: int = Field(ge=0, le=2)
+
+
+@app.post("/api/compare")
+def run(options: RequestComparison):
+    return compare(**options.model_dump())
+
+
+@app.get("/api/frame/maple-crossing/{key}")
+def frame(key: str, sha256: str | None = None):
+    p = pack().files.get(key)
+    if not p:
+        raise HTTPException(404)
+    if sha256 and sha256_file(p) != sha256:
+        raise HTTPException(409)
+    return FileResponse(p)
+
+
+@app.get("/maple/{key}.png")
+def crop(key: str):
+    if key not in pack().files:
+        raise HTTPException(404)
+    return FileResponse(BUILD / "maple" / f"{key}.png")
+
+
+@app.get("/map.jpg")
+def map_image():
+    return FileResponse(ASSETS / "pack" / "map.jpg")
+
+
+@app.get("/api/checks")
+def checks():
+    return FileResponse(BUILD / "verification" / "baseline.json")
+
+
+@app.get("/api/protocol")
+def attribution():
+    return study
