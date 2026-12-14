@@ -2,16 +2,18 @@
 
 **Environmentally Adaptive Emergency Search UAV** compares two questions. When does a classifier recognize an emergency along a recorded pilot’s path? How does changing a route change visibility and alert timing in a simulated environment?
 
+[Verification report](VERIFICATION.md) · [Experiment exports (private ZIP)](https://github.com/Ishan-M2011/safety_drone_model/releases/download/flight-lab-assets-v1/aider-experiment-exports-v1.zip) · [Build and start](#clean-build)
+
 ## Visitor guide
 
-- **Flight library** opens a real flood flight. Choose any of five recordings and press Play. Select the crop to compare the confirming input with its exact source frame. Use the timeline, replay, crop guide, and alert history to inspect the evidence. The known scene and the winning class are independent.
+- **Flight library** opens a real flood flight. Choose any of five recordings and press Play. Select the crop to compare the sampled input with its exact source frame. Use the timeline, replay, crop guide, and alert history to inspect the evidence. The known scene and the winning class are independent.
 - **Route simulator** opens the saved south-facing experiment. Choose a start, heading and flood or wet-pavement control. **Run all three** executes the policies under the same settings. Switch routes on the shared clock, select a capture or delivery, and export JSON for the complete run or CSV for the observation table. Saved baseline is available at (0, 0) facing north or south.
 - **Blind review** reserves two flights for a human reviewer. Complete the [review instructions](#blind-study) before reading the study manifest or looking at the source credits. The site does not require uploads.
 - **Methods** explains the hypotheses, limitations and [historical evidence](EVIDENCE.md).
 
 ## Clean build
 
-Use CPython 3.13.5. The server needs the [private asset release](https://github.com/Ishan-M2011/safety_drone_model/releases/tag/flight-lab-assets-v1) in the reference repository. Its 98,380,374-byte ZIP contains the verified CPU export, the complete 72-view pack, four original logs, and seven licensed excerpts. No model, footage, checkpoints, credentials or generated results are committed. Visitors need only a browser with H.264 playback.
+Use CPython 3.13.5. The build needs the [private asset release](https://github.com/Ishan-M2011/safety_drone_model/releases/tag/flight-lab-assets-v1) in the reference repository. Its 98,380,374-byte `flight-lab-v1.zip` contains the verified CPU export, the complete 72-view pack, four original logs, and seven licensed excerpts. No model, footage, checkpoints, credentials or generated results are committed. Visitors need only a browser with H.264 playback.
 
 Give the build a short-lived read-only GitHub token for the reference repository, with Contents read access, via the `AIDER_ASSET_TOKEN` environment variable. Alternatively download `flight-lab-v1.zip` from the release and set `AIDER_BUNDLE` to its absolute path. An existing, unpacked `AIDER_ASSETS` directory is supported too. Keep secrets outside the checkout.
 
@@ -51,7 +53,7 @@ Run the last command with the application running and Google Chrome installed. I
 
 ## Blind study
 
-Use [Blind review](http://127.0.0.1:8841/#review). Review each complete flight. In the original and in the crop independently, mark first and last visible frames for every interval of clear inundation of normally dry ground. Pause for the exact decoded pair, step by one frame, use **Through end** for a continuing interval or **Never visible** for none. Check the declaration and choose **Lock marks & score** only when all four judgments are final. Save both the marks and results. Review state is local to this browser and origin. The reviewer must independently attest to a blind review.
+Use [Blind review](http://127.0.0.1:8841/#review). Review each complete flight. In the original and in the crop independently, mark first and last visible frames for every interval of clear inundation of normally dry ground. Pause for the exact decoded pair, step by one frame, use **Through end** for a continuing interval or **Never visible** for none. Check the declaration and choose **Lock marks & score** only when all four judgments are final. Select **Save marks** and **Export results** to download `blind-review.json` and `study-results.json`. Review state is local to this browser and origin. The reviewer must independently attest to a blind review.
 
 The [protocol](protocols/scoring.md) defines A, B, C, missing values, exposure and correctness. The [locked manifest](protocols/study.json) contains event identities, author credits, independence checks and hashes. The files predate any study scoring. Missing human annotations leave all outcomes pending. To reproduce a submitted review locally, use `python -m flight_lab.study blind-review.json study-results.json`.
 
