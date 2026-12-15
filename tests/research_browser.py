@@ -28,7 +28,9 @@ def run(base, out, smoke):
             channel="chrome", headless=True, args=["--disable-gpu"]
         )
         page = browser.new_page()
-        page.set_default_timeout(30000)
+        page.set_default_timeout(60_000 if smoke else 30_000)
+        if smoke:
+            page.set_default_navigation_timeout(120_000)
         problems = []
         page.on("pageerror", lambda err: problems.append(str(err)))
         page.on(
@@ -41,7 +43,10 @@ def run(base, out, smoke):
 
         def go(k, sel=None):
             page.goto(base + "/#" + k, wait_until="domcontentloaded")
-            expect(loc(sel or PAGES[k]).first).to_be_visible()
+            # Render can exceed Playwright's five-second assertion default.
+            expect(loc(sel or PAGES[k]).first).to_be_visible(
+                timeout=60_000 if smoke else 5_000
+            )
 
         for w in [1320, 390] if not smoke else [1320]:
             page.set_viewport_size({"width": w, "height": 890})

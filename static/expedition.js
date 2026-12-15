@@ -293,7 +293,10 @@ export async function sim(scope, compare, id) {
     cancel();
     $('#stage').innerHTML = '';
     $('#go').disabled = true;
-    $('#simStatus').textContent = 'Running the matched simulation on CPU…';
+    $('#simStatus').textContent =
+      args.mode === 'ai'
+        ? 'Analyzing the simulated camera views on CPU… This can take 30 seconds or more. Your flight budget stays unchanged.'
+        : 'Calculating routes and camera views… The flight clock starts at zero when the run is ready.';
     try {
       const run = await api('/api/v2/run', args);
       if (!scope.active() || gen !== generation) return;
