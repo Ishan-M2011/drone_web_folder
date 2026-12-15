@@ -169,7 +169,13 @@ def assess(record, rows, *, refs=None):
             b - a for i, (a, b) in enumerate(zip(ref["pts"], ends)) if i not in occupied
         )
     else:
-        normal_s = max(0, record["duration_s"] - len(occupied) / fps)
+        normal_s = (
+            max(
+                0,
+                record.get("frames", round(record["duration_s"] * fps)) - len(occupied),
+            )
+            / fps
+        )
     false = sum(a["status"] == "false" and a["normal"] for a in alerts)
     return dict(
         reviewed=True,

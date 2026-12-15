@@ -1,48 +1,25 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>AIDER Flight Lab · Emergency search UAV</title>
-    <link rel="icon" href="/static/mark.svg" />
-    <link rel="stylesheet" href="/static/lab.css" />
-    <link rel="stylesheet" href="/static/research.css" />
-    <script type="module" src="/static/lab.js"></script>
-  </head>
-  <body>
-    <header class="mast">
-      <div class="wrap">
-        <a href="#overview" class="brand"
-          ><img src="/static/mark.svg" width="35" height="35" alt="" /><strong>AIDER</strong> Flight
-          Lab</a
-        >
-        <nav aria-label="Research">
-          <a href="#overview">Overview</a><a href="#flight">Simulator</a
-          ><a href="#compare">Compare</a><a href="#patrol">Patrol</a><a href="#lab">AI lab</a
-          ><a href="#prototype">Prototype</a><a href="#dashboard">Results</a>
-        </nav>
-        <span class="system"><i></i> CPU &nbsp;/&nbsp; SIM</span>
-      </div>
-    </header>
-    <div class="subnav">
-      <div class="wrap">
-        <span>Environmentally Adaptive Emergency Search UAV</span>
-        <nav aria-label="Evidence and tools">
-          <a href="#library">Flight library</a><a href="#simulator">Maple 3×3</a
-          ><a href="#review">Blind review</a><a href="#methods">Methods</a
-          ><a href="#tools">Exports</a>
-        </nav>
-      </div>
-    </div>
-    <main class="wrap" id="main"><p class="waiting">Loading the research lab…</p></main>
-    <dialog>
-      <form method="dialog"><button class="icon" aria-label="Close">×</button></form>
-      <article></article>
-    </dialog>
-    <footer class="wrap">
-      <span>Stationary prototype · Simulated alerts only</span
-      ><a href="#methods">Experiment notes &amp; credits ↗</a>
-    </footer>
-    <noscript>Enable JavaScript to play a flight.</noscript>
-  </body>
-</html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10263b">
+<title>AIDER Flight Lab · Live AI Patrol</title>
+<link rel="icon" href="/static/mark.svg">
+<link rel="stylesheet" href="/static/console.css">
+<script type="module" src="/static/console.js"></script>
+</head>
+<body>
+<header class="mast"><div class="shell bar">
+  <a class="brand" href="/"><svg viewBox="0 0 44 44" aria-hidden="true"><path fill="#50e0bc" d="M22 1 43 39 22 29 1 39Z"/><path fill="#10263b" d="M22 12 32 31 22 25 12 31Z"/><path fill="#50e0bc" d="m22 33 6 3-6 7-6-7Z"/></svg>AIDER <span>Flight Lab</span></a>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Primary">
+    <a href="#live">Live AI Patrol</a><a href="#search">Autonomous Search</a><a href="#strategies">Compare Algorithms</a><a href="#research">Research Results</a><a href="#physical">Physical Prototype</a><a href="#methodology">Methodology</a>
+  </nav>
+  <span class="health"><i></i><span id="health">Connecting</span></span>
+</div></header>
+<main class="shell" id="app"><p class="loading">Verifying flight data…</p></main>
+<footer class="shell"><span>Environmentally Adaptive Emergency Search UAV</span><a href="/archive#overview">Research archive ↗</a></footer>
+<dialog id="panel"><div class="dialog-top"><h2></h2><button class="icon" aria-label="Close">×</button></div><article></article></dialog>
+<noscript>JavaScript is required for flight playback.</noscript>
+</body></html>
