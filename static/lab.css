@@ -696,6 +696,23 @@ dialog {
   color: var(--ink);
   padding: 30px;
 }
+dialog:has(.frameEvidence) {
+  width: min(1290px, 96%);
+}
+.frameEvidence .inspect {
+  grid-template-columns: minmax(0, 960px) minmax(0, 224px);
+}
+.frameEvidence .inspect figure:first-child img {
+  aspect-ratio: 16/9;
+}
+@media (max-width: 720px) {
+  .frameEvidence .inspect {
+    grid-template-columns: 1fr;
+  }
+  .frameEvidence .inspect figure + figure {
+    max-width: 224px;
+  }
+}
 dialog::backdrop {
   background: #0b2629a6;
 }
@@ -881,6 +898,7 @@ th {
 .insights p {
   margin: 10px 0;
 }
+.studyActions,
 .submit .actions {
   margin-top: 18px;
 }

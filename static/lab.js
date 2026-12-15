@@ -2,6 +2,7 @@ import { $, $$, main, header, credits, api, failure, download } from './ui.js';
 import { library } from './library.js';
 import { simulator } from './simulator.js';
 import { review } from './review.js';
+import { results } from './results.js';
 
 async function methods(scope, catalog) {
   const check = await api('/api/checks');
@@ -16,8 +17,8 @@ async function methods(scope, catalog) {
  <section class="paper"><h2>Recorded flights</h2>
  <p>The original pilot chose the route. The website decodes the distributed video using PyAV, samples at 0, 1, 2 seconds and so on, and stores a lossless crop and five precomputed probabilities per sample. The timeline uses video presentation time. The ground-truth scenario label never enters inference.</p>
  <p>Each score arrives 0.25 seconds after capture. This is a fixed simulated delay. CPU processing and page timings appear separately in the export. Two consecutive top predictions of the same emergency at or above 75% confirm one alert. A normal, invalid or below-threshold observation resets the count. A class change starts a new count.</p>
- <p>The clips have known scene labels. A demo alert is a prediction. Only the separate human review can establish visibility and timing on the reserved flights.</p>
- <a href="#library">Explore flights ↗</a></section>
+ <p>The clips have known scene labels. A demo alert is a prediction. The separate held-out experiment uses blinded AI visual review to measure visibility in the source and crop.</p>
+ <a href="#results">View the locked AI study results ↗</a><p>Open results only after finishing any independent review.</p></section>
  <section class="paper"><h2>Route choice</h2>
  <p>Fixed grid sweeps rows. Bayesian greedy updates a belief over cells using 1 − P(normal) and weighs likely coverage against travel time. MCTS uses the same belief and explores possible sequences with 48 iterations at depth three. All move with A* and see only the frames reached on their path.</p>
  <p>Each comparison fixes the 90 s budget, F450 profile, camera, seed 42, start, heading, environment and model. The minimum sample interval is 1 s at stationary waypoints. An alert is correct only when its confirming source view is visible and its top class matches the incident.</p>
@@ -66,7 +67,8 @@ async function methods(scope, catalog) {
     const p = await api('/api/protocol');
     if (scope.active())
       $('#sources').innerHTML =
-        p.clips.map(credits).join('') + '<button id="protocol" class="outline">Frozen manifest</button>';
+        p.clips.map(credits).join('') +
+        '<button id="protocol" class="outline">Frozen manifest</button>';
     if (scope.active()) $('#protocol').onclick = () => download('study.json', p);
   };
 }
@@ -87,6 +89,7 @@ async function route() {
   window.scrollTo(0, 0);
   try {
     if (section === 'review') return await review(scope, id);
+    if (section === 'results') return await results(scope);
     if (section === 'simulator') return await simulator(scope);
     const catalog = await api('/api/library');
     if (!scope.active()) return;

@@ -102,7 +102,7 @@ def clip(name, label=FLOOD, seconds=15):
 
 def review(**annotations):
     return study.Submission(
-        protocol_sha256=IDENTITY, reviewed_blind=True, annotations=annotations
+        protocol_sha256=IDENTITY, reviewed_blind=True, annotation_source=study.HUMAN, annotations=annotations
     )
 
 

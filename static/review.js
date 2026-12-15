@@ -27,15 +27,16 @@ export async function review(scope, requested) {
     protocol_sha256: spec.protocol_sha256,
     annotations: session.marks,
     reviewed_blind: session.locked,
+    annotation_source: 'blinded human visual review',
   });
   main.innerHTML =
     header(
       'Held-out flood experiment',
       'Blind review',
-      '<p>Review both flights before revealing any predictions. Progress stays in this browser.</p>',
+      '<p>Independent human review · Results stay hidden. Progress stays in this browser.</p>',
     ) +
     `<div class="paper directions"><b>Look for water over usually dry land, roads or buildings.</b>
- Ordinary rivers, reflections and damp surfaces alone do not count. Play each clip to the end. Pause and step to the first clear frame in each view, then mark the last visible frame. Repeat if it disappears and returns. Choose “Never visible” only after checking the full clip.</div>
+ Ordinary rivers, reflections and damp surfaces alone do not count. Play each clip to the end. Pause and step to the first clear frame in each view, then mark the last visible frame. Repeat if it disappears and returns. Choose “Never visible” only after checking the full clip. The study used <b>blinded AI visual review</b>. Opening its results reveals predictions and ends blinding for a new reviewer. <a id="viewResults" href="#results">Reveal AI study results ↗</a></div>
  <div class="row reviewhead"><div class="tabs">${spec.clips.map((c, i) => `<a href="#review/${c.id}" aria-pressed="${c.id === clip.id}" id="tab-${c.id}">Flight ${i + 1} <span></span></a>`).join('')}</div>
  <span class="sub">Scores and alerts hidden</span></div>
  <div class="reviewgrid"><div>
@@ -50,7 +51,7 @@ export async function review(scope, requested) {
  <p id="status" role="status"></p></div>
  <section class="paper markers" id="marker-crop"></section></aside></div>
  <section class="paper submit"><h2>Finish the review</h2>
- <p id="progress"></p><label><input id="confirm" type="checkbox"> I reviewed both complete flights and marked visibility without using predictions.</label>
+ <p id="progress"></p><label><input id="confirm" type="checkbox"> I personally reviewed both complete flights without using predictions. Save as blinded human visual review.</label>
  <div class="actions"><button id="lock" class="primary">Lock marks &amp; score</button>
  <button class="outline" id="export">Save marks</button></div><p id="reason" role="status"></p></section>
  <div id="report"></div>
@@ -119,7 +120,8 @@ export async function review(scope, requested) {
       if (b < end[0]) return status('Choose an end frame at or after the start.');
       end[1] = b;
     } else {
-      if (end && frame <= end[1]) return status('Choose a frame after the previous interval or undo.');
+      if (end && frame <= end[1])
+        return status('Choose a frame after the previous interval or undo.');
       (marks[k] ??= []).push([frame, null]);
     }
     status('Saved on this device.');
@@ -213,7 +215,7 @@ export async function review(scope, requested) {
       data.wall_clock = { review_display: session.wall, request_ms: performance.now() - started };
       const s = data.results;
       $('#report').innerHTML =
-        `<section class="paper results"><div class="row"><h2>Reviewed flights</h2><button class="outline" id="studyExport">Export results</button></div>
+        `<section class="paper results"><div class="row"><h2>Reviewed flights · ${esc(data.annotation_source)}</h2><button class="outline" id="studyExport">Export results</button></div>
       <p>${s.evaluated_flights} flights · ${s.confirmed_alerts} confirmed alerts · ${s.correctly_alerted_flights}/${s.flood_flights} flood flights with a correct alert · ${s.misses} missed. Of the misses, ${s.never_in_crop_misses} never appeared in the crop and ${s.visible_crop_misses} did.</p>
       <p>${s.normal_false_alerts} false alerts in ${s.normal_minutes.toFixed(3)} normal minutes · ${s.normal_false_alerts_per_minute.toFixed(3)} per minute.</p>
       <div class="scroll"><table><thead><tr><th>Flight</th><th>A · Source</th><th>B · Crop</th><th>C · Correct</th><th>B−A</th><th>C−B</th><th>C−A</th></tr></thead><tbody>

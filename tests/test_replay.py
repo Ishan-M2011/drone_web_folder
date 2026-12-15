@@ -57,7 +57,7 @@ class Replay(TestCase):
         ]
         identity = "fixture"
         submission = study.Submission(
-            protocol_sha256=identity,
+            protocol_sha256=identity, annotation_source=study.HUMAN,
             reviewed_blind=True,
             annotations={
                 c["id"]: dict(

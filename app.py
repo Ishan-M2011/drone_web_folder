@@ -21,7 +21,15 @@ from flight_lab.core import (
 )
 from flight_lab.media import source, capture
 from flight_lab.routes import archive, compare
-from flight_lab.study import Submission, frozen, evaluate
+from flight_lab.study import (
+    Submission,
+    frozen,
+    evaluate,
+    HUMAN,
+    AI,
+    canonical,
+    validate,
+)
 from flight_lab.model import sha256_file
 
 app = FastAPI(title="AIDER Flight Lab", docs_url=None, redoc_url=None, openapi_url=None)
@@ -36,6 +44,26 @@ if ready["study"] != protocol_id or ready["assets"] != digest(
     raise RuntimeError("Run python -m tools.build for these assets")
 model()
 pack()
+
+
+def verified_study():
+    path = BUILD / "study-results.json"
+    record = read(ROOT / "protocols" / "study-result.json")
+    if sha256_file(path) != record["sha256"]:
+        raise RuntimeError("Study result mismatch. Run python -m tools.build")
+    result = read(path)
+    sub = Submission.model_validate(result["review"])
+    validate(sub, study, protocol_id)
+    if not (
+        result["protocol"] == study
+        and sub.annotation_source == result["annotation_source"] == AI
+        and digest(canonical(sub)) == record["review_sha256"] == result["review_sha256"]
+    ):
+        raise RuntimeError("Incorrect study result identity")
+    return path, canonical(sub)
+
+
+study_path, sealed_marks = verified_study()
 
 
 @app.middleware("http")
@@ -69,6 +97,7 @@ def health():
     ok = all(source(k, k not in LABELS).is_file() for k in videos) and all(
         (BUILD / k / "trace.json").is_file() for k in LABELS
     )
+    ok = ok and study_path.is_file()
     return JSONResponse(
         {"ready": ok, "videos": len(library), "views": len(pack().files)},
         status_code=200 if ok else 503,
@@ -140,8 +169,20 @@ def review():
     )
 
 
+@app.get("/api/study/marks")
+def study_marks():
+    return Response(sealed_marks, media_type="application/json")
+
+
+@app.get("/api/study/results")
+def study_results():
+    return FileResponse(study_path, media_type="application/json")
+
+
 @app.post("/api/study/score")
 def score(sub: Submission):
+    if sub.annotation_source != HUMAN:
+        raise HTTPException(422, "Use the sealed study workflow for AI annotations")
     try:
         return evaluate(sub)
     except ValueError as error:
