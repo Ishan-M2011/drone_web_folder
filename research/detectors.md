@@ -58,4 +58,6 @@ The tests use original media from `assets/recordings/` when both the clips and r
 | `orange-county-817014.mp4`, frame 0 | Two overlapping water tiles produced zero boxes above cutoff. |
 | Austin frames 0, 4, …, 28 | A manually inspected track at [580, 390, 644, 506] yielded the action label “carrying” at 0.9999. |
 
+In a browser spot check of Austin frame 0, the 0.866 E00 box aligned with a person and the 0.336 box enclosed a basketball backboard. That apparent false positive remains visible in playback. This was a single unblinded visual check.
+
 These are execution checks. The box counts and action prediction have no independent accuracy labels. See [the model audit](models.md) for historical cohorts and their limitations.
