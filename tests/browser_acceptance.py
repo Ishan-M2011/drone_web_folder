@@ -352,6 +352,12 @@ def run(base, out, channel):
                     click(prefix + '[data-mark="now"]')
                     click(prefix + '[data-mark="end"]')
         expect(loc("#lock")).to_be_disabled()
+        loc("#reviewSource").select_option("ai")
+        expect(loc("#confirm")).to_be_hidden()
+        expect(loc("#aiReview")).to_be_visible()
+        expect(loc("#aiReview a[download]")).to_have_attribute("href", "/api/study/marks")
+        loc("#reviewSource").select_option("human")
+        expect(loc("#aiReview")).to_be_hidden()
         loc("#confirm").check()
         expect(loc("#lock")).to_be_enabled()
         # The fixture is never accepted by or sent to the scorer.

@@ -1,0 +1,564 @@
+{
+  "schema": "blinded-route-annotations-v1",
+  "annotation_source": "blinded AI visual review",
+  "map_key": {
+    "101": {
+      "id": "houston-harvey",
+      "sha256": "9c4765bdfdd6aa04870e7a50b84d0bffc1ba79c2dad339f04b5e44c1eccc0f5b"
+    },
+    "102": {
+      "id": "dallas-meadow",
+      "sha256": "79a064cf28472ec1415cee8c50a3136d2e2cb19a77fc65ab9bf80b87c418aa0a"
+    },
+    "103": {
+      "id": "dallas-residential",
+      "sha256": "87247d32cf7955c1e32522153b7a43187c28b9e8838fc64a9d9af3458b29b8eb"
+    },
+    "104": {
+      "id": "dallas-forest",
+      "sha256": "8e0f87eafc094fb4ec3e9979ffc1db86e8f9f3929fa817a23b70bae9000bea9d"
+    },
+    "105": {
+      "id": "dallas-park",
+      "sha256": "ba5a059fc383bd793c12b589a4234f86b7567fd0cdfc242604d38f7cb7ab9806"
+    },
+    "106": {
+      "id": "eastfork-wetland",
+      "sha256": "55c9da04094834f59c2c1bca27d58a9f156a4e313585a8e1fdfb8200b090a244"
+    },
+    "107": {
+      "id": "dallas-interchange",
+      "sha256": "f92c15a1f11b23ff3c5a546de5a091f31753b5311854941e6eafb1077c50c1cb"
+    },
+    "108": {
+      "id": "dallas-downtown",
+      "sha256": "ee95bc74ff40b2d29640358eec1c1826a4d42e80393b13959cd9b578cfc7f8a3"
+    },
+    "109": {
+      "id": "fort-myers-shore",
+      "sha256": "18ae928d9ca4130cdaf74b02d87082b75e22565bdf44cee08d1841a9422dc13d"
+    },
+    "110": {
+      "id": "fort-myers-ian",
+      "sha256": "1a0601ec6086730a012dfdb76b2d097fa9973c34ee95ac4dab8e8541813feec1"
+    }
+  },
+  "maps": {
+    "annotation_source": "blinded AI visual review",
+    "images": {
+      "101": {
+        "status": "visible",
+        "notes": "Muddy water extends across streets and yards in the middle and lower residential blocks. Water depth and any damage inside buildings cannot be assessed.",
+        "regions": [
+          {
+            "category": "flooded_areas",
+            "box": [
+              0.24921875,
+              0.61328125,
+              0.2828125,
+              0.63125
+            ],
+            "evidence": "Water covers a junction between homes in the lower left, near a driveway with vehicles."
+          },
+          {
+            "category": "flooded_areas",
+            "box": [
+              0.3578125,
+              0.48203125,
+              0.4015625,
+              0.49140625
+            ],
+            "evidence": "A submerged residential cross street runs into a water-covered side street between rows of houses."
+          },
+          {
+            "category": "flooded_areas",
+            "box": [
+              0.725,
+              0.49375,
+              0.7515625,
+              0.5203125
+            ],
+            "evidence": "Water covers the divided road between trees in its median and reaches the adjoining residential blocks."
+          },
+          {
+            "category": "flooded_areas",
+            "box": [
+              0.72109375,
+              0.35546875,
+              0.7546875,
+              0.37109375
+            ],
+            "evidence": "Both sides of the divided road disappear under brown water just below several vehicles."
+          }
+        ]
+      },
+      "102": {
+        "status": "none",
+        "notes": "The stream and ponds have distinct banks. Field tracks and roads appear dry. Tree cover limits the view of the stream.",
+        "regions": []
+      },
+      "103": {
+        "status": "none",
+        "notes": "Visible streets, yards and parking lots appear dry, with regular roof outlines. Trees obscure parts of the neighborhood.",
+        "regions": []
+      },
+      "104": {
+        "status": "none",
+        "notes": "Water appears confined to ponds and a channel. Scattered material in the industrial yard lacks a clear collapsed building outline.",
+        "regions": []
+      },
+      "105": {
+        "status": "none",
+        "notes": "The lake has a distinct shoreline by the docks and park. The adjacent paths, parking areas and roads appear dry.",
+        "regions": []
+      },
+      "106": {
+        "status": "none",
+        "notes": "Water follows embanked channels and wetland margins. Roads, farm buildings and surrounding fields appear clear of inundation.",
+        "regions": []
+      },
+      "107": {
+        "status": "none",
+        "notes": "Vehicles on the interchange appear separated. The pale excavation beside the road has no clear collapsed building. Ramps obscure some lanes.",
+        "regions": []
+      },
+      "108": {
+        "status": "none",
+        "notes": "Visible streets and roofs show no clear incident. Tall buildings cast deep shadows that obscure parts of the street grid.",
+        "regions": []
+      },
+      "109": {
+        "status": "uncertain",
+        "notes": "Debris covers several lots near the canals. Roof damage and bare lots are visible, but a specific collapsed structure cannot be identified confidently. Water appears confined to canals, pools and the shoreline.",
+        "regions": []
+      },
+      "110": {
+        "status": "uncertain",
+        "notes": "Debris spans residential lots and streets, with sections of exposed framing. The image does not clearly distinguish building collapse from roof loss or displaced debris. No clear overflow from the canals.",
+        "regions": []
+      }
+    }
+  },
+  "map_rgb_sha256": {
+    "101": "5981a6a2aae476a304ed7f4fa043c76646ffd9e06936631a0464d9bcf16e9db6",
+    "102": "fa8ce833aa180eb453d317c3431a193eea7efa4ddc8d40516c754cd85bbd7ff3",
+    "103": "ba2825f7e995214694bea6c4e14f860b5cc2a944a572109aa94b78786e1553ce",
+    "104": "17a0d22ee56b60050f878e6f832ae2d4d91d39de5e300e75883e533e76bd3304",
+    "105": "9b9ecdb971f3847f47631325a2bc0088ddbdefa62395ab0ee7e6f3dac33a1bf3",
+    "106": "62fd62d26cdf12dd2fa7b5bfe1354509582f1a3fe68bcd8c596cfb072a6b895e",
+    "107": "5b66f1a06861d41a80aa9bf24c044eaf9f9f0ed8b4c845699154de8a16349345",
+    "108": "80e2d2d2f63d1c7bc5488fcc8425c8e30dcfbb9b659d36b54aff0e138d290dd6",
+    "109": "c2b8cfcb4bdacd8dc673199171a3dfd7e7ee4484eed5482e343d58fc37d69431",
+    "110": "0aba2062c2a86d5bce9df6d9db546ebc7ca65d48f2890e83cd0231c91e2b83eb"
+  },
+  "sequence_key_sha256": "6d9bc895d1e4c79cc6c00c05da16372e07a94ce427073f32b2e8212c0dc0c898",
+  "sequence_key": {
+    "2560": {
+      "trial": "houston-harvey-42-grid.json.gz",
+      "channel": "input"
+    },
+    "3081": {
+      "trial": "houston-harvey-45-mcts.json.gz",
+      "channel": "input"
+    },
+    "3308": {
+      "trial": "houston-harvey-46-mcts.json.gz",
+      "channel": "input"
+    },
+    "3497": {
+      "trial": "houston-harvey-45-bayes.json.gz",
+      "channel": "camera"
+    },
+    "4425": {
+      "trial": "houston-harvey-45-grid.json.gz",
+      "channel": "input"
+    },
+    "4698": {
+      "trial": "houston-harvey-45-grid.json.gz",
+      "channel": "camera"
+    },
+    "4740": {
+      "trial": "houston-harvey-45-bayes.json.gz",
+      "channel": "input"
+    },
+    "5525": {
+      "trial": "houston-harvey-45-mcts.json.gz",
+      "channel": "camera"
+    },
+    "6059": {
+      "trial": "houston-harvey-46-grid.json.gz",
+      "channel": "input"
+    },
+    "6461": {
+      "trial": "houston-harvey-46-grid.json.gz",
+      "channel": "camera"
+    },
+    "7469": {
+      "trial": "houston-harvey-42-bayes.json.gz",
+      "channel": "camera"
+    },
+    "7698": {
+      "trial": "houston-harvey-42-mcts.json.gz",
+      "channel": "input"
+    },
+    "7767": {
+      "trial": "houston-harvey-42-grid.json.gz",
+      "channel": "camera"
+    },
+    "7964": {
+      "trial": "houston-harvey-46-mcts.json.gz",
+      "channel": "camera"
+    },
+    "8217": {
+      "trial": "houston-harvey-46-bayes.json.gz",
+      "channel": "camera"
+    },
+    "8453": {
+      "trial": "houston-harvey-42-bayes.json.gz",
+      "channel": "input"
+    },
+    "8750": {
+      "trial": "houston-harvey-46-bayes.json.gz",
+      "channel": "input"
+    },
+    "9446": {
+      "trial": "houston-harvey-42-mcts.json.gz",
+      "channel": "camera"
+    }
+  },
+  "sequences": {
+    "annotation_source": "blinded AI visual review",
+    "sequences": {
+      "2560": {
+        "frames": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "reason": "Pavement and parked cars are distinguishable at the intersections. Green yards border the roads and the blue water stays within backyard pools."
+      },
+      "3081": {
+        "frames": [
+          "uncertain",
+          "uncertain",
+          "uncertain",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible"
+        ],
+        "reason": "In 01–03 a broad muddy strip borders a tree belt. Its banks and the faint line near the roof in 01 are hard to make out. By 04 water surrounds numerous scattered tree crowns across open ground and then covers residential streets and yards, still visible on the left in 14."
+      },
+      "3308": {
+        "frames": [
+          "uncertain",
+          "uncertain",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "none",
+          "none"
+        ],
+        "reason": "In 01–02 two isolated tree crowns sit in a muddy corridor that could be a channel. Only a sliver of the adjacent lots is visible in 02. In 03–11 water extends between houses and over streets and driveways. In 12 muddy water gives way to exposed road at the top. Only pools, green yards and exposed pavement remain in 13–14."
+      },
+      "3497": {
+        "frames": [
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "uncertain"
+        ],
+        "reason": "In 01–13 brown water reaches the large building and surrounds trimmed hedges and roadside trees, crosses the divided road, surrounds vehicles and spreads over rows of trees. In 14 winding water among thick tree belts obscures the normal banks."
+      },
+      "4425": {
+        "frames": [
+          "uncertain",
+          "visible",
+          "visible",
+          "visible",
+          "uncertain",
+          "uncertain",
+          "uncertain",
+          "uncertain",
+          "uncertain",
+          "visible"
+        ],
+        "reason": "In 01 the line by the roof is faint. In 02–04 water surrounds a clipped hedge, covers the divided road and extends around parked cars in the lower right. In 05–09 the path approaches water and isolated crowns appear among wooded channels, but the normal banks are unclear. In 10 water reaches homes beyond the trees."
+      },
+      "4698": {
+        "frames": [
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "uncertain",
+          "uncertain",
+          "uncertain",
+          "uncertain",
+          "uncertain",
+          "visible"
+        ],
+        "reason": "In 01–04 water surrounds a right-angled hedge by the roof, crosses road markings and reaches parked cars. In 05–09 muddy channels run among trees. It is unclear where the normal banks lie or whether the grassy track continues under water. Water is clearly among houses in 10."
+      },
+      "4740": {
+        "frames": [
+          "uncertain",
+          "visible",
+          "visible",
+          "uncertain",
+          "uncertain",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "uncertain"
+        ],
+        "reason": "In 01 a faint line near the roof is ambiguous. A squared hedge, rail and plantings are surrounded by water in 02–03. In 04–05 the channel edges are hard to separate from the wooded strip. In 06–13 water surrounds clusters and rows of trees and covers a road around cars. In 14 only winding water and thick tree belts remain, with no clear bank."
+      },
+      "5525": {
+        "frames": [
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible"
+        ],
+        "reason": "Muddy water is visible around squared landscaping by the large roof and along a roadside rail, then spreads between many scattered trees. Farther along it covers residential roads, yards and the area around vehicles through 14."
+      },
+      "6059": {
+        "frames": [
+          "uncertain",
+          "uncertain",
+          "uncertain",
+          "uncertain",
+          "uncertain",
+          "visible",
+          "visible",
+          "visible",
+          "uncertain",
+          "uncertain"
+        ],
+        "reason": "In 01–05 wooded channels surround isolated crowns and come up to a dirt track. How far water has left its banks is unclear. In 06–08 water surrounds cars, covers the junction and encircles a hedge. In 09–10 the cropped line near a roof and the tree belt give little indication of normal banks."
+      },
+      "6461": {
+        "frames": [
+          "uncertain",
+          "uncertain",
+          "uncertain",
+          "uncertain",
+          "uncertain",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible"
+        ],
+        "reason": "In 01–05 branching water among trees reaches the end of a track, with no distinct normal shoreline. In 06–10 water surrounds parking areas, crosses a divided road, encircles hedges and reaches the roadside trees next to a rail."
+      },
+      "7469": {
+        "frames": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "reason": "Street surfaces, lane markings, lawns and driveways remain distinct throughout. Blue water is bounded by pool edges."
+      },
+      "7698": {
+        "frames": [
+          "none",
+          "none",
+          "none",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible"
+        ],
+        "reason": "Roads and green lawns are exposed in 01–03. In 04 a muddy sheet covers the left stretch of road and ends against exposed pavement on the right. It fills streets and residential lots in 05–12, including beyond the tree line in 12."
+      },
+      "7767": {
+        "frames": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "reason": "Roads, lane markings, parked cars and green verges remain visible with no muddy sheet spreading into the neighborhood. Backyard pools have clear edges."
+      },
+      "7964": {
+        "frames": [
+          "uncertain",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "uncertain",
+          "none"
+        ],
+        "reason": "Only a wooded channel with isolated crowns appears in 01. In 02 water surrounds buildings at the upper left beyond a belt of trees. It covers streets and yards through 12. In 13 a tiny tan patch at the upper left could be the receding edge of the flooded road. In 14 only exposed pavement, grass and enclosed pools remain."
+      },
+      "8217": {
+        "frames": [
+          "uncertain",
+          "uncertain",
+          "uncertain",
+          "uncertain",
+          "uncertain",
+          "uncertain",
+          "uncertain",
+          "uncertain",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible"
+        ],
+        "reason": "In 01–08 branching water surrounds a few trees and meets a dirt track, with no clear bank or submerged stretch of track. In 09 many separated trees stand in a broad sheet of water. In 10–14 water is visible on both sides of yard fences and across residential streets."
+      },
+      "8453": {
+        "frames": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "reason": "A paved street crosses a divided road with visible medians and cars. Lawns and driveways stay distinct and water appears confined to backyard pools."
+      },
+      "8750": {
+        "frames": [
+          "uncertain",
+          "uncertain",
+          "uncertain",
+          "uncertain",
+          "uncertain",
+          "uncertain",
+          "uncertain",
+          "uncertain",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible"
+        ],
+        "reason": "In 01–08 the tree-lined channels, a few isolated crowns and a track approaching water leave the normal shoreline in doubt. In 09–10 numerous separated trees stand in water across a broad area. It extends into residential yards and intersections in 11–14."
+      },
+      "9446": {
+        "frames": [
+          "none",
+          "none",
+          "none",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible",
+          "visible"
+        ],
+        "reason": "In 01–03 lawns and roads are exposed and blue water is confined to pools. In 04 brown water covers the left half of the street and part of a driveway. It spreads across roads and lots through 12, where it is still visible around houses above the wooded strip."
+      }
+    }
+  },
+  "timeline_sha256": {
+    "2560": "3c677ae7f64bf75004e36ab3cd1eefcca4b1230020951d0795d3f0510d32d47d",
+    "3081": "df07b62bbcbd32c6e8d0831db4159fdc6bdbfbcbe9eda7746779b30776341689",
+    "3308": "063c5ef109e1219c5b65e70cbb37665cd2ff49e59f71e0e447487ad90d739168",
+    "3497": "34ba8409a2d2b0ff61e5effa925dc511a623c37469fc9b1d934c505744441a90",
+    "4425": "45e1a4b25411d5838a71909c6b6e2ca3e17fc49287b4c95ee3179ab8dae82457",
+    "4698": "76372ae47753ff5174a05a104c4895dcf9eb1c29c43b2e032a0b6ecc6e16ffdd",
+    "4740": "722babffb8671f8f164e7e0ffdd0394e14a48cbcd2f84bf3c1054690c7dac12c",
+    "5525": "d0b0f6e8a968ba44684a9de67c3839a881af2e73ed3bcdf16b477394a08d336c",
+    "6059": "535c524f3389a066adb870ac56028792f7b388929e1762c37fbcc4a173e1efb9",
+    "6461": "bd3262a079b852615121f83574b1b09bd39fe27f977b50fe05dfe7bb5d30b7f1",
+    "7469": "7be7d0fcdaa50479fb28c92bf71570e964c9e489ee8a903ffe4908a7a22a6262",
+    "7698": "04a680a431054bea8b57291655f6b2d74cdb5fc978c21cccab0ccda681cacb20",
+    "7767": "fa4f73bc8c6611898f70d365cffc8eabdce8925755422baf3ec39912e7e1ade7",
+    "7964": "75dc8ec5e2972d5d87ab5016c1aa76992bdff9274c529e78a3172b4463f9758a",
+    "8217": "be467a3662eff40cad5785956501362d30378bf92f96e2515df1d702a1015328",
+    "8453": "d60583eea9172893ddaf138c2b1839c2ccfc94628c49f1e9374d8b7e18494d14",
+    "8750": "bf39abc3c7491d38f79b749f3c59a59f227ba95132f02ae2048d32f4f12525be",
+    "9446": "878eca078dfc9797360d3fbe36094a4ecd30facf593dcc3c84915928bc91a1e5"
+  }
+}

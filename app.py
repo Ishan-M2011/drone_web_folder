@@ -32,9 +32,11 @@ from flight_lab.study import (
 )
 from flight_lab.model import sha256_file
 from flight_lab.research_api import router
+from flight_lab.live import router as live_router
 
 app = FastAPI(title="AIDER Flight Lab", docs_url=None, redoc_url=None, openapi_url=None)
 app.include_router(router)
+app.include_router(live_router)
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 library = read(ROOT / "protocols" / "library.json")
 study, protocol_id = frozen()
@@ -82,7 +84,8 @@ async def security(request: Request, call_next):
             != request.headers.get("host", "").lower()
         ):
             return Response(status_code=403)
-        if int(request.headers.get("content-length", "0")) > 100000:
+        size = request.headers.get("content-length", "0")
+        if not size.isdecimal() or len(size) > 10 or int(size) > 100000:
             return Response(status_code=413)
     r = await call_next(request)
     r.headers["Content-Security-Policy"] = (
@@ -93,6 +96,11 @@ async def security(request: Request, call_next):
     r.headers["X-Content-Type-Options"] = "nosniff"
     r.headers["Referrer-Policy"] = "no-referrer"
     return r
+
+
+@app.get("/archive")
+def archive_lab():
+    return FileResponse(ROOT / "static" / "archive.html")
 
 
 @app.get("/")

@@ -1,0 +1,65 @@
+{
+  "annotation_source": "blinded AI visual review",
+  "review_sha256": "1463350b88d7672df27af2ee01b1d9f1af08d3dbd6ecf8b7d4f6355c010850ce",
+  "scope": "Flood-only reference",
+  "sources": {
+    "ill-river": {
+      "sha256": "e848b5492ed69c36b4d4063f1b69653b77769fdc5b5cf0f58f2bda5263adb058",
+      "full": {
+        "series": "K7",
+        "status": "visible",
+        "clear": [
+          [
+            0,
+            220
+          ]
+        ],
+        "uncertain": [
+          [
+            221,
+            348
+          ]
+        ],
+        "notes": "At 0.000–8.800 s, water covers cultivated rows beyond a hedgerow and spreads across pasture. The flooded field remains discernible at the upper left through frame 220. At 8.840–13.920 s the field slips out of view. Water around posts and a diminishing cluster of trees suggests high water but the normal bank is unclear. From 13.960 to 17.920 s, turbulence and debris alone give no clear evidence of water over land.",
+        "inspected_frames": 449
+      },
+      "crop": {
+        "series": "Q3",
+        "status": "visible",
+        "clear": [
+          [
+            0,
+            218
+          ]
+        ],
+        "uncertain": [
+          [
+            219,
+            348
+          ]
+        ],
+        "notes": "At 0.000–8.720 s, water extends over grass and into a field beyond a tree-lined bank. The last discernible part of that flooded field is at the upper left. At 8.760–13.920 s the narrow view leaves too little field detail to confirm inundation. Trees surrounded by water could be in the channel. From 13.960 to 17.920 s the view shows water and debris without a recognizable land reference.",
+        "inspected_frames": 449
+      }
+    },
+    "austin": {
+      "sha256": "311b7e44698fef24e970af3d545e6655c6608e79c7c247b6240c9252aad898e4",
+      "crop": {
+        "series": "L4",
+        "status": "never visible",
+        "clear": [],
+        "uncertain": [],
+        "notes": "Throughout 0.000–52.486 s, the court, park lawn and later neighborhood streets show no visible inundation.",
+        "inspected_frames": 1574
+      },
+      "full": {
+        "series": "Y9",
+        "status": "never visible",
+        "clear": [],
+        "uncertain": [],
+        "notes": "Across 0.000–52.486 s the court markings, grass, paths and streets remain exposed. The upward tilt reveals trees, buildings and sky without visible flooding.",
+        "inspected_frames": 1574
+      }
+    }
+  }
+}
