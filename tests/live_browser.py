@@ -301,6 +301,12 @@ def records(page, out):
     navigate(page, "research")
     expect(loc("#app")).to_contain_text("Separate from live predictions")
     data = export(page, "#download")
+    assert set(data["reports"]) == {"live-findings", "route-findings", "flood-followup"}
+    assert "blinded AI visual review" in data["reports"]["flood-followup"]
+    if data.get("new-pilot"):
+        for method in data["new-pilot"]["methods"].values():
+            assert method["summary"]["misses"] == 1
+            assert method["summary"]["false_alerts"] == 0
     if data.get("live-pilot"):
         center = data["live-pilot"]["splits"]["evaluation"]["center"]["summary"]
         assert (center["hits"], center["events"]) == (2, 6)

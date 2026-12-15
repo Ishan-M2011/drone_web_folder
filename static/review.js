@@ -33,7 +33,7 @@ export async function review(scope, requested) {
     header(
       'Held-out flood experiment',
       'Blind review',
-      '<p>Independent human review · Results stay hidden. Progress stays in this browser.</p>',
+      '<p>Independent review · Results stay hidden. Progress stays in this browser.</p>',
     ) +
     `<div class="paper directions"><b>Look for water over usually dry land, roads or buildings.</b>
  Ordinary rivers, reflections and damp surfaces alone do not count. Play each clip to the end. Pause and step to the first clear frame in each view, then mark the last visible frame. Repeat if it disappears and returns. Choose “Never visible” only after checking the full clip. The study used <b>blinded AI visual review</b>. Opening its results reveals predictions and ends blinding for a new reviewer. <a id="viewResults" href="#results">Reveal AI study results ↗</a></div>
@@ -51,9 +51,15 @@ export async function review(scope, requested) {
  <p id="status" role="status"></p></div>
  <section class="paper markers" id="marker-crop"></section></aside></div>
  <section class="paper submit"><h2>Finish the review</h2>
- <p id="progress"></p><label><input id="confirm" type="checkbox"> I personally reviewed both complete flights without using predictions. Save as blinded human visual review.</label>
+ <label>Annotation source <select id="reviewSource">
+ <option value="human">blinded human visual review · new marks</option>
+ <option value="ai">blinded AI visual review · locked study</option></select></label>
+ <div id="aiReview" hidden><p>The AI review is already locked. Opening the original report reveals the predictions and ends blinding for this study. Your own intervals stay separate.</p>
+ <a class="outline" href="/api/study/marks" download="blinded-ai-review.json">Save locked AI marks</a>
+ <a class="primary" href="#results">Reveal AI study results</a></div>
+ <div id="humanReview"><p id="progress"></p><label><input id="confirm" type="checkbox"> I reviewed both complete flights without using predictions. Save as blinded human visual review.</label>
  <div class="actions"><button id="lock" class="primary">Lock marks &amp; score</button>
- <button class="outline" id="export">Save marks</button></div><p id="reason" role="status"></p></section>
+ <button class="outline" id="export">Save marks</button></div><p id="reason" role="status"></p></div></section>
  <div id="report"></div>
  <details><summary>Frozen protocol &amp; attribution</summary>
  <p class="mono">${spec.protocol_sha256}</p>
@@ -198,6 +204,13 @@ export async function review(scope, requested) {
   }
   $('#back').onclick = () => step(-1);
   $('#forward').onclick = () => step(1);
+  // Only the sealed study has the authenticated AI review. Never relabel manual edits.
+  $('#reviewSource').onchange = () => {
+    const ai = $('#reviewSource').value === 'ai';
+    $('#aiReview').hidden = !ai;
+    $('#humanReview').hidden = ai;
+    $('#report').hidden = ai;
+  };
   $('#confirm').onchange = refresh;
   $('#export').onclick = () => download('blind-review.json', submission());
   $('#lock').onclick = async () => {

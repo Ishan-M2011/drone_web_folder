@@ -246,7 +246,7 @@ function research(root, d) {
  <details><summary>Development · five recordings</summary>${comparison(vid.splits.development)}</details>
  <details><summary>Results by emergency category</summary>${byCategory(vid.splits.evaluation)}</details>
  <details><summary>All evaluation events and misses</summary>${vid.splits.evaluation.center.flights.map((f) => `<h3>${esc(f.id)} · original crop</h3>${evidenceTable(f)}`).join("")}</details>`
-     : "<p>The recorded pilot caught 2 of 6 evaluation event appearances with each method. Both successes came from the same Minnesota flood. Two scales improved development results from 1 of 4 to 3 of 4 but added two false alerts in evaluation. Neither method reached 85%. Detailed run exports are available on the research installation.</p>"
+     : "<p>The recorded pilot caught 2 of 6 evaluation event appearances with each method. Both successes came from the same Minnesota flood. Two scales improved development results from 1 of 4 to 3 of 4 but added two false alerts in evaluation. Neither method reached 85%. The previously unseen Ill River flood also went unconfirmed. Neither method alerted on the Austin control. Download the written reports for methods, limitations and timing. Detailed trial exports stay on the research installation.</p>"
  }
  ${
    fresh
@@ -292,7 +292,7 @@ function research(root, d) {
      : "<p>In 90 matched flights, grid, Bayesian and MCTS covered 12.55%, 13.71% and 15.08% of the ground on average. In the secondary Houston review, 7 of 9 routes showed clear flooding, 4 of those delivered a correct alert and 3 succeeded within 30 seconds. These routes revisit one site.</p>"
  }</section>
  <section class="card inset"><h2>Preserved evidence</h2><div class="links"><a href="/archive#dashboard">Historical dashboard ↗</a><a href="/archive#results">Original study ↗</a><a href="/archive#tools">Archived exports ↗</a><a href="/archive#review">Blind review tools ↗</a><a href="/archive#flight">Controlled simulation ↗</a></div></section>`;
-  if (!vid && !geo && !fresh) q("#download").hidden = true;
+  if (!vid && !geo && !fresh) q("#download").textContent = "Export written reports";
   q("#download").onclick = () => download("study-results.json", d);
 }
 function methods(root, list, cat) {

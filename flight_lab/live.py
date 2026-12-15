@@ -14,7 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from typing import Literal
 
 from . import recordings, people, aerial_assets
-from .core import model, read, BUILD
+from .core import model, read, BUILD, ROOT
 from .observations import Observer, MODES
 from .assessment import assess
 
@@ -198,12 +198,18 @@ def preview(scene: str, calibration: Calibration = Depends()):
 
 @router.get("/evidence")
 def reports():
-    return {
+    evidence = {
         name: read(BUILD / (name + ".json"))
         if (BUILD / (name + ".json")).exists()
         else None
         for name in ["live-pilot", "route-pilot", "new-pilot"]
     }
+    # The written reports travel with source. Raw run receipts remain local.
+    evidence["reports"] = {
+        title: (ROOT / "research" / f"{title}.md").read_text(encoding="utf-8")
+        for title in ("live-findings", "flood-followup", "route-findings")
+    }
+    return evidence
 
 
 class Session:
