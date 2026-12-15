@@ -1,0 +1,1706 @@
+{
+  "schema": "aerial-mosaics-v1",
+  "source_manifest_sha256": "99c0775e314f5a7737d58884b76650a464ae3a79a216ad54346532fc7af65018",
+  "retrieved": "2026-12-15",
+  "bbox_order": "xmin, ymin, xmax, ymax in scene CRS, outer edges",
+  "affine": "GDAL geotransform, origin at upper left pixel corner",
+  "pixel_offsets": "zero-based, from left and top",
+  "scenes": [
+    {
+      "id": "dallas-downtown",
+      "title": "Downtown Dallas, high-rise blocks and deep shadows",
+      "date": "2022-07-04",
+      "crs": "EPSG:26914",
+      "bbox": [
+        705706,
+        3628508,
+        706666,
+        3629468
+      ],
+      "geotransform": [
+        705706,
+        0.6,
+        0,
+        3629468,
+        0,
+        -0.6
+      ],
+      "approx_center_lon_lat": [
+        -96.7985,
+        32.7795
+      ],
+      "width_px": 1600,
+      "height_px": 1600,
+      "projected_pixel_spacing_m": 0.6,
+      "approx_ground_m_per_pixel": 0.6,
+      "approx_ground_span_m": 960.0,
+      "rights": "US public domain NAIP imagery",
+      "credit": "USGS, USDA, The National Map, NAIP orthoimagery",
+      "rights_source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "images": [
+        {
+          "path": "dallas-downtown.jpg",
+          "source_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=705706%2C3628508%2C706666%2C3629468&bboxSR=26914&imageSR=26914&size=1600%2C1600&format=jpg&compressionQuality=94&renderingRule=%7B%22rasterFunction%22%3A%22NaturalColor%22%7D&interpolation=RSP_BilinearInterpolation&f=image",
+          "sha256": "eeae6c5298896ac697a7dd3f5cfccf6f624420d0eaf1bbb32bfd8c0b84f5877a",
+          "bytes": 734980,
+          "width_px": 1600,
+          "height_px": 1600,
+          "bbox": [
+            705706,
+            3628508,
+            706666,
+            3629468
+          ],
+          "x_offset_px": 0,
+          "y_offset_px": 0
+        }
+      ],
+      "export_metadata_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=705706%2C3628508%2C706666%2C3629468&bboxSR=26914&imageSR=26914&size=1600%2C1600&format=jpg&compressionQuality=94&renderingRule=%7B%22rasterFunction%22%3A%22NaturalColor%22%7D&interpolation=RSP_BilinearInterpolation&f=json",
+      "catalog_query_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/query?f=json&geometry=705706%2C3628508%2C706666%2C3629468&geometryType=esriGeometryEnvelope&inSR=26914&returnGeometry=false&outFields=%2A&where=Category%3D1+AND+State%3D%27TX%27&spatialRel=esriSpatialRelIntersects",
+      "intersecting_primary_rasters": [
+        {
+          "raster_name": "m_3209610_se_14_060_20220704",
+          "download_url": "https://earthexplorer.usgs.gov/download/options/naip/3285796",
+          "acquisition_date": 1656892800000,
+          "agency": "USDA",
+          "vendor": "USDA-FSA-APFO",
+          "resolution_value": 0.6,
+          "resolution_units": "METER",
+          "datum": "NAD83"
+        }
+      ]
+    },
+    {
+      "id": "dallas-residential",
+      "title": "East Dallas, residential streets and tree canopy",
+      "date": "2022-07-04",
+      "crs": "EPSG:26914",
+      "bbox": [
+        710115,
+        3633027,
+        711075,
+        3633987
+      ],
+      "geotransform": [
+        710115,
+        0.6,
+        0,
+        3633987,
+        0,
+        -0.6
+      ],
+      "approx_center_lon_lat": [
+        -96.75043,
+        32.8194
+      ],
+      "width_px": 1600,
+      "height_px": 1600,
+      "projected_pixel_spacing_m": 0.6,
+      "approx_ground_m_per_pixel": 0.6,
+      "approx_ground_span_m": 960.0,
+      "rights": "US public domain NAIP imagery",
+      "credit": "USGS, USDA, The National Map, NAIP orthoimagery",
+      "rights_source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "images": [
+        {
+          "path": "dallas-residential.jpg",
+          "source_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=710115%2C3633027%2C711075%2C3633987&bboxSR=26914&imageSR=26914&size=1600%2C1600&format=jpg&compressionQuality=94&renderingRule=%7B%22rasterFunction%22%3A%22NaturalColor%22%7D&interpolation=RSP_BilinearInterpolation&f=image",
+          "sha256": "aceca40f4373154cf0f7dea62327b3249dea136a2667bf274155f1b75e64ef36",
+          "bytes": 1044649,
+          "width_px": 1600,
+          "height_px": 1600,
+          "bbox": [
+            710115,
+            3633027,
+            711075,
+            3633987
+          ],
+          "x_offset_px": 0,
+          "y_offset_px": 0
+        }
+      ],
+      "export_metadata_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=710115%2C3633027%2C711075%2C3633987&bboxSR=26914&imageSR=26914&size=1600%2C1600&format=jpg&compressionQuality=94&renderingRule=%7B%22rasterFunction%22%3A%22NaturalColor%22%7D&interpolation=RSP_BilinearInterpolation&f=json",
+      "catalog_query_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/query?f=json&geometry=710115%2C3633027%2C711075%2C3633987&geometryType=esriGeometryEnvelope&inSR=26914&returnGeometry=false&outFields=%2A&where=Category%3D1+AND+State%3D%27TX%27&spatialRel=esriSpatialRelIntersects",
+      "intersecting_primary_rasters": [
+        {
+          "raster_name": "m_3209610_ne_14_060_20220704",
+          "download_url": "https://earthexplorer.usgs.gov/download/options/naip/3285794",
+          "acquisition_date": 1656892800000,
+          "agency": "USDA",
+          "vendor": "USDA-FSA-APFO",
+          "resolution_value": 0.6,
+          "resolution_units": "METER",
+          "datum": "NAD83"
+        },
+        {
+          "raster_name": "m_3209610_se_14_060_20220704",
+          "download_url": "https://earthexplorer.usgs.gov/download/options/naip/3285796",
+          "acquisition_date": 1656892800000,
+          "agency": "USDA",
+          "vendor": "USDA-FSA-APFO",
+          "resolution_value": 0.6,
+          "resolution_units": "METER",
+          "datum": "NAD83"
+        },
+        {
+          "raster_name": "m_3209611_nw_14_060_20220704",
+          "download_url": "https://earthexplorer.usgs.gov/download/options/naip/3285799",
+          "acquisition_date": 1656892800000,
+          "agency": "USDA",
+          "vendor": "USDA-FSA-APFO",
+          "resolution_value": 0.6,
+          "resolution_units": "METER",
+          "datum": "NAD83"
+        },
+        {
+          "raster_name": "m_3209611_sw_14_060_20220704",
+          "download_url": "https://earthexplorer.usgs.gov/download/options/naip/3285801",
+          "acquisition_date": 1656892800000,
+          "agency": "USDA",
+          "vendor": "USDA-FSA-APFO",
+          "resolution_value": 0.6,
+          "resolution_units": "METER",
+          "datum": "NAD83"
+        }
+      ]
+    },
+    {
+      "id": "dallas-interchange",
+      "title": "North Dallas, freeway interchange and frontage roads",
+      "date": "2022-07-04",
+      "crs": "EPSG:26914",
+      "bbox": [
+        708661,
+        3644767,
+        709621,
+        3645727
+      ],
+      "geotransform": [
+        708661,
+        0.6,
+        0,
+        3645727,
+        0,
+        -0.6
+      ],
+      "approx_center_lon_lat": [
+        -96.7633,
+        32.9255
+      ],
+      "width_px": 1600,
+      "height_px": 1600,
+      "projected_pixel_spacing_m": 0.6,
+      "approx_ground_m_per_pixel": 0.6,
+      "approx_ground_span_m": 960.0,
+      "rights": "US public domain NAIP imagery",
+      "credit": "USGS, USDA, The National Map, NAIP orthoimagery",
+      "rights_source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "images": [
+        {
+          "path": "dallas-interchange.jpg",
+          "source_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=708661%2C3644767%2C709621%2C3645727&bboxSR=26914&imageSR=26914&size=1600%2C1600&format=jpg&compressionQuality=94&renderingRule=%7B%22rasterFunction%22%3A%22NaturalColor%22%7D&interpolation=RSP_BilinearInterpolation&f=image",
+          "sha256": "d2f30d3e7fc317f9a5ed2d7ad73c27116d9dd1ac9f933bfcacde2fc74cf2e53b",
+          "bytes": 802745,
+          "width_px": 1600,
+          "height_px": 1600,
+          "bbox": [
+            708661,
+            3644767,
+            709621,
+            3645727
+          ],
+          "x_offset_px": 0,
+          "y_offset_px": 0
+        }
+      ],
+      "export_metadata_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=708661%2C3644767%2C709621%2C3645727&bboxSR=26914&imageSR=26914&size=1600%2C1600&format=jpg&compressionQuality=94&renderingRule=%7B%22rasterFunction%22%3A%22NaturalColor%22%7D&interpolation=RSP_BilinearInterpolation&f=json",
+      "catalog_query_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/query?f=json&geometry=708661%2C3644767%2C709621%2C3645727&geometryType=esriGeometryEnvelope&inSR=26914&returnGeometry=false&outFields=%2A&where=Category%3D1+AND+State%3D%27TX%27&spatialRel=esriSpatialRelIntersects",
+      "intersecting_primary_rasters": [
+        {
+          "raster_name": "m_3209602_se_14_060_20220704",
+          "download_url": "https://earthexplorer.usgs.gov/download/options/naip/3285765",
+          "acquisition_date": 1656892800000,
+          "agency": "USDA",
+          "vendor": "USDA-FSA-APFO",
+          "resolution_value": 0.6,
+          "resolution_units": "METER",
+          "datum": "NAD83"
+        }
+      ]
+    },
+    {
+      "id": "dallas-park",
+      "title": "White Rock Lake, park and shoreline in Dallas",
+      "date": "2022-07-04",
+      "crs": "EPSG:26914",
+      "bbox": [
+        712235,
+        3633483,
+        713195,
+        3634443
+      ],
+      "geotransform": [
+        712235,
+        0.6,
+        0,
+        3634443,
+        0,
+        -0.6
+      ],
+      "approx_center_lon_lat": [
+        -96.72769,
+        32.8231
+      ],
+      "width_px": 1600,
+      "height_px": 1600,
+      "projected_pixel_spacing_m": 0.6,
+      "approx_ground_m_per_pixel": 0.6,
+      "approx_ground_span_m": 960.0,
+      "rights": "US public domain NAIP imagery",
+      "credit": "USGS, USDA, The National Map, NAIP orthoimagery",
+      "rights_source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "images": [
+        {
+          "path": "dallas-park.jpg",
+          "source_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=712235%2C3633483%2C713195%2C3634443&bboxSR=26914&imageSR=26914&size=1600%2C1600&format=jpg&compressionQuality=94&renderingRule=%7B%22rasterFunction%22%3A%22NaturalColor%22%7D&interpolation=RSP_BilinearInterpolation&f=image",
+          "sha256": "b8334415a267e3de78e235292bc87b12b81703159ffbd66b2ec96ffb5b6e5f96",
+          "bytes": 740772,
+          "width_px": 1600,
+          "height_px": 1600,
+          "bbox": [
+            712235,
+            3633483,
+            713195,
+            3634443
+          ],
+          "x_offset_px": 0,
+          "y_offset_px": 0
+        }
+      ],
+      "export_metadata_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=712235%2C3633483%2C713195%2C3634443&bboxSR=26914&imageSR=26914&size=1600%2C1600&format=jpg&compressionQuality=94&renderingRule=%7B%22rasterFunction%22%3A%22NaturalColor%22%7D&interpolation=RSP_BilinearInterpolation&f=json",
+      "catalog_query_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/query?f=json&geometry=712235%2C3633483%2C713195%2C3634443&geometryType=esriGeometryEnvelope&inSR=26914&returnGeometry=false&outFields=%2A&where=Category%3D1+AND+State%3D%27TX%27&spatialRel=esriSpatialRelIntersects",
+      "intersecting_primary_rasters": [
+        {
+          "raster_name": "m_3209611_nw_14_060_20220704",
+          "download_url": "https://earthexplorer.usgs.gov/download/options/naip/3285799",
+          "acquisition_date": 1656892800000,
+          "agency": "USDA",
+          "vendor": "USDA-FSA-APFO",
+          "resolution_value": 0.6,
+          "resolution_units": "METER",
+          "datum": "NAD83"
+        }
+      ]
+    },
+    {
+      "id": "dallas-forest",
+      "title": "Great Trinity Forest area, woodland, ponds and river edge in Dallas",
+      "date": "2022-07-04",
+      "crs": "EPSG:26914",
+      "bbox": [
+        711438,
+        3619910,
+        712398,
+        3620870
+      ],
+      "geotransform": [
+        711438,
+        0.6,
+        0,
+        3620870,
+        0,
+        -0.6
+      ],
+      "approx_center_lon_lat": [
+        -96.7393,
+        32.70091
+      ],
+      "width_px": 1600,
+      "height_px": 1600,
+      "projected_pixel_spacing_m": 0.6,
+      "approx_ground_m_per_pixel": 0.6,
+      "approx_ground_span_m": 960.0,
+      "rights": "US public domain NAIP imagery",
+      "credit": "USGS, USDA, The National Map, NAIP orthoimagery",
+      "rights_source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "images": [
+        {
+          "path": "dallas-forest.jpg",
+          "source_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=711438%2C3619910%2C712398%2C3620870&bboxSR=26914&imageSR=26914&size=1600%2C1600&format=jpg&compressionQuality=94&renderingRule=%7B%22rasterFunction%22%3A%22NaturalColor%22%7D&interpolation=RSP_BilinearInterpolation&f=image",
+          "sha256": "024be48c6d17055b92147673fcbbc88325a18a439c30fec5801ca5640300b2f5",
+          "bytes": 888688,
+          "width_px": 1600,
+          "height_px": 1600,
+          "bbox": [
+            711438,
+            3619910,
+            712398,
+            3620870
+          ],
+          "x_offset_px": 0,
+          "y_offset_px": 0
+        }
+      ],
+      "export_metadata_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=711438%2C3619910%2C712398%2C3620870&bboxSR=26914&imageSR=26914&size=1600%2C1600&format=jpg&compressionQuality=94&renderingRule=%7B%22rasterFunction%22%3A%22NaturalColor%22%7D&interpolation=RSP_BilinearInterpolation&f=json",
+      "catalog_query_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/query?f=json&geometry=711438%2C3619910%2C712398%2C3620870&geometryType=esriGeometryEnvelope&inSR=26914&returnGeometry=false&outFields=%2A&where=Category%3D1+AND+State%3D%27TX%27&spatialRel=esriSpatialRelIntersects",
+      "intersecting_primary_rasters": [
+        {
+          "raster_name": "m_3209619_nw_14_060_20220704",
+          "download_url": "https://earthexplorer.usgs.gov/download/options/naip/3285831",
+          "acquisition_date": 1656892800000,
+          "agency": "USDA",
+          "vendor": "USDA-FSA-APFO",
+          "resolution_value": 0.6,
+          "resolution_units": "METER",
+          "datum": "NAD83"
+        }
+      ]
+    },
+    {
+      "id": "dallas-meadow",
+      "title": "South Dallas, meadow, drainage and woodland edge",
+      "date": "2022-07-04",
+      "crs": "EPSG:26914",
+      "bbox": [
+        713082,
+        3618684,
+        714042,
+        3619644
+      ],
+      "geotransform": [
+        713082,
+        0.6,
+        0,
+        3619644,
+        0,
+        -0.6
+      ],
+      "approx_center_lon_lat": [
+        -96.72205,
+        32.68954
+      ],
+      "width_px": 1600,
+      "height_px": 1600,
+      "projected_pixel_spacing_m": 0.6,
+      "approx_ground_m_per_pixel": 0.6,
+      "approx_ground_span_m": 960.0,
+      "rights": "US public domain NAIP imagery",
+      "credit": "USGS, USDA, The National Map, NAIP orthoimagery",
+      "rights_source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "images": [
+        {
+          "path": "dallas-meadow.jpg",
+          "source_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=713082%2C3618684%2C714042%2C3619644&bboxSR=26914&imageSR=26914&size=1600%2C1600&format=jpg&compressionQuality=94&renderingRule=%7B%22rasterFunction%22%3A%22NaturalColor%22%7D&interpolation=RSP_BilinearInterpolation&f=image",
+          "sha256": "5992da0fdc35a4ca4af5768c20bc3033b30273682e4564151409aa89e7deb822",
+          "bytes": 851055,
+          "width_px": 1600,
+          "height_px": 1600,
+          "bbox": [
+            713082,
+            3618684,
+            714042,
+            3619644
+          ],
+          "x_offset_px": 0,
+          "y_offset_px": 0
+        }
+      ],
+      "export_metadata_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=713082%2C3618684%2C714042%2C3619644&bboxSR=26914&imageSR=26914&size=1600%2C1600&format=jpg&compressionQuality=94&renderingRule=%7B%22rasterFunction%22%3A%22NaturalColor%22%7D&interpolation=RSP_BilinearInterpolation&f=json",
+      "catalog_query_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/query?f=json&geometry=713082%2C3618684%2C714042%2C3619644&geometryType=esriGeometryEnvelope&inSR=26914&returnGeometry=false&outFields=%2A&where=Category%3D1+AND+State%3D%27TX%27&spatialRel=esriSpatialRelIntersects",
+      "intersecting_primary_rasters": [
+        {
+          "raster_name": "m_3209619_nw_14_060_20220704",
+          "download_url": "https://earthexplorer.usgs.gov/download/options/naip/3285831",
+          "acquisition_date": 1656892800000,
+          "agency": "USDA",
+          "vendor": "USDA-FSA-APFO",
+          "resolution_value": 0.6,
+          "resolution_units": "METER",
+          "datum": "NAD83"
+        },
+        {
+          "raster_name": "m_3209619_sw_14_060_20220704",
+          "download_url": "https://earthexplorer.usgs.gov/download/options/naip/3285833",
+          "acquisition_date": 1656892800000,
+          "agency": "USDA",
+          "vendor": "USDA-FSA-APFO",
+          "resolution_value": 0.6,
+          "resolution_units": "METER",
+          "datum": "NAD83"
+        }
+      ]
+    },
+    {
+      "id": "eastfork-wetland",
+      "title": "East Fork constructed wetland near Combine, Texas",
+      "date": "2022-07-04",
+      "crs": "EPSG:26914",
+      "bbox": [
+        734005,
+        3610808,
+        734965,
+        3611768
+      ],
+      "geotransform": [
+        734005,
+        0.6,
+        0,
+        3611768,
+        0,
+        -0.6
+      ],
+      "approx_center_lon_lat": [
+        -96.50103,
+        32.61431
+      ],
+      "width_px": 1600,
+      "height_px": 1600,
+      "projected_pixel_spacing_m": 0.6,
+      "approx_ground_m_per_pixel": 0.6,
+      "approx_ground_span_m": 960.0,
+      "rights": "US public domain NAIP imagery",
+      "credit": "USGS, USDA, The National Map, NAIP orthoimagery",
+      "rights_source": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "images": [
+        {
+          "path": "eastfork-wetland.jpg",
+          "source_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=734005%2C3610808%2C734965%2C3611768&bboxSR=26914&imageSR=26914&size=1600%2C1600&format=jpg&compressionQuality=94&renderingRule=%7B%22rasterFunction%22%3A%22NaturalColor%22%7D&interpolation=RSP_BilinearInterpolation&f=image",
+          "sha256": "749b70b888a568491c4ffd2f0d7d26532a09a8c013353481f4a3bfa3f155fcdf",
+          "bytes": 612358,
+          "width_px": 1600,
+          "height_px": 1600,
+          "bbox": [
+            734005,
+            3610808,
+            734965,
+            3611768
+          ],
+          "x_offset_px": 0,
+          "y_offset_px": 0
+        }
+      ],
+      "export_metadata_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=734005%2C3610808%2C734965%2C3611768&bboxSR=26914&imageSR=26914&size=1600%2C1600&format=jpg&compressionQuality=94&renderingRule=%7B%22rasterFunction%22%3A%22NaturalColor%22%7D&interpolation=RSP_BilinearInterpolation&f=json",
+      "catalog_query_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/query?f=json&geometry=734005%2C3610808%2C734965%2C3611768&geometryType=esriGeometryEnvelope&inSR=26914&returnGeometry=false&outFields=%2A&where=Category%3D1+AND+State%3D%27TX%27&spatialRel=esriSpatialRelIntersects",
+      "intersecting_primary_rasters": [
+        {
+          "raster_name": "m_3209628_ne_14_060_20220704",
+          "download_url": "https://earthexplorer.usgs.gov/download/options/naip/3285866",
+          "acquisition_date": 1656892800000,
+          "agency": "USDA",
+          "vendor": "USDA-FSA-APFO",
+          "resolution_value": 0.6,
+          "resolution_units": "METER",
+          "datum": "NAD83"
+        },
+        {
+          "raster_name": "m_3209629_nw_14_060_20220704",
+          "download_url": "https://earthexplorer.usgs.gov/download/options/naip/3285871",
+          "acquisition_date": 1656892800000,
+          "agency": "USDA",
+          "vendor": "USDA-FSA-APFO",
+          "resolution_value": 0.6,
+          "resolution_units": "METER",
+          "datum": "NAD83"
+        }
+      ],
+      "site_context": "https://wetlandcenter.com/prepare/"
+    },
+    {
+      "id": "houston-harvey",
+      "title": "West Houston, floodwater across residential streets after Hurricane Harvey",
+      "date": "2017-08-30",
+      "crs": "EPSG:3857",
+      "bbox": [
+        -10643397.566541083,
+        3472839.943108698,
+        -10642633.19625823,
+        3473604.3133915495
+      ],
+      "geotransform": [
+        -10643397.566541083,
+        0.5971642834789236,
+        0,
+        3473604.3133915495,
+        0,
+        -0.5971642834789236
+      ],
+      "approx_center_lon_lat": [
+        -95.60783386230469,
+        29.763781314091887
+      ],
+      "width_px": 1280,
+      "height_px": 1280,
+      "projected_pixel_spacing_m": 0.5971642834789236,
+      "approx_ground_m_per_pixel": 0.5183860336630318,
+      "approx_ground_span_m": 663.53,
+      "rights": "CC0-1.0",
+      "credit": "NOAA National Geodetic Survey, Emergency Response Imagery, Hurricane Harvey",
+      "rights_source": "https://www.fisheries.noaa.gov/inport/item/59048",
+      "images": [
+        {
+          "path": "harvey-20170830-z18/61450_108350.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20170830-rgb/18/61450/108350",
+          "sha256": "fbe2d6341c72bc4a99b65674ed778643ced3dd82abc76dd091ca210663d50727",
+          "bytes": 14101,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -10643397.566541083,
+            3473451.4393349793,
+            -10643244.692484511,
+            3473604.3133915495
+          ],
+          "x_offset_px": 0,
+          "y_offset_px": 0
+        },
+        {
+          "path": "harvey-20170830-z18/61451_108350.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20170830-rgb/18/61451/108350",
+          "sha256": "ae1195c837b1ab4727463201da6466b2b6f7af3254ce4dcf94ec4f102df77b68",
+          "bytes": 13867,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -10643244.692484511,
+            3473451.4393349793,
+            -10643091.81842794,
+            3473604.3133915495
+          ],
+          "x_offset_px": 256,
+          "y_offset_px": 0
+        },
+        {
+          "path": "harvey-20170830-z18/61452_108350.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20170830-rgb/18/61452/108350",
+          "sha256": "f830065138dd7358ee5a1b19e135b15db865ace4ce9f0513099da3d62d9a528e",
+          "bytes": 14360,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -10643091.81842794,
+            3473451.4393349793,
+            -10642938.94437137,
+            3473604.3133915495
+          ],
+          "x_offset_px": 512,
+          "y_offset_px": 0
+        },
+        {
+          "path": "harvey-20170830-z18/61453_108350.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20170830-rgb/18/61453/108350",
+          "sha256": "ce04d6cc24396515473ec6f7af433bc37e07533a35abcec5165d4a4f17bd1fee",
+          "bytes": 14231,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -10642938.94437137,
+            3473451.4393349793,
+            -10642786.0703148,
+            3473604.3133915495
+          ],
+          "x_offset_px": 768,
+          "y_offset_px": 0
+        },
+        {
+          "path": "harvey-20170830-z18/61454_108350.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20170830-rgb/18/61454/108350",
+          "sha256": "a5654db2797fafd0434b6a1d9fecd4adbe0a73b292e366f3f9fe3b2f792fb43b",
+          "bytes": 13608,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -10642786.0703148,
+            3473451.4393349793,
+            -10642633.19625823,
+            3473604.3133915495
+          ],
+          "x_offset_px": 1024,
+          "y_offset_px": 0
+        },
+        {
+          "path": "harvey-20170830-z18/61450_108351.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20170830-rgb/18/61450/108351",
+          "sha256": "516ea1b344cecf4543937c57c25f8f83992683f7eed9aabe71cac3737fc26b82",
+          "bytes": 13760,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -10643397.566541083,
+            3473298.565278409,
+            -10643244.692484511,
+            3473451.4393349793
+          ],
+          "x_offset_px": 0,
+          "y_offset_px": 256
+        },
+        {
+          "path": "harvey-20170830-z18/61451_108351.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20170830-rgb/18/61451/108351",
+          "sha256": "a1e7bc35a00ee7247d58dad01ff58cd057a7e09cee58c9aaacb612a99a31b417",
+          "bytes": 14334,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -10643244.692484511,
+            3473298.565278409,
+            -10643091.81842794,
+            3473451.4393349793
+          ],
+          "x_offset_px": 256,
+          "y_offset_px": 256
+        },
+        {
+          "path": "harvey-20170830-z18/61452_108351.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20170830-rgb/18/61452/108351",
+          "sha256": "86078c2ff5380f5c2722f2d1dae89df1388aeab36dd54a5e8cdf330c62960dcf",
+          "bytes": 14605,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -10643091.81842794,
+            3473298.565278409,
+            -10642938.94437137,
+            3473451.4393349793
+          ],
+          "x_offset_px": 512,
+          "y_offset_px": 256
+        },
+        {
+          "path": "harvey-20170830-z18/61453_108351.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20170830-rgb/18/61453/108351",
+          "sha256": "6566d539987082ed59a377d75c9ea7f6fa1cea33e7a0ba78b1f4bc0b6a3ead78",
+          "bytes": 13271,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -10642938.94437137,
+            3473298.565278409,
+            -10642786.0703148,
+            3473451.4393349793
+          ],
+          "x_offset_px": 768,
+          "y_offset_px": 256
+        },
+        {
+          "path": "harvey-20170830-z18/61454_108351.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20170830-rgb/18/61454/108351",
+          "sha256": "ddc8934c4003ba63066a6d29178cadbc988bba04012570173e976d37c227b425",
+          "bytes": 13030,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -10642786.0703148,
+            3473298.565278409,
+            -10642633.19625823,
+            3473451.4393349793
+          ],
+          "x_offset_px": 1024,
+          "y_offset_px": 256
+        },
+        {
+          "path": "harvey-20170830-z18/61450_108352.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20170830-rgb/18/61450/108352",
+          "sha256": "53ac794145c7e403fe23d8c75a17c65ffb4ee4a18978d96f3fbab9084f71b869",
+          "bytes": 14299,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -10643397.566541083,
+            3473145.691221839,
+            -10643244.692484511,
+            3473298.565278409
+          ],
+          "x_offset_px": 0,
+          "y_offset_px": 512
+        },
+        {
+          "path": "harvey-20170830-z18/61451_108352.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20170830-rgb/18/61451/108352",
+          "sha256": "2b3ddec54f34599673b369a39667dd5a1567a6111a93637d546b7802e13a0a1a",
+          "bytes": 14006,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -10643244.692484511,
+            3473145.691221839,
+            -10643091.81842794,
+            3473298.565278409
+          ],
+          "x_offset_px": 256,
+          "y_offset_px": 512
+        },
+        {
+          "path": "harvey-20170830-z18/61452_108352.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20170830-rgb/18/61452/108352",
+          "sha256": "477ea377d1d11313b4f35614fcb55c022cf9912e56907ea4f8cd24ad7a404830",
+          "bytes": 14243,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -10643091.81842794,
+            3473145.691221839,
+            -10642938.94437137,
+            3473298.565278409
+          ],
+          "x_offset_px": 512,
+          "y_offset_px": 512
+        },
+        {
+          "path": "harvey-20170830-z18/61453_108352.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20170830-rgb/18/61453/108352",
+          "sha256": "993b5f9d0a6f7f24f6874423803e6bd14366c282a10e49bbaabe8b641b61a9da",
+          "bytes": 13001,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -10642938.94437137,
+            3473145.691221839,
+            -10642786.0703148,
+            3473298.565278409
+          ],
+          "x_offset_px": 768,
+          "y_offset_px": 512
+        },
+        {
+          "path": "harvey-20170830-z18/61454_108352.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20170830-rgb/18/61454/108352",
+          "sha256": "d584beb532718360de45d62696a8d3781fd4297ac5a26d65a0c759807b96b91a",
+          "bytes": 13148,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -10642786.0703148,
+            3473145.691221839,
+            -10642633.19625823,
+            3473298.565278409
+          ],
+          "x_offset_px": 1024,
+          "y_offset_px": 512
+        },
+        {
+          "path": "harvey-20170830-z18/61450_108353.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20170830-rgb/18/61450/108353",
+          "sha256": "3b151ce04198be257eb42beefcc26b271c89d5bcae12972cd9b8b55f0dfd886c",
+          "bytes": 12872,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -10643397.566541083,
+            3472992.817165268,
+            -10643244.692484511,
+            3473145.691221839
+          ],
+          "x_offset_px": 0,
+          "y_offset_px": 768
+        },
+        {
+          "path": "harvey-20170830-z18/61451_108353.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20170830-rgb/18/61451/108353",
+          "sha256": "43257f649aac2cfb552f32e481c848a0042e18b4cdb4574b40ea073513850b89",
+          "bytes": 12256,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -10643244.692484511,
+            3472992.817165268,
+            -10643091.81842794,
+            3473145.691221839
+          ],
+          "x_offset_px": 256,
+          "y_offset_px": 768
+        },
+        {
+          "path": "harvey-20170830-z18/61452_108353.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20170830-rgb/18/61452/108353",
+          "sha256": "109e778dd5f9cd64b65a3a4c15bb7983056ebd471c07bf80714a25ca5928791c",
+          "bytes": 11926,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -10643091.81842794,
+            3472992.817165268,
+            -10642938.94437137,
+            3473145.691221839
+          ],
+          "x_offset_px": 512,
+          "y_offset_px": 768
+        },
+        {
+          "path": "harvey-20170830-z18/61453_108353.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20170830-rgb/18/61453/108353",
+          "sha256": "1f12f08e7ff2e07f1e4b4e1c550e6b4ba312ab6f443df95954e93f023e6c7df5",
+          "bytes": 11224,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -10642938.94437137,
+            3472992.817165268,
+            -10642786.0703148,
+            3473145.691221839
+          ],
+          "x_offset_px": 768,
+          "y_offset_px": 768
+        },
+        {
+          "path": "harvey-20170830-z18/61454_108353.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20170830-rgb/18/61454/108353",
+          "sha256": "287dcfd4bcbe937f4967b7094ccb654294b5bbe387b55ab1f7d637a8444ac8b5",
+          "bytes": 11793,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -10642786.0703148,
+            3472992.817165268,
+            -10642633.19625823,
+            3473145.691221839
+          ],
+          "x_offset_px": 1024,
+          "y_offset_px": 768
+        },
+        {
+          "path": "harvey-20170830-z18/61450_108354.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20170830-rgb/18/61450/108354",
+          "sha256": "7eab21e632946a8962a0b9e6e568a079560ade79b6a848ecdfb2e887cc0bedbf",
+          "bytes": 11642,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -10643397.566541083,
+            3472839.943108698,
+            -10643244.692484511,
+            3472992.817165268
+          ],
+          "x_offset_px": 0,
+          "y_offset_px": 1024
+        },
+        {
+          "path": "harvey-20170830-z18/61451_108354.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20170830-rgb/18/61451/108354",
+          "sha256": "55ab4323794d4d78e42ac60f2b1b6d2d4853ebe414258c231341c94b197c3b0e",
+          "bytes": 11240,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -10643244.692484511,
+            3472839.943108698,
+            -10643091.81842794,
+            3472992.817165268
+          ],
+          "x_offset_px": 256,
+          "y_offset_px": 1024
+        },
+        {
+          "path": "harvey-20170830-z18/61452_108354.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20170830-rgb/18/61452/108354",
+          "sha256": "4d0d917a82a8dcb55de212cb21cf3aca5ae1bd8c325cbb233b325410b1e4c25b",
+          "bytes": 12061,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -10643091.81842794,
+            3472839.943108698,
+            -10642938.94437137,
+            3472992.817165268
+          ],
+          "x_offset_px": 512,
+          "y_offset_px": 1024
+        },
+        {
+          "path": "harvey-20170830-z18/61453_108354.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20170830-rgb/18/61453/108354",
+          "sha256": "9a39e9afae13effead8d49c195ed857860b9d3aa5a299be904096c71a0461409",
+          "bytes": 11597,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -10642938.94437137,
+            3472839.943108698,
+            -10642786.0703148,
+            3472992.817165268
+          ],
+          "x_offset_px": 768,
+          "y_offset_px": 1024
+        },
+        {
+          "path": "harvey-20170830-z18/61454_108354.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20170830-rgb/18/61454/108354",
+          "sha256": "a447e9ece1d871d0e0bb9ee80746ddae83236432136fcbe90cf3216dbef8020e",
+          "bytes": 10783,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -10642786.0703148,
+            3472839.943108698,
+            -10642633.19625823,
+            3472992.817165268
+          ],
+          "x_offset_px": 1024,
+          "y_offset_px": 1024
+        }
+      ],
+      "layer": "20170830-rgb",
+      "matrix_zoom": 18,
+      "first_col": 61450,
+      "first_row": 108350,
+      "tile_layout": "XYZ, 256px, increasing rows southward",
+      "viewer": "https://storms.ngs.noaa.gov/storms/harvey/index.html",
+      "template_source": "https://storms.ngs.noaa.gov/storms/harvey/js/app.js",
+      "bbox_lon_lat": [
+        -95.61126708984375,
+        29.760800955544514,
+        -95.60440063476562,
+        29.766761583985758
+      ]
+    },
+    {
+      "id": "fort-myers-ian",
+      "title": "Fort Myers Beach, storm damage after Hurricane Ian",
+      "date": "2022-09-30",
+      "crs": "EPSG:3857",
+      "bbox": [
+        -9122988.636920642,
+        3055111.5835302095,
+        -9122606.451779215,
+        3055493.7686716355
+      ],
+      "geotransform": [
+        -9122988.636920642,
+        0.2985821417401894,
+        0,
+        3055493.7686716355,
+        0,
+        -0.2985821417401894
+      ],
+      "approx_center_lon_lat": [
+        -81.95148468017578,
+        26.45305388098707
+      ],
+      "width_px": 1280,
+      "height_px": 1280,
+      "projected_pixel_spacing_m": 0.2985821417401894,
+      "approx_ground_m_per_pixel": 0.2673204899005406,
+      "approx_ground_span_m": 342.17,
+      "rights": "CC0-1.0",
+      "credit": "NOAA National Geodetic Survey, Emergency Response Imagery, Hurricane Ian",
+      "rights_source": "https://www.fisheries.noaa.gov/inport/item/67923",
+      "images": [
+        {
+          "path": "ian-20220930b-z19/142791_222170.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/19/142791/222170",
+          "sha256": "3497285e586d35175db596bab36c2ec5a76ec6bb578b9d1906423f51aeaa7408",
+          "bytes": 19314,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122988.636920642,
+            3055417.3316433504,
+            -9122912.199892357,
+            3055493.7686716355
+          ],
+          "x_offset_px": 0,
+          "y_offset_px": 0
+        },
+        {
+          "path": "ian-20220930b-z19/142792_222170.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/19/142792/222170",
+          "sha256": "c3f01148b7843b53f058cb4c382a4714fc66781cf95880403e0a7ba02810166c",
+          "bytes": 16185,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122912.199892357,
+            3055417.3316433504,
+            -9122835.762864072,
+            3055493.7686716355
+          ],
+          "x_offset_px": 256,
+          "y_offset_px": 0
+        },
+        {
+          "path": "ian-20220930b-z19/142793_222170.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/19/142793/222170",
+          "sha256": "679b94521b94a9b7e878e6785c9c3a4088c54604419276eb8e5c4b28b9d02e34",
+          "bytes": 19563,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122835.762864072,
+            3055417.3316433504,
+            -9122759.325835787,
+            3055493.7686716355
+          ],
+          "x_offset_px": 512,
+          "y_offset_px": 0
+        },
+        {
+          "path": "ian-20220930b-z19/142794_222170.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/19/142794/222170",
+          "sha256": "a99d3397c8296631a05fac683d4f263e1f94c91b14cf957d52f0ed49fd08e22c",
+          "bytes": 18262,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122759.325835787,
+            3055417.3316433504,
+            -9122682.888807502,
+            3055493.7686716355
+          ],
+          "x_offset_px": 768,
+          "y_offset_px": 0
+        },
+        {
+          "path": "ian-20220930b-z19/142795_222170.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/19/142795/222170",
+          "sha256": "f1cceedd405aa37df4ce7f4eefdc6c7b5299f9a12816c75338cccc4904b5df74",
+          "bytes": 17386,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122682.888807502,
+            3055417.3316433504,
+            -9122606.451779215,
+            3055493.7686716355
+          ],
+          "x_offset_px": 1024,
+          "y_offset_px": 0
+        },
+        {
+          "path": "ian-20220930b-z19/142791_222171.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/19/142791/222171",
+          "sha256": "166cba065d3b13b7ac83e9e3a220bdf5e6033d72df66a8df98273ddc9e8c5e1a",
+          "bytes": 20956,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122988.636920642,
+            3055340.8946150653,
+            -9122912.199892357,
+            3055417.3316433504
+          ],
+          "x_offset_px": 0,
+          "y_offset_px": 256
+        },
+        {
+          "path": "ian-20220930b-z19/142792_222171.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/19/142792/222171",
+          "sha256": "49a6dde2d33046fae5391b7bccfd3653de2bcbf8977e860b2c897de4c925c154",
+          "bytes": 16874,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122912.199892357,
+            3055340.8946150653,
+            -9122835.762864072,
+            3055417.3316433504
+          ],
+          "x_offset_px": 256,
+          "y_offset_px": 256
+        },
+        {
+          "path": "ian-20220930b-z19/142793_222171.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/19/142793/222171",
+          "sha256": "ff4cd1c3995e5d98b24bb3704409ac8a6fcc36cf65d8701cc4865cd5dc4371a6",
+          "bytes": 18489,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122835.762864072,
+            3055340.8946150653,
+            -9122759.325835787,
+            3055417.3316433504
+          ],
+          "x_offset_px": 512,
+          "y_offset_px": 256
+        },
+        {
+          "path": "ian-20220930b-z19/142794_222171.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/19/142794/222171",
+          "sha256": "962b00ca23002c52a4a6361a741dd756f45e5b33d075bd749243fcd9e9f7443e",
+          "bytes": 18004,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122759.325835787,
+            3055340.8946150653,
+            -9122682.888807502,
+            3055417.3316433504
+          ],
+          "x_offset_px": 768,
+          "y_offset_px": 256
+        },
+        {
+          "path": "ian-20220930b-z19/142795_222171.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/19/142795/222171",
+          "sha256": "44668e14bf6283a5c1e07e1b7dbc65fefe3047f8f7aaafa8b662d921683322a8",
+          "bytes": 14781,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122682.888807502,
+            3055340.8946150653,
+            -9122606.451779215,
+            3055417.3316433504
+          ],
+          "x_offset_px": 1024,
+          "y_offset_px": 256
+        },
+        {
+          "path": "ian-20220930b-z19/142791_222172.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/19/142791/222172",
+          "sha256": "1d08dfd0f444416fafe703b72b3042e418b05b5068a3a09538a304526a2779de",
+          "bytes": 21508,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122988.636920642,
+            3055264.45758678,
+            -9122912.199892357,
+            3055340.8946150653
+          ],
+          "x_offset_px": 0,
+          "y_offset_px": 512
+        },
+        {
+          "path": "ian-20220930b-z19/142792_222172.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/19/142792/222172",
+          "sha256": "e7a9ff7f1b966eb14c13d48496a3f1fe0dd481db53a6824c06ab2afdc5f372c7",
+          "bytes": 18983,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122912.199892357,
+            3055264.45758678,
+            -9122835.762864072,
+            3055340.8946150653
+          ],
+          "x_offset_px": 256,
+          "y_offset_px": 512
+        },
+        {
+          "path": "ian-20220930b-z19/142793_222172.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/19/142793/222172",
+          "sha256": "8ce84668346cc8fae1263b7df9b33b0db4ccfa6985f70b3bd95463e75a4557a2",
+          "bytes": 22328,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122835.762864072,
+            3055264.45758678,
+            -9122759.325835787,
+            3055340.8946150653
+          ],
+          "x_offset_px": 512,
+          "y_offset_px": 512
+        },
+        {
+          "path": "ian-20220930b-z19/142794_222172.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/19/142794/222172",
+          "sha256": "0d7ad1f001db829d69f98c5cc1ba57b6c3d366c059a99b04b19cc4ccbf04b20a",
+          "bytes": 19487,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122759.325835787,
+            3055264.45758678,
+            -9122682.888807502,
+            3055340.8946150653
+          ],
+          "x_offset_px": 768,
+          "y_offset_px": 512
+        },
+        {
+          "path": "ian-20220930b-z19/142795_222172.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/19/142795/222172",
+          "sha256": "a31026ed9299e512c0c460ad2f3966eec1eb883c6453a5c847a5058df62ed05d",
+          "bytes": 16525,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122682.888807502,
+            3055264.45758678,
+            -9122606.451779215,
+            3055340.8946150653
+          ],
+          "x_offset_px": 1024,
+          "y_offset_px": 512
+        },
+        {
+          "path": "ian-20220930b-z19/142791_222173.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/19/142791/222173",
+          "sha256": "997b2fe4ceac90403dfdedf3e2da68a122e8d3ff327cfd02f92d53ca4cf46688",
+          "bytes": 20026,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122988.636920642,
+            3055188.020558495,
+            -9122912.199892357,
+            3055264.45758678
+          ],
+          "x_offset_px": 0,
+          "y_offset_px": 768
+        },
+        {
+          "path": "ian-20220930b-z19/142792_222173.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/19/142792/222173",
+          "sha256": "c8954ba90369294674f8f9093f4787b8749da82b260e1b7c15d66d0740a6a2d0",
+          "bytes": 21571,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122912.199892357,
+            3055188.020558495,
+            -9122835.762864072,
+            3055264.45758678
+          ],
+          "x_offset_px": 256,
+          "y_offset_px": 768
+        },
+        {
+          "path": "ian-20220930b-z19/142793_222173.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/19/142793/222173",
+          "sha256": "019f4adb1f403b5a8c6c761ebd0bdb1de2227a9f093519b74d0f451079dcd33f",
+          "bytes": 22178,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122835.762864072,
+            3055188.020558495,
+            -9122759.325835787,
+            3055264.45758678
+          ],
+          "x_offset_px": 512,
+          "y_offset_px": 768
+        },
+        {
+          "path": "ian-20220930b-z19/142794_222173.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/19/142794/222173",
+          "sha256": "294cc7d7bb196021e34c70fde61f2fc67fdb68f58e404db5b55c0cb9d71d4f87",
+          "bytes": 17562,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122759.325835787,
+            3055188.020558495,
+            -9122682.888807502,
+            3055264.45758678
+          ],
+          "x_offset_px": 768,
+          "y_offset_px": 768
+        },
+        {
+          "path": "ian-20220930b-z19/142795_222173.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/19/142795/222173",
+          "sha256": "1f1713ff12a16ff6f1503e63037ececa96482aa9f75a354041616ad752462bd2",
+          "bytes": 16774,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122682.888807502,
+            3055188.020558495,
+            -9122606.451779215,
+            3055264.45758678
+          ],
+          "x_offset_px": 1024,
+          "y_offset_px": 768
+        },
+        {
+          "path": "ian-20220930b-z19/142791_222174.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/19/142791/222174",
+          "sha256": "a1e134f03f98d6cfca40ae3da325bf1f671cb6a0a939f414ca9ebe380509b454",
+          "bytes": 17428,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122988.636920642,
+            3055111.5835302095,
+            -9122912.199892357,
+            3055188.020558495
+          ],
+          "x_offset_px": 0,
+          "y_offset_px": 1024
+        },
+        {
+          "path": "ian-20220930b-z19/142792_222174.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/19/142792/222174",
+          "sha256": "ddc38aa59c3512f814df318e56f23bb368f612b5bd8d237a8f7cc92bd3cdf7ff",
+          "bytes": 19440,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122912.199892357,
+            3055111.5835302095,
+            -9122835.762864072,
+            3055188.020558495
+          ],
+          "x_offset_px": 256,
+          "y_offset_px": 1024
+        },
+        {
+          "path": "ian-20220930b-z19/142793_222174.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/19/142793/222174",
+          "sha256": "83b64255a0fd2ae244abdc24167ae23d0c2db9f2093125f6c56000c3c27d7fd3",
+          "bytes": 19120,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122835.762864072,
+            3055111.5835302095,
+            -9122759.325835787,
+            3055188.020558495
+          ],
+          "x_offset_px": 512,
+          "y_offset_px": 1024
+        },
+        {
+          "path": "ian-20220930b-z19/142794_222174.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/19/142794/222174",
+          "sha256": "a2fdafcda163a66561dea1f919a736416f011854d24697148c63751af3b11bd1",
+          "bytes": 17022,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122759.325835787,
+            3055111.5835302095,
+            -9122682.888807502,
+            3055188.020558495
+          ],
+          "x_offset_px": 768,
+          "y_offset_px": 1024
+        },
+        {
+          "path": "ian-20220930b-z19/142795_222174.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/19/142795/222174",
+          "sha256": "33515bdad4fa493608a537a23b9c9336efc9fe92fbc7df88b3b97c892bb5d24e",
+          "bytes": 18822,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122682.888807502,
+            3055111.5835302095,
+            -9122606.451779215,
+            3055188.020558495
+          ],
+          "x_offset_px": 1024,
+          "y_offset_px": 1024
+        }
+      ],
+      "layer": "20220930b-rgb",
+      "matrix_zoom": 19,
+      "first_col": 142791,
+      "first_row": 222170,
+      "tile_layout": "XYZ, 256px, increasing rows southward",
+      "viewer": "https://storms.ngs.noaa.gov/storms/ian/index.html",
+      "template_source": "https://storms.ngs.noaa.gov/storms/ian/services/WMTSCapabilities.xml",
+      "bbox_lon_lat": [
+        -81.95320129394531,
+        26.451516987007555,
+        -81.94976806640625,
+        26.45459075445478
+      ]
+    },
+    {
+      "id": "fort-myers-shore",
+      "title": "Fort Myers Beach, shoreline and beachfront after Hurricane Ian",
+      "date": "2022-09-30",
+      "crs": "EPSG:3857",
+      "bbox": [
+        -9122912.199892357,
+        3054729.398388784,
+        -9122300.703666074,
+        3055340.8946150653
+      ],
+      "geotransform": [
+        -9122912.199892357,
+        0.5971642834792874,
+        0,
+        3055340.8946150653,
+        0,
+        -0.5971642834792874
+      ],
+      "approx_center_lon_lat": [
+        -81.94976806640625,
+        26.450902223672628
+      ],
+      "width_px": 1024,
+      "height_px": 1024,
+      "projected_pixel_spacing_m": 0.5971642834792874,
+      "approx_ground_m_per_pixel": 0.5346509692353965,
+      "approx_ground_span_m": 547.48,
+      "rights": "CC0-1.0",
+      "credit": "NOAA National Geodetic Survey, Emergency Response Imagery, Hurricane Ian",
+      "rights_source": "https://www.fisheries.noaa.gov/inport/item/67923",
+      "images": [
+        {
+          "path": "ian-20220930b-z18/71396_111086.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/18/71396/111086",
+          "sha256": "affb430e36eddd71134b24127c873e554ac63b8e911bfe26dbaea5db4013c08c",
+          "bytes": 26084,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122912.199892357,
+            3055188.020558495,
+            -9122759.325835787,
+            3055340.8946150653
+          ],
+          "x_offset_px": 0,
+          "y_offset_px": 0
+        },
+        {
+          "path": "ian-20220930b-z18/71397_111086.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/18/71397/111086",
+          "sha256": "d55465058cfe2edc63fa64f5ad5fc668388c9a0371ce2a65e58c08586304eeec",
+          "bytes": 22091,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122759.325835787,
+            3055188.020558495,
+            -9122606.451779215,
+            3055340.8946150653
+          ],
+          "x_offset_px": 256,
+          "y_offset_px": 0
+        },
+        {
+          "path": "ian-20220930b-z18/71398_111086.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/18/71398/111086",
+          "sha256": "cd5cdce14ab4228ec871c87c9afec280a96ceec5f89f2f40daab2750393b7ed6",
+          "bytes": 22652,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122606.451779215,
+            3055188.020558495,
+            -9122453.577722644,
+            3055340.8946150653
+          ],
+          "x_offset_px": 512,
+          "y_offset_px": 0
+        },
+        {
+          "path": "ian-20220930b-z18/71399_111086.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/18/71399/111086",
+          "sha256": "b875317d85f6af34b448ea8a677548830a25a2d96b27766a8ede63d629be27fe",
+          "bytes": 22738,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122453.577722644,
+            3055188.020558495,
+            -9122300.703666074,
+            3055340.8946150653
+          ],
+          "x_offset_px": 768,
+          "y_offset_px": 0
+        },
+        {
+          "path": "ian-20220930b-z18/71396_111087.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/18/71396/111087",
+          "sha256": "11a294693c5a74c0e6e398f25c50ba5a38ae728eb14d8fc4e3dc079707179a8f",
+          "bytes": 23102,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122912.199892357,
+            3055035.1465019244,
+            -9122759.325835787,
+            3055188.020558495
+          ],
+          "x_offset_px": 0,
+          "y_offset_px": 256
+        },
+        {
+          "path": "ian-20220930b-z18/71397_111087.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/18/71397/111087",
+          "sha256": "d6bf17ab8bb1700869c117a4ddc10aed56ac8fc71224c38f88979b6651bb59ba",
+          "bytes": 21304,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122759.325835787,
+            3055035.1465019244,
+            -9122606.451779215,
+            3055188.020558495
+          ],
+          "x_offset_px": 256,
+          "y_offset_px": 256
+        },
+        {
+          "path": "ian-20220930b-z18/71398_111087.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/18/71398/111087",
+          "sha256": "2c0b7883ecdbf2520739c5420de4bdfdb5cd31c7e08953cab4cd158a29ad8f15",
+          "bytes": 21552,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122606.451779215,
+            3055035.1465019244,
+            -9122453.577722644,
+            3055188.020558495
+          ],
+          "x_offset_px": 512,
+          "y_offset_px": 256
+        },
+        {
+          "path": "ian-20220930b-z18/71399_111087.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/18/71399/111087",
+          "sha256": "1eab43c163d130c58c08f7826d8aa417301a72b7a67d2e267dd39089a580f4af",
+          "bytes": 22348,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122453.577722644,
+            3055035.1465019244,
+            -9122300.703666074,
+            3055188.020558495
+          ],
+          "x_offset_px": 768,
+          "y_offset_px": 256
+        },
+        {
+          "path": "ian-20220930b-z18/71396_111088.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/18/71396/111088",
+          "sha256": "5fbc10ad86d98689f7e98bb9d2ca08858ecf262a9e77b7c0d1176d00eb3d73c4",
+          "bytes": 11115,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122912.199892357,
+            3054882.272445354,
+            -9122759.325835787,
+            3055035.1465019244
+          ],
+          "x_offset_px": 0,
+          "y_offset_px": 512
+        },
+        {
+          "path": "ian-20220930b-z18/71397_111088.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/18/71397/111088",
+          "sha256": "66ae24c4b55fe20bed7232dd8da4d0de047a1c713faa5ce7e0d5a8717325a4d8",
+          "bytes": 13649,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122759.325835787,
+            3054882.272445354,
+            -9122606.451779215,
+            3055035.1465019244
+          ],
+          "x_offset_px": 256,
+          "y_offset_px": 512
+        },
+        {
+          "path": "ian-20220930b-z18/71398_111088.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/18/71398/111088",
+          "sha256": "5b2b4e7ecd8924b4b8f1d360ca60609c3df47ac0ddbcf4ff2aa74c2bff4bb612",
+          "bytes": 19022,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122606.451779215,
+            3054882.272445354,
+            -9122453.577722644,
+            3055035.1465019244
+          ],
+          "x_offset_px": 512,
+          "y_offset_px": 512
+        },
+        {
+          "path": "ian-20220930b-z18/71399_111088.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/18/71399/111088",
+          "sha256": "242eea665d978646113bdb047a9d36084d5a0007a1b60e226170a92105162079",
+          "bytes": 22141,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122453.577722644,
+            3054882.272445354,
+            -9122300.703666074,
+            3055035.1465019244
+          ],
+          "x_offset_px": 768,
+          "y_offset_px": 512
+        },
+        {
+          "path": "ian-20220930b-z18/71396_111089.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/18/71396/111089",
+          "sha256": "f833424e6867541817d37152eb46056b900fe6f786296aea78686b401406324a",
+          "bytes": 12459,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122912.199892357,
+            3054729.398388784,
+            -9122759.325835787,
+            3054882.272445354
+          ],
+          "x_offset_px": 0,
+          "y_offset_px": 768
+        },
+        {
+          "path": "ian-20220930b-z18/71397_111089.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/18/71397/111089",
+          "sha256": "056f6318b9c4cc43db949632168d730038b28eca67aa8478f1a5aa139b7fd9c4",
+          "bytes": 10596,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122759.325835787,
+            3054729.398388784,
+            -9122606.451779215,
+            3054882.272445354
+          ],
+          "x_offset_px": 256,
+          "y_offset_px": 768
+        },
+        {
+          "path": "ian-20220930b-z18/71398_111089.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/18/71398/111089",
+          "sha256": "331ddb0c14e39b400cff753a109f6908de9979d006e0d2c2873021d536fd96ed",
+          "bytes": 10131,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122606.451779215,
+            3054729.398388784,
+            -9122453.577722644,
+            3054882.272445354
+          ],
+          "x_offset_px": 512,
+          "y_offset_px": 768
+        },
+        {
+          "path": "ian-20220930b-z18/71399_111089.jpg",
+          "source_url": "https://stormscdn.ngs.noaa.gov/20220930b-rgb/18/71399/111089",
+          "sha256": "9c6855b0e926886315ac0340c4876cf113c2fe92866b9dd247b2a34b6ccd7e7e",
+          "bytes": 11455,
+          "width_px": 256,
+          "height_px": 256,
+          "bbox": [
+            -9122453.577722644,
+            3054729.398388784,
+            -9122300.703666074,
+            3054882.272445354
+          ],
+          "x_offset_px": 768,
+          "y_offset_px": 768
+        }
+      ],
+      "layer": "20220930b-rgb",
+      "matrix_zoom": 18,
+      "first_col": 71396,
+      "first_row": 111086,
+      "tile_layout": "XYZ, 256px, increasing rows southward",
+      "viewer": "https://storms.ngs.noaa.gov/storms/ian/index.html",
+      "template_source": "https://storms.ngs.noaa.gov/storms/ian/services/WMTSCapabilities.xml",
+      "bbox_lon_lat": [
+        -81.9525146484375,
+        26.44844313751642,
+        -81.947021484375,
+        26.453361257321585
+      ]
+    }
+  ]
+}
