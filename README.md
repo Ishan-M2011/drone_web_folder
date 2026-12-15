@@ -38,6 +38,16 @@ Open [Flight Lab](http://127.0.0.1:8841/). The build verifies the ZIP, [88 indiv
 - Check `/healthz` for readiness, five demo flights and 72 views. Run one worker to share one CPU graph. Use an instance with adequate CPU and memory for video decoding.
 - The site needs no live drone, socket relay, graphical display, training libraries, external media player, separate web build or persistent database. New comparison and study results are returned to the browser. Download them before closing the page.
 
+### If GitHub returns 404 while building on Render
+
+The public website repository and private release repository are separate. GitHub can [return 404 for a private file without access](https://docs.github.com/en/rest/using-the-rest-api/troubleshooting-the-rest-api#404-not-found-for-an-existing-resource).
+
+1. In [Fine-grained personal access tokens](https://github.com/settings/personal-access-tokens), edit the token used by Render. The resource owner should be `Ishan-M2011`. Under **Repository access → Only select repositories**, select **safety_drone_model**.
+2. Under **Repository permissions**, grant [Contents → Read-only](https://docs.github.com/en/rest/releases/assets#get-a-release-asset). GitHub includes Metadata read access automatically. No write access is needed.
+3. If replacing the token, paste the new value into **Environment → AIDER_ASSET_TOKEN** on the Render web service. Keep it out of code and logs. Choose **Save, rebuild, and deploy**. If you edited the existing token in place, deploy the latest commit.
+
+The build uses both pinned private release files. On a 404 it checks the release tag, retries an asset re-uploaded with a different ID and verifies the expected SHA-256. If the repository is inaccessible, the log identifies the missing access without printing credentials.
+
 ## Reproduction and tests
 
 ```sh

@@ -1,5 +1,6 @@
 """Render and clean checkout build. Fail closed if any reviewed bytes change."""
 
+import json
 import os
 import ssl
 import shutil
@@ -29,47 +30,145 @@ class SafeRedirect(urllib.request.HTTPRedirectHandler):
         return redirect
 
 
-def download_asset(asset_id, file):
-    token = os.getenv("AIDER_ASSET_TOKEN")
-    if not token:
-        raise RuntimeError(
-            "Supply AIDER_ASSET_TOKEN for the private GitHub release or supply both offline release files."
+REPO = "Ishan-M2011/safety_drone_model"
+API = f"https://api.github.com/repos/{REPO}"
+ACCESS_HELP = (
+    f"Check the fine-grained token's Repository access includes {REPO} "
+    "(the private asset repository). Set Contents to Read-only. "
+    "Save the token as AIDER_ASSET_TOKEN in Render Environment, then rebuild."
+)
+
+
+class AssetError(RuntimeError):
+    """A safe build error. Never include headers, response bodies or signed URLs."""
+
+
+def asset_token():
+    value = os.environ.get("AIDER_ASSET_TOKEN", "").strip()
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
+        value = value[1:-1].strip()
+    parts = value.split(maxsplit=1)
+    if len(parts) == 2 and parts[0].lower() in {"bearer", "token"}:
+        value = parts[1].strip()
+    if not value:
+        raise AssetError("Missing AIDER_ASSET_TOKEN. " + ACCESS_HELP)
+    if not value.isascii() or not value.isprintable() or " " in value or "=" in value:
+        raise AssetError(
+            "Invalid AIDER_ASSET_TOKEN format. Paste only the GitHub token value."
         )
-    url = (
-        "https://api.github.com/repos/Ishan-M2011/safety_drone_model/releases/assets/"
-        + str(int(asset_id))
-    )
+    return value
+
+
+def github_request(endpoint, token, binary=False):
     request = urllib.request.Request(
-        url, headers={"Accept": "application/octet-stream"}
+        API + endpoint,
+        headers={
+            "Accept": "application/octet-stream"
+            if binary
+            else "application/vnd.github+json",
+            "User-Agent": "AIDER-Flight-Lab-build",
+        },
     )
     request.add_unredirected_header("Authorization", "Bearer " + token)
+    return request
+
+
+def release_asset(opener, token, name, expected_hash):
+    """Recover an asset re-uploaded under a new ID, without relaxing the hash pin."""
+    tag = read(ROOT / "protocols" / "assets.json")["release_tag"]
+    try:
+        with opener.open(
+            github_request(f"/releases/tags/{tag}", token), timeout=30
+        ) as response:
+            release = json.load(response)
+    except HTTPError as exc:
+        if exc.code != 404:
+            raise
+        exc.close()
+        # Metadata access accompanies a fine-grained token's selected repositories.
+        try:
+            with opener.open(github_request("", token), timeout=30):
+                pass
+        except HTTPError as repo_error:
+            if repo_error.code != 404:
+                raise
+            repo_error.close()
+            raise AssetError(
+                f"GitHub 404. This Render build cannot see {REPO}. " + ACCESS_HELP
+            ) from None
+        raise AssetError(
+            f"GitHub 404. The repository is visible, but the release {tag} is unavailable. "
+            "Check the release tag and Contents read access."
+        ) from None
+    for asset in release.get("assets", []):
+        if asset["name"] == name and asset["state"] == "uploaded":
+            if asset.get("digest") and asset["digest"] != "sha256:" + expected_hash:
+                raise AssetError(
+                    f"Release checksum changed for {name}. Refusing the replacement."
+                )
+            return int(asset["id"])
+    raise AssetError(f"Release {tag} is readable but is missing {name}.")
+
+
+def download_asset(lock, name, file):
+    token = asset_token()
     opener = urllib.request.build_opener(
         SafeRedirect(),
         urllib.request.HTTPSHandler(
             context=ssl.create_default_context(cafile=certifi.where())
         ),
     )
+    asset_id = int(lock["asset_id"])
+    print(f"Fetching {name} from {REPO}", flush=True)
+
+    def fetch(ident):
+        request = github_request(f"/releases/assets/{ident}", token, binary=True)
+        with opener.open(request, timeout=180) as response, file.open("wb") as out:
+            shutil.copyfileobj(response, out)
+            expected = response.headers.get("Content-Length")
+            if expected and out.tell() != int(expected):
+                raise ConnectionError("Incomplete release download")
+
     for attempt in range(3):
         try:
-            with opener.open(request, timeout=180) as response, file.open("wb") as out:
-                shutil.copyfileobj(response, out)
-                expected = response.headers.get("Content-Length")
-                if expected and out.tell() != int(expected):
-                    raise ConnectionError("Incomplete release download")
+            try:
+                fetch(asset_id)
+            except HTTPError as error:
+                if error.code != 404:
+                    raise
+                error.close()
+                asset_id = release_asset(opener, token, name, lock["sha256"])
+                fetch(asset_id)
             return
-        except (URLError, ConnectionError, TimeoutError, IncompleteRead) as error:
-            if isinstance(error, HTTPError) and error.code not in (
-                408,
-                429,
-                500,
-                502,
-                503,
-                504,
+        except HTTPError as error:
+            error.close()
+            if error.code == 401:
+                raise AssetError(
+                    "GitHub rejected AIDER_ASSET_TOKEN (401). Replace the invalid or expired token and rebuild."
+                ) from None
+            if (
+                error.code == 403
+                and error.headers
+                and error.headers.get("X-RateLimit-Remaining") == "0"
             ):
-                raise
-            if attempt == 2:
-                raise
-            sleep(2**attempt)
+                raise AssetError(
+                    "GitHub API rate limit reached. Rebuild after the limit resets."
+                ) from None
+            if error.code in (403, 404):
+                raise AssetError(
+                    f"GitHub could not serve {name} (HTTP {error.code}). " + ACCESS_HELP
+                ) from None
+            if error.code not in (408, 429, 500, 502, 503, 504):
+                raise AssetError(
+                    f"GitHub returned HTTP {error.code} while downloading {name}."
+                ) from None
+        except (URLError, ConnectionError, TimeoutError, IncompleteRead):
+            pass
+        if attempt == 2:
+            raise AssetError(
+                f"Could not download {name} after three attempts. Check connectivity and retry."
+            )
+        sleep(2**attempt)
 
 
 def install_results():
@@ -89,7 +188,7 @@ def install_results():
             file = Path(offline) if offline else sibling
         else:
             file = Path(tmp) / "study-results.json"
-            download_asset(lock["asset_id"], file)
+            download_asset(lock, "study-results.json", file)
         if sha256_file(file) != lock["sha256"]:
             raise ValueError("Invalid frozen study result")
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -112,7 +211,7 @@ def install():
             file = Path(os.environ["AIDER_BUNDLE"])
         else:
             file = Path(tmp) / "assets.zip"
-            download_asset(lock["asset_id"], file)
+            download_asset(lock, "flight-lab-v1.zip", file)
         if sha256_file(file) != lock["sha256"]:
             raise ValueError("Bad asset bundle checksum")
         with zipfile.ZipFile(file) as z:
@@ -159,4 +258,7 @@ def build():
 
 
 if __name__ == "__main__":
-    build()
+    try:
+        build()
+    except AssetError as error:
+        raise SystemExit(f"Asset setup failed. {error}") from None
