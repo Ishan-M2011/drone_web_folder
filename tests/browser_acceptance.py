@@ -68,9 +68,10 @@ def run(base, out, channel):
             )
             assert len(actual) == 5
             for label, value in zip(LABELS, actual, strict=True):
-                assert (
-                    abs(float(value.removesuffix("%")) / 100 - row[label]) < 5.001e-8
-                ), (value, row[label])
+                if value=="<0.01%":
+                    assert 0 < row[label] < 0.0001
+                else:
+                    assert abs(float(value.removesuffix("%")) / 100 - row[label]) < 5.001e-5, (value, row[label])
 
         def png(selector):
             loc(selector).evaluate("(im)=>im.decode()")
@@ -96,7 +97,7 @@ def run(base, out, channel):
                 "()=>{const v=document.querySelector('video');return v.readyState>=2?true:new Promise(r=>v.addEventListener('loadeddata',()=>r(true),{once:true}))}"
             )
 
-        page.goto(base)
+        page.goto(base+'/#library')
         assert page.request.get(base + "/healthz").json() == {
             "ready": True,
             "videos": 5,

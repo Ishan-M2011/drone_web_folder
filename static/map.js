@@ -61,7 +61,8 @@ export function drawMap(canvas, p, cfg, info = {}) {
     ctx.fillStyle = '#e8ede3';
     ctx.fillRect(0, 0, width, height);
     ctx.fillStyle = '#c9d4c6';
-    for (let y = 8; y < height; y += 12) for (let x = 8; x < width; x += 12) ctx.fillRect(x, y, 1, 1);
+    for (let y = 8; y < height; y += 12)
+      for (let x = 8; x < width; x += 12) ctx.fillRect(x, y, 1, 1);
     ctx.save();
     ctx.beginPath();
     ctx.rect(ox, oy, nx * size, ny * size);
@@ -122,7 +123,8 @@ export function drawMap(canvas, p, cfg, info = {}) {
     const pos = [info.x ?? cfg.start?.[0], info.y ?? cfg.start?.[1]],
       heading = info.heading ?? cfg.heading;
     const polygon =
-      info.polygon ?? cameraPolygon(pos, heading, cfg.altitude, cfg.tilt, p.camera, size ? m.step_m : 1);
+      info.polygon ??
+      cameraPolygon(pos, heading, cfg.altitude, cfg.tilt, p.camera, size ? m.step_m : 1);
     if (polygon?.length) {
       ctx.fillStyle = 'rgba(152,223,100,.33)';
       ctx.strokeStyle = '#558239';

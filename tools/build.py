@@ -228,8 +228,65 @@ def install():
         raise ValueError("Corrupt asset")
 
 
+def install_research():
+    """Only accept the published bundle or an equivalent fully checked local copy."""
+    lock = read(ROOT / "protocols" / "research-assets.json")
+    target = ASSETS / "research"
+
+    def ready():
+        return all(
+            (target / name).is_file() and sha256_file(target / name) == sha
+            for name, sha in lock["files"].items()
+        )
+
+    if ready():
+        return
+    sibling = (
+        Path(os.environ["AIDER_BUNDLE"]).parent / lock["name"]
+        if "AIDER_BUNDLE" in os.environ
+        else ASSETS / lock["name"]
+    )
+    with tempfile.TemporaryDirectory() as directory:
+        override = os.getenv("AIDER_RESEARCH_BUNDLE")
+        if override or sibling.is_file():
+            file = Path(override) if override else sibling
+        else:
+            file = Path(directory) / lock["name"]
+            download_asset(lock, lock["name"], file)
+        if sha256_file(file) != lock["sha256"]:
+            raise ValueError("Incorrect research bundle checksum")
+        with zipfile.ZipFile(file) as z:
+            if sorted(z.namelist()) != sorted(lock["files"]):
+                raise ValueError("Unexpected research bundle")
+            for name, sha in lock["files"].items():
+                path = (target / name).resolve()
+                if not path.is_relative_to(target.resolve()):
+                    raise ValueError("Unexpected research path")
+                if path.is_file():
+                    if sha256_file(path) == sha:
+                        continue
+                    raise ValueError(
+                        "Different local research record at "
+                        + name
+                        + ". Keep the original and use a clean asset directory."
+                    )
+                path.parent.mkdir(exist_ok=True, parents=True)
+                with (
+                    z.open(name) as inp,
+                    tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as out,
+                ):
+                    shutil.copyfileobj(inp, out)
+                temp = Path(out.name)
+                if sha256_file(temp) != sha:
+                    raise ValueError("Incorrect received research record")
+                temp.replace(path)
+    if not ready():
+        raise ValueError("Missing research files")
+
+
 def build():
     install()
+    install_research()
     install_results()
     model()
     pack()
@@ -251,6 +308,7 @@ def build():
         BUILD / "ready.json",
         dict(
             study=identity,
+            research=digest((ROOT / "protocols" / "research-assets.json").read_bytes()),
             assets=digest((ROOT / "protocols" / "assets.json").read_bytes()),
         ),
     )

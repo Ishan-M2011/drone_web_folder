@@ -3,6 +3,9 @@ import { library } from './library.js';
 import { simulator } from './simulator.js';
 import { review } from './review.js';
 import { results } from './results.js';
+import { overview, sim, prototype } from './expedition.js';
+import { dashboard, laboratory, exportsPage } from './analysis.js';
+import { patrol } from './patrol.js';
 
 async function methods(scope, catalog) {
   const check = await api('/api/checks');
@@ -11,9 +14,10 @@ async function methods(scope, catalog) {
     header(
       'Research notes',
       'How to read a flight',
-      '<p>Two questions, one frozen classifier. The footage and the simulation measure different things.</p>',
+      '<p>Measure routing, scene recognition and notification time separately.</p>',
     ) +
-    `<div class="layout research">
+    `<section class="paper labnote"><small>Evaluation protocol · version 2</small><h2>How the search experiment works</h2><p>The independent variable is search policy. Each matched set holds placement, weather, camera, speed and budget constant. An evaluator checks 25 points on the simulated target. At least ten unobstructed points in the crop and 60 contrast-weighted pixels count as sufficient visibility. The planner receives only a predicted footprint and delivered evidence. A camera view comes from the actual simulated location and heading.</p><p>Each simulated flight runs for its full budget. The 90-second restricted mean includes misses at the end of observation. The separate average among successes excludes undefined times. Weather repeats share a seed. Intervals resample deployments within each of five fixed layouts.</p><p><a href="/api/v2/document/evaluation">Frozen methods</a> · <a href="/api/v2/document/seattle">Seattle dispatch data</a> · <a href="/api/v2/document/footage">Flight sources &amp; attribution</a> · <a href="/api/v2/document/models">Model audit</a> · <a href="/api/v2/document/design">Simulator design</a> · <a href="#tools">Reproduce and export</a></p></section><h2 class="sect">Original Maple Crossing &amp; recorded study</h2>
+<div class="layout research">
  <section class="paper"><h2>Recorded flights</h2>
  <p>The original pilot chose the route. The website decodes the distributed video using PyAV, samples at 0, 1, 2 seconds and so on, and stores a lossless crop and five precomputed probabilities per sample. The timeline uses video presentation time. The ground-truth scenario label never enters inference.</p>
  <p>Each score arrives 0.25 seconds after capture. This is a fixed simulated delay. CPU processing and page timings appear separately in the export. Two consecutive top predictions of the same emergency at or above 75% confirm one alert. A normal, invalid or below-threshold observation resets the count. A class change starts a new count.</p>
@@ -29,7 +33,7 @@ async function methods(scope, catalog) {
  <div><small>Archived vectors</small><strong>${check.exact_vectors} / 191</strong>matched exactly here</div>
  <div><small>Flood flights</small><strong>6 / 6</strong>timed out at 90 s</div>
  <div><small>Wet-road alerts</small><strong>0</strong>in 9 simulated minutes</div></div>
- <div class="examples">
+ <p data-tolerance>All five scores matched within ${check.tolerance} for ${check.within_tolerance} / ${check.observations} observations. Top class and alert decisions agreed for ${check.matching_top_classes} and ${check.matching_alert_decisions} observations respectively. Maximum absolute change was ${check.max_abs_delta.toExponential(3)}. Exact equality depends on CPU execution settings.</p><div class="examples">
  ${[
    [
      'b2e632f26c7f8c721da6',
@@ -80,7 +84,7 @@ async function route() {
   exits.forEach((f) => f());
   exits = [];
   $('dialog').close();
-  const [section = 'library', id] = (location.hash.slice(1) || 'library').split('/');
+  const [section = 'overview', id] = (location.hash.slice(1) || 'overview').split('/');
   const scope = { active: () => generation === gen, onExit: (f) => exits.push(f) };
   $$('nav a').forEach((a) =>
     a.setAttribute('aria-current', a.hash === '#' + section ? 'page' : 'false'),
@@ -88,6 +92,13 @@ async function route() {
   main.innerHTML = '<p class="waiting">Loading flight data…</p>';
   window.scrollTo(0, 0);
   try {
+    if (section === 'overview') return await overview(scope);
+    if (['flight', 'compare'].includes(section)) return await sim(scope, section === 'compare', id);
+    if (section === 'patrol') return await patrol(scope, id);
+    if (section === 'lab') return await laboratory(scope);
+    if (section === 'dashboard') return await dashboard(scope);
+    if (section === 'prototype') return await prototype(scope);
+    if (section === 'tools') return await exportsPage(scope);
     if (section === 'review') return await review(scope, id);
     if (section === 'results') return await results(scope);
     if (section === 'simulator') return await simulator(scope);

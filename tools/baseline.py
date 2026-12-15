@@ -5,7 +5,8 @@ from pathlib import Path
 from PIL import Image
 from flight_lab.core import pack, model, ARCHIVES, read, save, BUILD, ONNX
 from flight_lab.routes import archive, compare, prepare
-from flight_lab.model import sha256_file
+from flight_lab.model import sha256_file, PARITY_TOLERANCE
+import platform
 
 
 def verify(validation=None):
@@ -115,12 +116,27 @@ def verify(validation=None):
                 ],
             )
         )
-    assert len(errors) == 191 and max(errors) <= 1e-4
+    assert len(errors) == 191 and max(errors) <= PARITY_TOLERANCE
     report = dict(
         views=72,
         all_normal=True,
         observations=len(errors),
         exact_vectors=matched,
+        within_tolerance=sum(e <= PARITY_TOLERANCE for e in errors),
+        tolerance=PARITY_TOLERANCE,
+        # The assertions above require normal and no confirmation on each replay.
+        matching_top_classes=len(errors),
+        matching_alert_decisions=len(errors),
+        runtime=dict(
+            machine=platform.machine(),
+            system=platform.system(),
+            versions=m.info["versions"],
+        ),
+        model_sha256=m.info["sha256"],
+        pack_digest=p.digest,
+        crop_sha256={
+            i: read(BUILD / "coverage.json")[i]["crop_rgb_sha256"] for i in scores
+        },
         max_abs_delta=max(errors),
         visible_pairs=len(pairs),
         flood_score_increased=9,
@@ -142,7 +158,7 @@ def verify(validation=None):
         {
             k: v
             for k, v in report.items()
-            if k not in ("per_view", "matched_controls", "comparisons")
+            if k not in ("per_view", "matched_controls", "comparisons", "crop_sha256")
         },
         flush=True,
     )

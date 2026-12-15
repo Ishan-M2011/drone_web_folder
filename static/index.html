@@ -6,29 +6,41 @@
     <title>AIDER Flight Lab · Emergency search UAV</title>
     <link rel="icon" href="/static/mark.svg" />
     <link rel="stylesheet" href="/static/lab.css" />
+    <link rel="stylesheet" href="/static/research.css" />
     <script type="module" src="/static/lab.js"></script>
   </head>
   <body>
     <header class="mast">
       <div class="wrap">
-        <a href="#library" class="brand"
+        <a href="#overview" class="brand"
           ><img src="/static/mark.svg" width="35" height="35" alt="" /><strong>AIDER</strong> Flight
           Lab</a
         >
-        <nav aria-label="Lab sections">
-          <a href="#library">Flight library</a><a href="#simulator">Route simulator</a
-          ><a href="#review">Blind review</a><a href="#methods">Methods</a>
+        <nav aria-label="Research">
+          <a href="#overview">Overview</a><a href="#flight">Simulator</a
+          ><a href="#compare">Compare</a><a href="#patrol">Patrol</a><a href="#lab">AI lab</a
+          ><a href="#prototype">Prototype</a><a href="#dashboard">Results</a>
         </nav>
-        <span class="system"><i></i> YOLO11n <span> / </span> CPU</span>
+        <span class="system"><i></i> CPU &nbsp;/&nbsp; SIM</span>
       </div>
     </header>
-    <main class="wrap" id="main"><p class="waiting">Loading the flight library…</p></main>
+    <div class="subnav">
+      <div class="wrap">
+        <span>Environmentally Adaptive Emergency Search UAV</span>
+        <nav aria-label="Evidence and tools">
+          <a href="#library">Flight library</a><a href="#simulator">Maple 3×3</a
+          ><a href="#review">Blind review</a><a href="#methods">Methods</a
+          ><a href="#tools">Exports</a>
+        </nav>
+      </div>
+    </div>
+    <main class="wrap" id="main"><p class="waiting">Loading the research lab…</p></main>
     <dialog>
       <form method="dialog"><button class="icon" aria-label="Close">×</button></form>
       <article></article>
     </dialog>
     <footer class="wrap">
-      <span>Environmentally Adaptive Emergency Search UAV</span
+      <span>Stationary prototype · Simulated alerts only</span
       ><a href="#methods">Experiment notes &amp; credits ↗</a>
     </footer>
     <noscript>Enable JavaScript to play a flight.</noscript>

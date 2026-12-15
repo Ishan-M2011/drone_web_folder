@@ -1,21 +1,33 @@
 # AIDER Flight Lab
 
-**Environmentally Adaptive Emergency Search UAV** compares two questions. When does a classifier recognize an emergency along a recorded pilot’s path? How does changing a route change visibility and alert timing in a simulated environment?
+**Environmentally Adaptive Emergency Search UAV** asks whether a drone can find a simulated victim sooner by choosing its next view from an updated probability map. Compare three A* routes under the same 90-second budget. Evaluate recognition separately on synthetic views and real pilot recordings.
+
+[Completion report](research/REPORT.md) · [Reproduce the 6,300 trials](research/REPRODUCE.md) · [Design and calibration](research/design.md) · [Patrol attribution](research/footage.md) · [Research data, private ZIP](https://github.com/Ishan-M2011/safety_drone_model/releases/download/flight-lab-assets-v1/aider-research-v2.zip)
+
+[Render service](https://drone-stream-server.onrender.com/) · [Local comparison](http://127.0.0.1:8841/#compare/demo) · [Local dashboard](http://127.0.0.1:8841/#dashboard)
 
 [Verification report](VERIFICATION.md) · [Held-out study (private ZIP)](https://github.com/Ishan-M2011/safety_drone_model/releases/download/flight-lab-assets-v1/aider-blind-study-v1.zip) · [Demo and simulator exports (private ZIP)](https://github.com/Ishan-M2011/safety_drone_model/releases/download/flight-lab-assets-v1/aider-experiment-exports-v1.zip) · [Build and start](#clean-build)
 
 ## Visitor guide
 
+- **Overview → Start comparison** plays three synchronized routes. Watch the cameras, ground footprints, elapsed time and probability maps. Reveal target locations after the run.
+- **Simulator and Compare** run a frozen draw in Research Mode. Select Exploration Mode for different environments, poses, sensors and multiple incidents. Active AI runs use the CPU model. Search-only runs measure visibility independently.
+- **Patrol** plays real footage and its sampled input on the video clock. The four additions and the seven-edit composite replay verified predictions. The final summary discloses the reference marks, misses and duplicate alerts. Annotation source is **blinded AI visual review**.
+- **AI lab and Prototype** compare recognition, camera settings and stationary sensor evidence. The estimated profile remains in force until documented values are supplied in Exploration Mode.
+- **Results, Methods and Exports** give success rates, censored timing comparisons, uncertainty, attribution and all experiment records, including the missed emergencies.
+
+### Original studies
+
 - **Flight library** opens a real flood flight. Choose any of five recordings and press Play. Select the crop to compare the sampled input with its exact source frame. Use the timeline, replay, crop guide, and alert history to inspect the evidence. The known scene and the winning class are independent.
-- **Route simulator** opens the saved south-facing experiment. Choose a start, heading and flood or wet-pavement control. **Run all three** executes the policies under the same settings. Switch routes on the shared clock, select a capture or delivery, and export JSON for the complete run or CSV for the observation table. Saved baseline is available at (0, 0) facing north or south.
+- **Maple 3×3** opens the saved south-facing experiment. Choose a start, heading and flood or wet-pavement control. **Run all three** executes the policies under the same settings. Switch routes on the shared clock, select a capture or delivery, and export JSON for the complete run or CSV for the observation table. Saved baseline is available at (0, 0) facing north or south.
 - **Blind review** allows a new, independent human review of two flights. To stay blind, complete the [review](#blind-study) before opening results, manifests or credits. The site does not require uploads.
 - **Methods** links to the [held-out results](http://127.0.0.1:8841/#results) and explains the hypotheses, limitations and [historical evidence](EVIDENCE.md). The study uses **blinded AI visual review**. Inspect the first and last frames of each interval, step through adjacent frames and export the locked marks, both complete traces or a CSV of all 120 samples.
 
 ## Clean build
 
-Use CPython 3.13.5. The build needs the [private asset release](https://github.com/Ishan-M2011/safety_drone_model/releases/tag/flight-lab-assets-v1) in the reference repository. Its 98,380,374-byte `flight-lab-v1.zip` contains the verified CPU export, the complete 72-view pack, four original logs, and seven licensed excerpts. No model, footage, checkpoints, credentials or generated results are committed. Visitors need only a browser with H.264 playback.
+Use CPython 3.13.5. The build needs the [private asset release](https://github.com/Ishan-M2011/safety_drone_model/releases/tag/flight-lab-assets-v1) in the reference repository. The 153,849,839-byte `aider-research-v2.zip` holds the [623 supplemental files](protocols/research-assets.json). The locked two-flight replay is `study-results.json`. The 98,380,374-byte `flight-lab-v1.zip` contains the verified CPU export, the complete 72-view pack, four original logs, and seven licensed excerpts. No model, footage, checkpoints, credentials or generated results are committed. Visitors need only a browser with H.264 playback.
 
-Give the build a short-lived read-only GitHub token for the reference repository, with Contents read access, via the `AIDER_ASSET_TOKEN` environment variable. For offline use, download `flight-lab-v1.zip` and `study-results.json` from the release into the same directory and set `AIDER_BUNDLE` to the absolute ZIP path. Alternatively set `AIDER_ASSETS` to the unpacked data directory and `AIDER_STUDY_RESULTS` to the JSON path. Keep secrets outside the checkout.
+Give the build a short-lived read-only GitHub token for the reference repository, with Contents read access, via the `AIDER_ASSET_TOKEN` environment variable. For offline use, download `flight-lab-v1.zip`, `aider-research-v2.zip` and `study-results.json` from the release into the same directory and set `AIDER_BUNDLE` to the absolute ZIP path. Alternatively set `AIDER_ASSETS` to the unpacked base directory, `AIDER_RESEARCH_BUNDLE` to the supplemental ZIP and `AIDER_STUDY_RESULTS` to the JSON path. Keep secrets outside the checkout.
 
 ```sh
 git clone --branch main https://github.com/Ishan-M2011/drone_web_folder.git
@@ -46,9 +58,11 @@ The public website repository and private release repository are separate. GitHu
 2. Under **Repository permissions**, grant [Contents → Read-only](https://docs.github.com/en/rest/releases/assets#get-a-release-asset). GitHub includes Metadata read access automatically. No write access is needed.
 3. If replacing the token, paste the new value into **Environment → AIDER_ASSET_TOKEN** on the Render web service. Keep it out of code and logs. Choose **Save, rebuild, and deploy**. If you edited the existing token in place, deploy the latest commit.
 
-The build uses both pinned private release files. On a 404 it checks the release tag, retries an asset re-uploaded with a different ID and verifies the expected SHA-256. If the repository is inaccessible, the log identifies the missing access without printing credentials.
+The build uses all three pinned private release files. On a 404 it checks the release tag, retries an asset re-uploaded with a different ID and verifies the expected SHA-256. If the repository is inaccessible, the log identifies the missing access without printing credentials.
 
 ## Reproduction and tests
+
+Follow the [research replay and browser instructions](research/REPRODUCE.md) for the new tests and statistical reproduction. The legacy audits remain available below.
 
 ```sh
 python -m tools.baseline
@@ -60,7 +74,7 @@ python tests/all_starts.py --url http://127.0.0.1:8841
 python -m tools.audit_study
 ```
 
-Run the three browser scripts with the application running and Google Chrome installed. They write JSON, CSV and screenshots to `exports/`. The first checks all demo samples and exercises review controls using substituted demo media. The second checks the sealed study replay, its boundary frames and the downloaded files. The third exercises all 72 simulated starts. The final audit independently decodes both study videos, checks four full RGB streams against the locked review, runs the fixed CPU graph again on the 120 samples and verifies delivery times, alerts, delays, misses and exposure against the preserved result. Synthetic test marks never reach the study scorer. The baseline command writes `build/verification/`. If you have the archived AIDER validation image, pass `--validation PATH_TO_IMAGE` to verify the historical example. The expected artifact is documented in [EVIDENCE.md](EVIDENCE.md).
+Run these three legacy browser scripts with the application running and Google Chrome installed. They write JSON, CSV and screenshots to `exports/`. The first checks all demo samples and exercises review controls using substituted demo media. The second checks the sealed study replay, its boundary frames and the downloaded files. The third exercises all 72 simulated starts. The final audit independently decodes both study videos, checks four full RGB streams against the locked review, runs the fixed CPU graph again on the 120 samples and verifies delivery times, alerts, delays, misses and exposure against the preserved result. Synthetic test marks never reach the study scorer. The baseline command writes `build/verification/`. If you have the archived AIDER validation image, pass `--validation PATH_TO_IMAGE` to verify the historical example. The expected artifact is documented in [EVIDENCE.md](EVIDENCE.md).
 
 [Demo manifest](protocols/library.json) records clip identities, authors, licenses, time cuts, conversion commands and hashes. Original material remains under its respective licenses. The source commands use FFmpeg 9.0.2. Playback and the normal build use the distributed MP4s and the pinned PyAV decoder. The traffic clip shows post-crash recovery. It cannot measure crash-onset timing. The former Socket.IO clients listened on different events, ran YOLOv8n and drew boxes. The current data path is `flight_lab/media.py` → `flight_lab/model.py` → `flight_lab/engine.py` → `app.py` → `static/player.js` and `static/library.js`. The 1 s sample interval and 0.25 s simulated delivery delay use presentation time. CPU inference, server processing and browser paint timing remain separate.
 

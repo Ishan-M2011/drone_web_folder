@@ -28,7 +28,9 @@ export async function library(scope, catalog, chosen) {
     measurements = [];
   main.innerHTML =
     header(
-      'Recorded flight &nbsp; / &nbsp; ' + String(order.indexOf(id) + 1).padStart(2, '0') + ' of 05',
+      'Recorded flight &nbsp; / &nbsp; ' +
+        String(order.indexOf(id) + 1).padStart(2, '0') +
+        ' of 05',
       esc(c.title),
       `<p class="location">${icon('pin', 16)} ${esc(c.location)} <span>·</span> ${esc(c.date)}</p>`,
       '<button class="outline quick" id="choose">Choose flight ↓</button>' + downloadBtn,
@@ -104,7 +106,8 @@ export async function library(scope, catalog, chosen) {
         });
       })
       .catch(() => {
-        if (scope.active() && last === key) $('#status').textContent = 'Could not load the model crop.';
+        if (scope.active() && last === key)
+          $('#status').textContent = 'Could not load the model crop.';
       });
     const win = $('#winner');
     win.textContent = delivered ? pretty(delivered.winner) : 'Pending';

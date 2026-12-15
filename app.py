@@ -31,13 +31,19 @@ from flight_lab.study import (
     validate,
 )
 from flight_lab.model import sha256_file
+from flight_lab.research_api import router
 
 app = FastAPI(title="AIDER Flight Lab", docs_url=None, redoc_url=None, openapi_url=None)
+app.include_router(router)
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 library = read(ROOT / "protocols" / "library.json")
 study, protocol_id = frozen()
 videos = {c["id"]: c for c in library + study["clips"]}
 ready = read(BUILD / "ready.json")
+if ready.get("research") != digest(
+    (ROOT / "protocols" / "research-assets.json").read_bytes()
+):
+    raise RuntimeError("Research asset revision mismatch. Run python -m tools.build")
 if ready["study"] != protocol_id or ready["assets"] != digest(
     (ROOT / "protocols" / "assets.json").read_bytes()
 ):
@@ -82,6 +88,8 @@ async def security(request: Request, call_next):
     r.headers["Content-Security-Policy"] = (
         "default-src 'self'; object-src 'none'; frame-ancestors 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self'; base-uri 'self'"
     )
+    if request.url.path == "/" or request.url.path.endswith((".js", ".css")):
+        r.headers["Cache-Control"] = "no-cache"
     r.headers["X-Content-Type-Options"] = "nosniff"
     r.headers["Referrer-Policy"] = "no-referrer"
     return r
@@ -97,7 +105,24 @@ def health():
     ok = all(source(k, k not in LABELS).is_file() for k in videos) and all(
         (BUILD / k / "trace.json").is_file() for k in LABELS
     )
-    ok = ok and study_path.is_file()
+    ok = (
+        ok
+        and study_path.is_file()
+        and all(
+            (ASSETS / "research" / f).is_file()
+            for f in (
+                "stats.json",
+                "blind-lock.json",
+                "patrol-index.json",
+                "patrol.json",
+                "overview.json",
+                "P01.mp4",
+                "P02.mp4",
+                "P03.mp4",
+                "P04.mp4",
+            )
+        )
+    )
     return JSONResponse(
         {"ready": ok, "videos": len(library), "views": len(pack().files)},
         status_code=200 if ok else 503,

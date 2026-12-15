@@ -1,0 +1,33 @@
+{
+  "base_seed": 93811,
+  "conditions": [
+    "clear",
+    "haze",
+    "dusk"
+  ],
+  "files": {
+    "flight_lab/core.py": "f6c6faf833035983ce02b13d85d5a47b3c4bac41363a2642d1f402e8ae25ea93",
+    "flight_lab/engine.py": "af7ef2f8fe8bfb0565b00a14157abd718775b18996b6af82285cefb25383197b",
+    "flight_lab/geometry.py": "94dac32681088e100d7e6cb5546b7c7e7e0430428908c51206fbb8c12dc8308e",
+    "flight_lab/model.py": "d90c0ac468b7f5c8b0224ecba464c4c816f0da423eceb68ce1634ec4efe7beff",
+    "flight_lab/navigation.py": "6744ca6227f8ceb55db30ebb49e7eb2fd0130610af53a92097549537ccff5dd3",
+    "flight_lab/policy.py": "8a777ed44f17551ebed11307fd2b0e5b5284b7a5377202567cfece7ecb7a5756",
+    "flight_lab/render.py": "1973ac2ccbed6792554d8371988a4e796dc01f4c91f718737624805f0d9ac04e",
+    "flight_lab/trial.py": "a9d0f66cdfea7315b7e01b2c47a9f3b86692966d0b7a7620aea76d8b17e02798",
+    "flight_lab/world.py": "4eabf79bdc74a63adae61bde3f3f9c90c9dcd45d6ad7adb5c692f6abee4ae6b8",
+    "requirements.txt": "6507095977a63b111d32854e1d22da49c5ff0933ca184bbd9956c0fec2b421ba",
+    "research/evaluation.md": "81c2cd6aa388d84c41a715d177d591fde641d03efd845cd9f4380934c3a5dfa5",
+    "tools/batch.py": "baaed6c2befa2470966484e481539dfc14070ed61cf1c3aca1f1c1b901289887"
+  },
+  "layout_base": 8260,
+  "layouts": [
+    "urban",
+    "forest",
+    "park",
+    "beach",
+    "highway"
+  ],
+  "onnx": "2c6605dca4efbce148ffa76c7a3346a2ae262697a4e26469ea7d251c6dac7b7b",
+  "paired_draws": 20,
+  "seattle": "a73ec8373eb17c08478903c8c108b5cac15dfaeec8d69da3ce6f01cb13efa5b4"
+}

@@ -1,5 +1,7 @@
 # AIDER Flight Lab verification
 
+This page preserves the original verification and two-flight study. The [expanded research report](research/REPORT.md) covers the subsequent simulator, patrols, uncertainty analysis and deployment checks.
+
 **14 December 2026** · [Original website verification 60686ff](https://github.com/Ishan-M2011/drone_web_folder/commit/60686ff3f799592538332346e31c5a3324ecdde0) · [Reproduction commands](README.md#clean-build) · [Original experiment exports, private ZIP](https://github.com/Ishan-M2011/safety_drone_model/releases/download/flight-lab-assets-v1/aider-experiment-exports-v1.zip)
 
 ## Historical evidence

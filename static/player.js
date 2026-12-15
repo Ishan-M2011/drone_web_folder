@@ -3,7 +3,7 @@ import { $, icon, controls, showClock, playState, bounds } from './ui.js';
 export function playerView(clip, blind = false) {
   return `<div class="player" style="--aspect:${clip.width}/${clip.height}">
  <div class="screen">
- <video playsinline muted preload="auto" ${blind ? '' : 'poster="/poster/' + clip.id + '.jpg"'} src="/media/${clip.id}.mp4" aria-label="Recorded drone flight"></video>
+ <video playsinline muted preload="auto" ${blind ? '' : 'poster="' + (clip.extra ? '/api/v2/poster/' : '/poster/') + clip.id + '.jpg"'} src="${clip.extra ? '/api/v2/film/' : '/media/'}${clip.id}.mp4" aria-label="Recorded drone flight"></video>
  ${blind ? '<img id="pausedSource" hidden alt="Original decoded frame">' : ''}
  <div class="framebox" style="${bounds(clip.crop_fraction)}" hidden><span>Crop</span></div>
  <div class="hud"><span><i></i> ${blind ? 'Review' : 'Recorded'} &nbsp; / &nbsp; 24 fps</span>
@@ -62,6 +62,9 @@ export function player(clip, tick, scope) {
         $('#status').textContent = 'Playback unavailable. Try a browser with H.264 support.';
     });
   }
+  v.onseeking = () => {
+    if (scope.active()) render(v.currentTime);
+  };
   function seek(t) {
     t = Math.min(max, Math.max(t, 0));
     v.currentTime = t;
@@ -94,7 +97,7 @@ export function player(clip, tick, scope) {
   };
   scope.onExit(() => {
     cancel();
-    v.onpause = v.onerror = null;
+    v.onpause = v.onerror = v.onseeking = v.onseeked = v.onended = v.onplay = null;
     v.pause();
     v.removeAttribute('src');
     v.load();

@@ -43,6 +43,7 @@ export const safeFrame = (src) => {
     return '';
   }
 };
+export const pctScore = (v) => (v > 0 && v < 0.0001 ? '<0.01%' : num(v * 100, 2) + '%');
 export function scoreHTML(scores) {
   const list = Object.keys(labels).map((k) => [k, scores?.[k] ?? null]);
 
@@ -61,9 +62,7 @@ export function scoreHTML(scores) {
           '</span><div class="track"><i style="width:' +
           Math.max(0, Math.min(100, v * 100)) +
           '%"></i></div><output>' +
-          (v == null
-            ? '—'
-            : (v > 0 && v * 100 < 0.00001 ? (v * 100).toExponential(3) : num(v * 100, 5)) + '%') +
+          (v == null ? '—' : pctScore(v)) +
           '</output></div>',
       )
       .join('') +

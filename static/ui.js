@@ -22,13 +22,36 @@ export const header = (kicker, title, info = '', actions = '') =>
   `<div class="title"><div><small>${kicker}</small><h1>${title}</h1>${info}</div><div class="actions">${actions}</div></div>`;
 export const downloadBtn = `<button class="outline" id="export">${icon('export')}Export JSON</button>`;
 export async function api(url, body) {
-  const r = await fetch(
-    url,
-    body
-      ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }
-      : {},
-  );
-  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || 'Could not load ' + url);
+  let r;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      r = await fetch(
+        url,
+        body
+          ? {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(body),
+            }
+          : {},
+      );
+    } catch (e) {
+      if (body || attempt === 2) throw e;
+    }
+    if (r && (body || ![408, 429, 502, 503, 504].includes(r.status))) break;
+    if (attempt === 2) break;
+    const wait = Number(r?.headers.get('Retry-After')) || 0.65 * 2 ** attempt;
+    if (wait > 8) break;
+    await new Promise((resolve) => setTimeout(resolve, wait * 1000));
+  }
+  if (!r?.ok) {
+    const detail = await r?.json().catch(() => ({}));
+    throw new Error(
+      r?.status === 429
+        ? 'Service is busy. Try again in a moment.'
+        : detail?.detail?.[0]?.msg || detail?.detail || 'Could not load ' + url,
+    );
+  }
   return r.json();
 }
 export function download(name, obj) {

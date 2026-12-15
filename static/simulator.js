@@ -1,3 +1,4 @@
+import { pctScore } from './common.js';
 import {
   $,
   $$,
@@ -179,7 +180,8 @@ function show(trace) {
     $('#frameid').textContent = e.frame_id + '.jpg';
     $('#winner').textContent = o ? pretty(o.winner) : 'Pending';
     $('#timing').textContent = stamp(e.t) + ' → ' + (o ? stamp(o.t) : 'pending');
-    $('#evidence').textContent = `Flood area · ${pct(e.original_pct)} frame / ${pct(e.crop_pct)} crop`;
+    $('#evidence').textContent =
+      `Flood area · ${pct(e.original_pct)} frame / ${pct(e.crop_pct)} crop`;
     $('#streak').textContent = o
       ? `${o.streak} / 2 confirmations${o.winner === 'normal' ? ' · reset' : ''}`
       : 'Awaiting delivery';
@@ -196,7 +198,7 @@ function show(trace) {
       const s = obs[i],
         seen = s.t <= t + 1e-7;
       $('[data-result]', row).textContent = seen ? pretty(s.winner) : '—';
-      $('[data-prob]', row).textContent = seen ? (s.scores.flooded_areas * 100).toFixed(5) + '%' : '—';
+      $('[data-prob]', row).textContent = seen ? pctScore(s.scores.flooded_areas) : '—';
     });
   }
   $('#inspect').onclick = () => {

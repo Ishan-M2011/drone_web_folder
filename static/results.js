@@ -1,3 +1,4 @@
+import { pctScore } from './common.js';
 import { $, $$, dialog, main, header, api, esc, pretty, credits, download } from './ui.js';
 
 const interval = (i) =>
@@ -98,7 +99,7 @@ function flight(data, f, i) {
       (s) => `<tr>
     <td><button class="link" data-clip-id="${f.id}" data-inspect="${s.frame}">#${s.frame}</button></td><td>${stamp(s.capture_s)}</td><td>${stamp(s.available_s)}</td>
     <td>${esc(s.original_visibility)}</td><td>${esc(s.crop_visibility)}</td>
-    <td>${esc(pretty(s.winner))}</td><td>${(100 * s.scores.flooded_areas).toFixed(5)}%</td>
+    <td>${esc(pretty(s.winner))}</td><td>${pctScore(s.scores.flooded_areas)}</td>
     <td>${s.streak}</td><td>${stamp(s.alert?.delivered_s)}</td>
     <td>${verdict(s.alert)}</td></tr>`,
     )
