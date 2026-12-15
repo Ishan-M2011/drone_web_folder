@@ -1,5 +1,6 @@
 """Post-flight evaluator. No reference data is available to observation or routing code."""
 
+from fractions import Fraction
 from functools import lru_cache
 from statistics import mean
 from .core import read, ROOT, ASSETS, BUILD, LABELS
@@ -66,6 +67,45 @@ def references():
             fps=24,
             scope="Flood-only reference",
         )
+    # Only exact verified media may inherit an annotation. Optional recordings
+    # can be absent on smaller installations.
+    from .recordings import _timeline, path_for, catalog
+
+    supplement = read(ROOT / "protocols/visibility.json")
+    for record in catalog():
+        key = record["id"]
+        if not record["available"] or key not in supplement["sources"]:
+            continue
+        marks = supplement["sources"][key]
+        full, crop = marks["full"], marks["crop"]
+        if record["sha256"] != marks["sha256"] or any(
+            part["inspected_frames"] != record["frames"] for part in (full, crop)
+        ):
+            raise ValueError("Visibility reference differs from registered footage")
+        stamps = _timeline(path_for(key), record["frames"])
+        events = []
+        if full["clear"] or full["uncertain"]:
+            events.append(
+                dict(
+                    label="flooded_areas",
+                    id="1",
+                    clear=full["clear"],
+                    uncertain=full["uncertain"],
+                    crop=crop["clear"],
+                )
+            )
+        result[key] = dict(
+            events=events,
+            sha256=marks["sha256"],
+            lock=supplement["review_sha256"],
+            fps=float(Fraction(record["average_rate"])),
+            pts=[
+                float((stamp - stamps[0]) * Fraction(record["time_base"]))
+                for stamp in stamps
+            ],
+            scope=supplement["scope"],
+            intervals={"source": full, "center": crop},
+        )
     return result
 
 
@@ -103,6 +143,7 @@ def assess(record, rows, *, refs=None):
             first_source_s=time(e["clear"][0][0]),
             last_source_s=time(e["clear"][-1][-1]),
             first_center_s=time(e["crop"][0][0]) if e["crop"] else None,
+            last_center_s=time(e["crop"][-1][-1]) if e["crop"] else None,
             first_input_s=time(e["clear"][0][0])
             if rows[0]["mode"] in ("full", "multi", "tiles")
             else time(e["crop"][0][0])
@@ -182,6 +223,7 @@ def assess(record, rows, *, refs=None):
         annotation_source="blinded AI visual review",
         review_sha256=ref["lock"],
         scope=ref.get("scope", "All reviewed events"),
+        intervals=ref.get("intervals"),
         events=results,
         alerts=alerts,
         samples=counts,

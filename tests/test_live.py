@@ -148,3 +148,38 @@ class LiveChecks(TestCase):
                 )
                 self.assertGreater(b["geo"]["distance_m"], a["geo"]["distance_m"])
                 self.assertLessEqual(b["geo"]["ai_coverage"], b["geo"]["coverage"])
+
+    def test_native_pts_and_uncertain_visibility(self):
+        refs = references()
+        if "ill-river" not in refs or "austin" not in refs:
+            self.skipTest("Supplemental media not installed")
+        ref = refs["ill-river"]
+        record = live.media("F18")
+        rows = [
+            dict(
+                frame=i, time_s=ref["pts"][i], mode="center", winner="normal", alerts=[]
+            )
+            for i in (0, 220, 221, 348, 349)
+        ]
+        score = assess(record, rows)
+        self.assertEqual(score["annotation_source"], "blinded AI visual review")
+        self.assertEqual(score["misses"], 1)
+        self.assertEqual(score["normal_seconds"], 4.0)
+        self.assertEqual(score["samples"], dict(tn=1, fn=2, fp=0, tp=0, uncertain=2))
+        self.assertEqual(score["events"][0]["last_center_s"], 8.72)
+        self.assertEqual(score["events"][0]["last_source_s"], 8.8)
+        self.assertEqual(refs["austin"]["pts"][-1], 52.486)
+        self.assertFalse(refs["austin"]["events"])
+        with self.assertRaises(ValueError):
+            assess(dict(record, sha256="changed"), rows)
+
+    def test_offline_build_stops_before_download(self):
+        from tools import build_site
+
+        with (
+            patch.dict("os.environ", {}, clear=True),
+            patch.object(build_site.build, "build") as setup,
+        ):
+            with self.assertRaises(ValueError):
+                build_site.prepare(offline=True)
+            setup.assert_not_called()

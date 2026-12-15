@@ -56,9 +56,9 @@ def _verify(root, key):
     return data
 
 
-def install(keys):
+def install(keys, source=None):
     """Check every requested artifact before replacing any installed file."""
-    files = {key: _verify(ASSEMBLY, key) for key in keys}
+    files = {key: _verify(source or ASSEMBLY, key) for key in keys}
     folder = people.DIRECTORY
     if not folder.resolve().is_relative_to(people.ROOT):
         raise ValueError("Detector assets must stay inside this checkout.")
@@ -85,6 +85,12 @@ def main():
         metavar="MODEL",
         help="e00, land, water, or aeriform (default all)",
     )
+    parser.add_argument(
+        "--source",
+        type=Path,
+        default=ASSEMBLY,
+        help="Private directory containing the verified package and receipts",
+    )
     args = parser.parse_args()
     keys = []
     for model in args.models or [*people.DETECTORS, "aeriform"]:
@@ -94,7 +100,7 @@ def main():
             keys.append(model)
         else:
             parser.error(f"unknown model {model}")
-    install(keys)
+    install(keys, args.source)
 
 
 if __name__ == "__main__":
