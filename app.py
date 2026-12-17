@@ -1,6 +1,7 @@
-"""AIDER Flight Lab. No upload, desktop display, local camera or third-party stream."""
+"""AIDER Flight Lab. Local recorded video, simulation and isolated CPU research."""
 
 import io
+import os
 from typing import Literal
 from urllib.parse import urlsplit
 from functools import lru_cache
@@ -33,10 +34,13 @@ from flight_lab.study import (
 from flight_lab.model import sha256_file
 from flight_lab.research_api import router
 from flight_lab.live import router as live_router
+from flight_lab import imports, experiments
 
 app = FastAPI(title="AIDER Flight Lab", docs_url=None, redoc_url=None, openapi_url=None)
 app.include_router(router)
 app.include_router(live_router)
+app.include_router(imports.router)
+app.include_router(experiments.router)
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 library = read(ROOT / "protocols" / "library.json")
 study, protocol_id = frozen()
@@ -85,8 +89,17 @@ async def security(request: Request, call_next):
         ):
             return Response(status_code=403)
         size = request.headers.get("content-length", "0")
-        if not size.isdecimal() or len(size) > 10 or int(size) > 100000:
+        limit = imports.MAX_FILE if request.url.path == "/api/live/upload" else 100000
+        if not size.isdecimal() or len(size) > 10 or int(size) > limit:
             return Response(status_code=413)
+    if (
+        request.url.path.startswith("/api/live/")
+        and not os.getenv("RENDER")
+        and request.client
+        and request.client.host != "testclient"
+        and not imports._loopback(request)
+    ):
+        return Response(status_code=403)
     r = await call_next(request)
     r.headers["Content-Security-Policy"] = (
         "default-src 'self'; object-src 'none'; frame-ancestors 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self'; base-uri 'self'"

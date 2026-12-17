@@ -301,11 +301,19 @@ function methods(root, list, cat) {
  <section class="card inset"><h2>Live AI Patrol</h2><p>The original pilot controls the route. AIDER decodes the first frame at or after each sampling time. It runs the CPU classifier during this session. Video time determines detection delay even when processing slows playback.</p></section>
  <section class="card inset"><h2>Autonomous Search</h2><p>Each A* path selects a different sequence of views from historical USGS or NOAA images. Coverage and observed evidence update a search priority map. Seattle priors stay in their original study because these sites are elsewhere.</p></section>
  <section class="card inset"><h2>Controlled simulation</h2><p>Generated environments support placement, weather and regression experiments. The archive also contains precomputed video predictions and labelled composites.</p><a href="/archive#flight">Open simulator ↗</a></section></div>
- <section class="card inset"><h2>Classifier and confirmation</h2><p>The original 224 × 224 RGB center crop can lose edge evidence. Five probabilities describe the scene. By default two consecutive overlapping samples must agree at 75% or above. A simulated notification follows 0.25 seconds later in video mode. Two negative samples rearm each class. Consecutive detections of the same class can merge. Boxes are candidate person detections. The optional E00 model also boxed a basketball backboard during a spot check. Neither a box nor an action label establishes distress.</p>
+ ${
+   cat.models?.some((m) => m.id === "g3")
+     ? `<section class="card inset"><h2>Generation 3 · selected system</h2>
+<p>The spatial model and high-resolution network process the whole image with aspect-preserving padding. Separate probabilities can identify several tasks at once. A positive sample can trigger a review flag without meeting the stricter alert rule. Open Model details for each task’s thresholds and confirmation window.</p>
+<p>Spatial overlays visualize the model’s predicted regions at reduced resolution. The specialist systems also track vehicles. A track cannot establish a crash by itself. All notifications stay inside the simulator.</p>
+<p>Compare Models runs each system on identical source samples, then replays the saved results. Compare Algorithms uses fresh camera observations along each route. The simulator scores only reviewed events and observations after evaluation is revealed.</p></section>`
+     : ""
+ }
+ <section class="card inset"><h2>Original AIDER classifier and confirmation</h2><p>The original 224 × 224 RGB center crop can lose edge evidence. Five probabilities describe the scene. By default two consecutive overlapping samples must agree at 75% or above. A simulated notification follows 0.25 seconds later in video mode. Two negative samples rearm each class. Consecutive detections of the same class can merge. Boxes are candidate person detections. The optional E00 model also boxed a basketball backboard during a spot check. Neither a box nor an action label establishes distress.</p>
  <p>For a blind study, independent reviewers receive anonymous source images and model crops with timestamps. Reviewers lock the reference intervals before scores are revealed. Study displays use “blinded AI visual review” for those judgments. Ordinary playback is a demonstration and has geographic metadata.</p>
  <details><summary>Original model identity and versions</summary><pre>${esc(JSON.stringify(cat.model, null, 2))}</pre></details>
  <a href="/archive#methods">Earlier protocols and credits ↗</a></section>
- <section class="card inset"><h2>Footage inventory</h2><p>Contains incident descriptions. Each selectable patrol follows a single shot.</p><input id="filter" type="search" placeholder="Search by place, event, date or license" aria-label="Filter flights"><div id="inventory"></div></section>`;
+ <section class="card inset"><h2>Footage inventory</h2><p>Contains incident descriptions. Library patrols follow the recorded path. Imports can include documented shot changes.</p><input id="filter" type="search" placeholder="Search by place, event, date or license" aria-label="Filter flights"><div id="inventory"></div></section>`;
   const refresh = () => {
     const t = q("#filter").value.trim().toLowerCase();
     const entries = list.filter((f) => JSON.stringify(f).toLowerCase().includes(t));
@@ -314,7 +322,7 @@ function methods(root, list, cat) {
         .map(
           (
             f,
-          ) => `<details><summary>${f.code} · ${esc(f.title)} · ${time(f.duration_s)}${f.available ? "" : " · unavailable"}</summary>
+          ) => `<details><summary>${esc(f.code || f.id)} · ${esc(f.title || "Local recording")} · ${time(f.duration_s)}${f.available ? "" : " · unavailable"}</summary>
   <p>${esc(f.location)} · ${esc(f.date)} · ${f.width} × ${f.height} · ${esc(f.average_rate)} fps</p>
   <p>${esc(f.description)} ${esc(f.limitations)}</p><p>Source window ${time(f.source_start_s)} to ${time(f.source_end_s_exclusive)}. ${sourceNote(f, true)}</p><code>${esc(f.sha256)}</code></details>`,
         )

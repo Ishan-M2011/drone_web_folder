@@ -14,7 +14,24 @@ import {
   pretty,
   num,
 } from "./widgets.js";
+import {
+  active,
+  top,
+  label,
+  taskName,
+  modelCard,
+  modelOption,
+  report,
+  drawSpatial,
+  trend,
+  historical,
+} from "./instruments.js";
+import { comparisons } from "./comparison.js";
+let modelID,
+  blind = true;
+const system = () => catalog.models.find((m) => m.id === modelID);
 const screens = {
+  models: "Compare Models",
   live: "Live AI Patrol",
   search: "Autonomous Search",
   strategies: "Compare Algorithms",
@@ -91,7 +108,7 @@ function failure(err) {
   clearTimeout(timer);
   const p = q("#error") || root;
   p.hidden = false;
-  p.innerHTML = `<div class="warning" role="alert">${esc(err.message)} <button class="plain" id="try">Reload</button></div>`;
+  p.innerHTML = `<div class="warning" role="alert">${esc(err.message)} ${current ? `<a class="g3link" download="incomplete-flight.json" href="/api/live/result/${current}">Export available observations</a>` : ""} <button class="plain" id="try">Reload</button></div>`;
   q("#try").onclick = () => location.reload();
 }
 function picker() {
@@ -105,8 +122,10 @@ function picker() {
 function common() {
   return `<div class="head"><div><h1>${screens[view]}</h1>
  <p>${onVideo() ? "Recorded drone footage with AI running on each sampled frame." : isGeo() ? "Position determines the camera view. Every route uses fresh AI observations." : "Three independent searches on the same historical aerial image."}</p></div>
- <div class="actions">${picker()}<button id="settings" class="btn" title="Flight settings" aria-label="Flight settings">${svg("settings")}<span>Settings</span></button></div></div>
- <div id="error" hidden></div>`;
+ <div class="actions">${picker()}${onVideo() && catalog.uploads ? `<button class="btn" id="upload">Import video</button><input type="file" id="file" accept=".mp4,.mov,.webm,.m4v,.mkv" hidden>` : ""}<button id="settings" class="btn" title="Flight settings" aria-label="Flight settings">${svg("settings")}<span>Settings</span></button></div></div>
+ <div id="error" hidden></div>
+ <div class="rail3"><label class="engine3">${svg("cpu")}<select id="engine" aria-label="Recognition system">${catalog.models.map((m) => modelOption(m, modelID)).join("")}</select></label>
+ <span>${esc(system().input_size)} · ${num(system().size_bytes / 1e6)} MB</span><button id="modelInfo" class="plain">Model details ${svg("arrow")}</button><label class="toggle"><input id="blind" type="checkbox" ${blind ? "checked" : ""}> Hide reference</label></div>`;
 }
 function mission() {
   if (onVideo() && !src()) selected = catalog.flights[0]?.code;
@@ -128,9 +147,9 @@ function mission() {
     `<div class="layout">
  <div class="stack"><section class="card player">
  <div class="screen" id="screen" style="aspect-ratio:${isVideo ? flight.width + "/" + flight.height : "16/9"}">
- ${isVideo ? `<video muted playsinline preload="metadata" poster="/api/live/poster/${selected}" src="/api/live/stream/${selected}"></video>` : '<img id="mapCamera" alt="Camera view from simulated position">'}
+ ${isVideo ? (flight.browser_playable === false ? `<img id="mapCamera" src="/api/live/poster/${selected}" alt="First camera frame">` : `<video muted playsinline preload="metadata" poster="/api/live/poster/${selected}" src="/api/live/stream/${selected}"></video>`) : '<img id="mapCamera" alt="Camera view from simulated position">'}
  <img id="sampleCamera" hidden alt="Current analyzed frame">
- <svg id="boxes" preserveAspectRatio="none" aria-label="Actual detector boxes"></svg>
+ <canvas id="spatial" hidden aria-label="Spatial model evidence"></canvas><svg id="boxes" preserveAspectRatio="none" aria-label="Actual detector boxes"></svg>
  <div class="hud"><span><i></i>${isVideo ? "RECORDED FLIGHT" : "ORTHOPHOTO"}</span><b>${isVideo ? flight.code + " &nbsp; / &nbsp; " + flight.width + " × " + flight.height : "NORTH UP &nbsp; / &nbsp; " + map.date}</b><button id="expand" title="Full screen" aria-label="Full screen">${svg("expand")}</button></div>
  <div id="target" hidden></div><div id="phone" hidden role="status"></div>
  <div class="caption"><span class="cross">+</span><span id="place">${esc(isVideo ? flight.location : surveyName(map))}</span><small id="stamp">${isVideo ? flight.date : map.crs}</small></div>
@@ -141,8 +160,10 @@ function mission() {
  <span id="clock">0:00</span><progress id="bar" max="${isVideo ? flight.duration_s : calibration().budget_s}" value="0" aria-label="Elapsed flight time"></progress>
  <span id="duration">${sec(isVideo ? flight.duration_s : calibration().budget_s)}</span>
  <select id="speed" aria-label="Playback speed">${isVideo ? '<option value="0.5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option>' : '<option value="1">1×</option><option selected value="8">8×</option><option value="24">24×</option>'}</select></div>
- <div class="details"><span>${svg("path")}${isVideo ? "Original pilot path" : `<select id="strategy" aria-label="Search strategy">${opt(names, strategy)}</select>`}</span><span>${svg("sample")}${controls.hz} Hz</span><span>${svg("scan")}${esc(catalog.methods[controls.method])}</span>
- <label class="toggle"><input type="checkbox" id="cropToggle"> Input area</label></div></section>
+ <div class="details"><span>${svg("path")}${isVideo ? "Original pilot path" : `<select id="strategy" aria-label="Search strategy">${opt(names, strategy)}</select>`}</span><span>${svg("sample")}${controls.hz} Hz</span><span>${svg("scan")}${modelID === "aider" ? esc(catalog.methods[controls.method]) : "Frozen policy"}</span>
+ <label class="toggle"><input type="checkbox" id="cropToggle"> Input area</label></div>
+ <div class="over3"><label>Overlay <select id="overlay"><option value="off">Off</option>${system().spatial ? '<option value="flooded_areas">Flood evidence</option><option value="water">Water extent</option><option value="fire">Smoke evidence</option><option value="flame">Flame evidence</option><option value="collapsed_building">Damage evidence</option>' : ""}${system().vehicles ? '<option value="vehicles" selected>Tracked vehicles</option>' : ""}${controls.detector ? '<option value="person" selected>Tracked people</option>' : ""}</select></label>
+ <span id="layerHint">${system().vehicles ? "Vehicle boxes on sampled frames" : system().spatial ? "Select a layer to inspect the analyzed frame." : "Only trained spatial outputs can be shown."}</span></div></section>
  ${
    isVideo
      ? ""
@@ -153,17 +174,19 @@ function mission() {
  <div id="ending"></div></div>
  <aside class="card inference">
  <div class="row"><h2>${svg("cpu")}AI analysis</h2><span id="phase" class="status">Ready</span></div>
- <div class="model"><span>AIDER · YOLO11n</span><span>ONNX / CPU</span></div>
+ <div class="model"><span>${esc(system().name)}</span><span>CPU</span></div>
  <div id="scores">${Object.entries(labels)
+   .filter(([k]) => k !== "normal" || modelID === "aider")
    .map(
      ([k, n]) =>
-       `<div data-label="${k}"><div class="row"><span>${n}</span><output>—</output></div><div class="track"><i></i></div></div>`,
+       `<div data-label="${k}"><div class="row"><span>${modelID === "aider" ? n : taskName(k)}</span><output>—</output></div><div class="track"><i></i></div><small class="gate3">${k === "normal" ? "" : "Alert ≥ " + pct(modelID === "aider" ? controls.threshold : system().thresholds[k])}</small></div>`,
    )
    .join("")}</div>
  <div class="proof"><div id="chip">${svg("scan")}</div><div><h3 id="winner">Awaiting first frame</h3><p id="decision">Start to run the classifier.</p><button class="plain" id="verify">Inspect inference ${svg("arrow")}</button></div></div>
+ <div class="row rate3"><small>Model pipeline</small><b id="fps">— FPS</b></div>
  <div class="metrics"><div><small>Samples</small><b id="count">0</b></div><div><small>Inference</small><b id="latency">—</b></div><div><small>Alerts</small><b id="total">0</b></div></div>
  </aside></div>
- <div class="lower"><section class="card inset"><div class="row"><h2>${svg("pulse")}Prediction history</h2><button class="plain" id="export" disabled>${svg("download")} Export JSON</button></div>
+ <div class="lower"><section class="card inset"><div class="row"><h2>${svg("pulse")}Prediction history</h2><div class="actions"><button class="plain" id="export" disabled>${svg("download")} JSON</button><a class="plain" hidden id="csv" download="observations.csv">CSV</a></div></div>
  <div id="trend"></div><div class="scroll" id="history"><p class="empty">Prediction scores will appear here during the flight.</p></div></section>
  <section class="card inset"><div class="row"><h2>${svg("bell")}Alert history</h2><span class="tag">Simulated</span></div><div id="alerts" class="scroll"><p class="empty">No alerts delivered.</p></div></section></div>
  <div id="credit">${isVideo ? sourceNote(flight) : esc(map.credit.split(",")[0]) + " · " + esc(map.rights)}</div>`;
@@ -199,13 +222,17 @@ function mission() {
   q("#verify").onclick = verify;
   q("#export").onclick = () =>
     download("aider-flight.json", {
-      model: catalog.model,
+      model: system(),
+      summary: descriptor?.summary || null,
       settings: descriptor?.settings,
       calibration: settings(),
       samples: records,
       review: descriptor?.review || null,
       source: descriptor?.source || null,
     });
+  q("#overlay").onchange = () => {
+    if (last) screenSample(last);
+  };
   q("#start").onclick = toggle;
   q("#speed").onchange = () => {
     if (video) video.playbackRate = Number(q("#speed").value);
@@ -214,10 +241,52 @@ function mission() {
   q("#cropToggle").checked = false;
 }
 function bind() {
+  q("#engine").onchange = (e) => {
+    modelID = e.target.value;
+    controls = { method: "center", hz: 1, threshold: 0.75, confirmations: 2, detector: null };
+    route();
+  };
+  q("#modelInfo").onclick = () => modal("Recognition system", modelCard(system()));
+  q("#blind").onchange = (e) => {
+    blind = e.target.checked;
+  };
+  if (q("#upload")) {
+    q("#upload").onclick = () => {
+      if (running) pause();
+      q("#file").click();
+    };
+    q("#file").onchange = async (e) => {
+      const file = e.target.files[0],
+        v = version;
+      if (!file) return;
+      const btn = q("#upload");
+      btn.disabled = true;
+      btn.textContent = "Verifying…";
+      try {
+        if (file.size > 128 * 1024 ** 2)
+          throw Error("Use the manifest importer for local files over 128 MiB.");
+        const r = await fetch("/api/live/upload?filename=" + encodeURIComponent(file.name), {
+          method: "POST",
+          body: file,
+          headers: { "Content-Type": "application/octet-stream" },
+        });
+        const value = await r.json().catch(() => null);
+        if (!r.ok) throw Error(value?.detail || "Could not import this recording.");
+        if (v !== version) return;
+        selected = value.code;
+        catalog = null;
+        controls.hz = 1;
+        await route();
+      } catch (error) {
+        if (v === version) failure(error);
+      }
+    };
+  }
   q("#settings").onclick = configure;
   if (q("#source"))
     q("#source").onchange = (e) => {
       selected = e.target.value;
+      if (src()?.imported) controls.hz = 1;
       route();
     };
   if (q("#site"))
@@ -228,11 +297,18 @@ function bind() {
 }
 function configure() {
   if (running) pause();
+  if (modelID !== "aider") {
+    modal(
+      "Flight settings",
+      `<p>Study thresholds are locked. Change the recognition system above the camera to start a separate trial. ${onVideo() ? "The original camera path is sampled at 1 Hz." : "This route uses the saved prototype settings."}</p>${onVideo() ? "" : '<a href="#physical">Edit camera and sensors ↗</a>'}${modelCard(system())}`,
+    );
+    return;
+  }
   const d = modal(
     "Flight settings",
     `<form id="options" class="fields">
  <label>Scene input<select name="method">${opt(catalog.methods, controls.method)}</select></label>
- <label>Sampling rate<select name="hz">${opt({ ".5": "0.5 Hz", 1: "1 Hz", 2: "2 Hz", 4: "4 Hz" }, controls.hz === 0.5 ? ".5" : controls.hz)}</select></label>
+ <label>Sampling rate<select name="hz">${opt(onVideo() && src()?.imported ? { 1: "1 Hz · study cadence" } : { ".5": "0.5 Hz", 1: "1 Hz", 2: "2 Hz", 4: "4 Hz" }, controls.hz === 0.5 ? ".5" : controls.hz)}</select></label>
  <label>Minimum confidence<input name="threshold" required min="50" max="100" type="number" value="${Math.round(controls.threshold * 100)}"></label>
  <label>Consecutive samples<input name="confirmations" required min="1" max="5" type="number" value="${controls.confirmations}"></label>
  <label class="wide">Optional person detector<select name="detector"><option value="">Scene classifier only</option>${catalog.detectors.map((d) => option(d.id, d.name, controls.detector)).join("")}</select></label>
@@ -257,6 +333,8 @@ function configure() {
 function config(s = strategy) {
   return {
     ...controls,
+    model_id: modelID,
+    reveal: !blind,
     mode: onVideo() ? "video" : "map",
     source: onVideo() ? selected : site,
     strategy: s,
@@ -326,9 +404,13 @@ async function toggle() {
       delivered = [];
       history = [];
       nextTime = 0;
-      codecOK = true;
+      codecOK = Boolean(video);
+      q("#blind").disabled = true;
+      const csv = q("#csv");
+      csv.hidden = false;
+      csv.href = "/api/live/result/" + current + "?fmt=csv&reveal=" + Number(!blind);
     }
-    q("#phase").textContent = "Running";
+    q("#phase").textContent = last ? "Running" : "Loading model";
     q("#phase").className = "status active";
     if (video && codecOK) {
       video.playbackRate = playbackSpeed();
@@ -345,14 +427,27 @@ async function toggle() {
   }
 }
 function screenSample(r) {
-  if (r.measurement.detector && video)
-    q("#stamp").textContent = "Analyzed frame · " + r.measurement.time_s.toFixed(2) + " s";
-  if (!onVideo() || !codecOK || r.measurement.detector) {
-    q("#sampleCamera").hidden = false;
-    q("#sampleCamera").src = r.camera;
-    if (video) video.hidden = true;
-    else q("#mapCamera").hidden = true;
-  }
+  const overlay = q("#overlay").value,
+    frozen = !onVideo() || !codecOK || overlay !== "off";
+  const sample = q("#sampleCamera");
+  sample.hidden = !frozen;
+  if (frozen) sample.src = r.camera;
+  if (video) video.hidden = frozen;
+  else q("#mapCamera").hidden = true;
+  q("#stamp").textContent = frozen
+    ? "Sample · " + r.measurement.time_s.toFixed(2) + " s"
+    : src().date;
+  q("#layerHint").textContent =
+    overlay === "vehicles"
+      ? r.measurement.vehicles.length + " vehicle tracks · no crash label"
+      : overlay === "person"
+        ? "Person candidates only"
+        : overlay !== "off"
+          ? "Stronger color means more support on the analyzed frame."
+          : system().spatial
+            ? "Select evidence to inspect the exact sample."
+            : "Original camera view";
+  drawSpatial(r);
 }
 async function tick(v) {
   if (version !== v || !running || inFlight) return;
@@ -385,6 +480,7 @@ async function tick(v) {
       }
     } else {
       last = r;
+      if (running) q("#phase").textContent = "Running";
       const m = r.measurement;
       history.push(m.scores);
       records.push({ ...m, geo: r.geo ? compact(r.geo) : null });
@@ -418,21 +514,32 @@ function finish(result) {
   descriptor.done = true;
   descriptor.review = result.review;
   descriptor.source = result.source;
-  stop(current);
-  current = null;
+  descriptor.summary = result.summary;
   video?.pause();
   if (onVideo()) showTime(descriptor.limit_s);
   q("#phase").textContent = "Complete";
   q("#start").innerHTML = svg("reset") + "Replay";
-  q("#ending").innerHTML =
-    '<section class="card inset"><h2>Flight report</h2>' +
-    (result.review
-      ? evidenceTable(result.review)
-      : `<p>${pct(last.geo.coverage)} ground observed, ${pct(last.geo.ai_coverage)} classified. ${num(last.geo.distance_m)} m traveled.</p>`) +
-    (result.source ? `<p>${sourceNote(result.source, true)}</p>` : "") +
-    "</section>";
+  const end = q("#ending");
+  const show = () => {
+    end.innerHTML = `<section class="card inset"><h2>Flight report</h2>${descriptor.summary ? report(descriptor.summary) : '<p>Blind flight complete. Recorded measurements are available. Reference intervals remain hidden.</p><button class="primary" id="reveal">Reveal evaluation</button>'}
+ ${descriptor.source ? `<p>${sourceNote(descriptor.source, true)}</p>` : ""}</section>`;
+    if (q("#reveal"))
+      q("#reveal").onclick = async () => {
+        try {
+          const v = version;
+          const d = await api("result/" + current + "?reveal=1");
+          if (v !== version) return;
+          descriptor.summary = d.models[modelID].summary;
+          descriptor.source = d.record.group === "map" ? null : d.record;
+          q("#csv").href = "/api/live/result/" + current + "?fmt=csv&reveal=1";
+          show();
+        } catch (e) {
+          failure(e);
+        }
+      };
+  };
+  show();
 }
-
 function drawBox() {
   const im = q("#target"),
     m = last?.measurement;
@@ -475,24 +582,41 @@ function renderReading(r) {
   const m = r.measurement;
   for (const [k, value] of Object.entries(m.scores)) {
     const el = q('[data-label="' + k + '"]');
-    el.classList.toggle("leading", m.winner === k);
+    if (!el) continue;
+    el.classList.toggle("leading", m.positive.includes(k) || m.winner === k);
     el.querySelector("output").textContent = pct(value);
     el.querySelector("i").style.width = value * 100 + "%";
+    const state = m.status[k];
+    if (state) {
+      const caption =
+        state.confirmed || m.alerts.some((a) => a.label === k)
+          ? "Confirmed"
+          : state.suppressed
+            ? "Suppressed"
+            : state.review
+              ? "Review"
+              : state.moving_average != null
+                ? `EWMA ${pct(state.moving_average)}`
+                : `${Math.min(state.count, state.needed || controls.confirmations)} / ${state.needed || controls.confirmations} votes`;
+      el.querySelector(".gate3").textContent =
+        `≥ ${pct(state.threshold ?? (modelID === "aider" ? controls.threshold : system().thresholds[k]))} · ${caption}${state.cooldown_s > 0 ? " · " + num(state.cooldown_s, 0) + "s" : ""}`;
+    } else if (k !== "normal") {
+      const threshold = modelID === "aider" ? controls.threshold : system().thresholds[k];
+      el.querySelector(".gate3").textContent = `≥ ${pct(threshold)} · No vote`;
+    }
   }
   q("#count").textContent = records.length;
   q("#latency").textContent = num(m.inference_ms) + " ms";
-  q("#chip").innerHTML = `<img src="${r.inputs[m.selected]}" alt="Selected input to AIDER">`;
-  q("#winner").textContent = labels[m.winner] + " · " + pct(m.scores[m.winner]);
-  const state = m.status[m.winner],
-    boxes = m.detector?.boxes || [];
+  q("#fps").textContent = num(1000 / m.processing_ms) + " FPS · " + num(m.processing_ms) + " ms";
+  q("#chip").innerHTML = `<img src="${r.inputs[m.selected]}" alt="Actual model input">`;
+  q("#winner").textContent = label(m);
+  const boxes = m.detector?.boxes || m.vehicles || [];
   q("#decision").textContent =
     (m.alerts.length
-      ? "Confirmed"
-      : state
-        ? state.suppressed
-          ? "Repeat suppressed"
-          : `${state.count} of ${controls.confirmations} to confirm`
-        : "No confirmation") + (m.detector ? ` · ${boxes.length} person boxes` : "");
+      ? "Confirmed · " + m.alerts.map((a) => taskName(a.label)).join(", ")
+      : m.review_flags.length
+        ? "Review only · " + m.review_flags.map(taskName).join(", ")
+        : "No new confirmation") + (m.detector ? ` · ${boxes.length} person boxes` : "");
   const [w, h] = m.size;
   q("#boxes").setAttribute("viewBox", `0 0 ${w} ${h}`);
   q("#boxes").innerHTML = boxes
@@ -509,43 +633,17 @@ function renderReading(r) {
       .reverse()
       .map(
         (a) =>
-          `<tr><td>${sec(a.time_s)}</td><td>${labels[a.winner]}</td><td>${pct(a.scores[a.winner])}</td><td>${num(a.inference_ms)} ms</td></tr>`,
+          `<tr><td>${sec(a.time_s)}</td><td>${active(a)}</td><td>${top(a)}</td><td>${num(a.inference_ms)} ms</td></tr>`,
       )
       .join("")}</tbody></table>`;
-  const tail = history.slice(-60);
-  if (tail.length > 1)
-    q("#trend").innerHTML =
-      `<svg viewBox="0 0 480 52" role="img" aria-label="Last 60 samples. Teal is normal and orange is the largest emergency score."><path d="M0 26h480" stroke="#dce5e8" stroke-dasharray="3 5"/>${[
-        "#0a887c",
-        "#dd762d",
-      ]
-        .map(
-          (c, j) =>
-            `<polyline fill="none" stroke="${c}" stroke-width="2" points="${tail
-              .map((s, i) =>
-                [
-                  (i * 480) / (tail.length - 1),
-                  50 -
-                    48 *
-                      (j
-                        ? Math.max(
-                            ...Object.keys(s)
-                              .filter((k) => k !== "normal")
-                              .map((k) => s[k]),
-                          )
-                        : s.normal),
-                ].join(","),
-              )
-              .join(" ")}"/>`,
-        )
-        .join("")}</svg><small>Normal · teal &nbsp; Highest emergency score · orange</small>`;
+  q("#trend").innerHTML = trend(history);
   q("#export").disabled = false;
 }
 function dispatch(t) {
   for (const a of pending.filter((a) => a.delivered_s <= t + 0.00001)) {
     delivered.unshift(a);
     q("#phone").innerHTML =
-      `${svg("bell")}<span>Simulated notification<br><b>${labels[a.label]} · ${pct(a.confidence)}</b></span>`;
+      `${svg("bell")}<span>Simulated notification<br><b>${modelID === "aider" ? labels[a.label] : taskName(a.label)} · ${pct(a.confidence)}</b></span>`;
     q("#phone").hidden = false;
   }
   pending = pending.filter((a) => a.delivered_s > t + 0.00001);
@@ -556,7 +654,7 @@ function dispatch(t) {
     q("#alerts").innerHTML = delivered
       .map(
         (a) =>
-          `<div class="alert">${svg("bell")}<strong>${labels[a.label]}</strong><span>${pct(a.confidence)} · ${a.delivered_s.toFixed(2)} s</span></div>`,
+          `<div class="alert">${svg("bell")}<strong>${modelID === "aider" ? labels[a.label] : taskName(a.label)}</strong><span>${pct(a.confidence)} · ${a.delivered_s.toFixed(2)} s</span></div>`,
       )
       .join("");
 }
@@ -565,26 +663,36 @@ function verify() {
   const m = last?.measurement;
   const d = modal(
     "Inference inspector",
-    `<h3>emergency_verified.onnx</h3>
- <p>${catalog.model.runtime} · ${esc(catalog.methods[controls.method])}</p><p>Each selected view uses RGB → short edge 224 → center crop → ÷ 255 → NCHW float32.</p>
- <small>MODEL SHA-256</small><code>${catalog.model.sha256}</code>
- ${
-   m
-     ? `<p>Source PTS ${m.time_s.toFixed(3)} s · frame ${m.frame} · ${esc(m.utc)}</p>
+    `<h3>${esc(system().name)}</h3><p>${esc(system().input_size)} · CPU · ${esc(m?.preprocessing || "RGB")}</p>
+ <small>${system().recipe ? "DECISION LOCK" : "MODEL"} SHA-256</small><code>${system().sha256}</code>
+  ${
+    m
+      ? `<p>Source PTS ${m.time_s.toFixed(3)} s · frame ${m.frame} · ${esc(m.utc)}</p>
  <div class="images"><img src="${last.camera}" alt="Sampled source frame"><img id="tensor" src="${last.inputs[m.selected]}" alt="Exact pixels provided to the model"></div>
- <div class="actions"><select id="inputView" aria-label="Inspected model input">${m.raw.map((r, i) => option(String(i), "View " + (i + 1) + (i === m.selected ? " · selected" : ""), String(m.selected))).join("")}</select>
+ <div class="actions"><select id="inputView" aria-label="Inspected model input">${m.raw.map((r, i) => option(String(i), (r.name || "View " + (i + 1)) + (i === m.selected ? " · selected" : ""), String(m.selected))).join("")}</select>
  ${current ? `<a class="plain" download="frame-${m.frame}.png" href="/api/live/frame/${current}/${m.index}">Lossless source ↓</a>` : ""}</div><pre id="raw"></pre>
  <p>Scene inference ${num(m.inference_ms)} ms · complete processing ${num(m.processing_ms)} ms. Sampled RGB SHA-256</p><code>${m.source_sha256}</code>
  <h3>Temporal decision</h3><pre>${esc(JSON.stringify({ streaks: m.status, alerts: m.alerts }, null, 2))}</pre>
  ${m.detector ? `<h3>${esc(m.detector.name)}</h3><p>Person boxes do not establish distress. Track numbers use overlap between observations.</p><img class="fit" src="${last.detector_input}" alt="Detector tensor preview"><pre>${esc(JSON.stringify(m.detector, null, 2))}</pre>` : ""}`
-     : "<p>Start the flight to inspect an actual input, execution time and raw probabilities.</p>"
- }`,
+      : "<p>Start the flight to inspect an actual input, execution time and raw probabilities.</p>"
+  }`,
   );
   if (m) {
     const show = () => {
       const i = +q("#inputView").value;
       q("#tensor").src = last.inputs[i];
-      q("#raw").textContent = JSON.stringify(m.raw[i], null, 2);
+      q("#raw").textContent = JSON.stringify(
+        {
+          component: m.raw[i],
+          probabilities: m.scores,
+          positives: m.positive,
+          support: m.support,
+          vehicles: m.vehicles,
+          review: m.review_flags,
+        },
+        null,
+        2,
+      );
     };
     d.querySelector("#inputView").onchange = show;
     show();
@@ -594,23 +702,42 @@ function compareView() {
   root.innerHTML =
     common() +
     `<section class="card inset"><div class="row"><strong>${esc(surveyName(scene()))}</strong><button class="primary" id="go">${svg("play")}Run comparison</button></div>
- <p>Same start, seed 42, ${calibration().budget_s} s budget and ${esc(catalog.methods[controls.method])}. Each route runs its own camera and model calls. Searches take turns on the CPU.</p></section>
+ <p>Same start, seed 42, ${calibration().budget_s} s budget and ${esc(system().name)}. Each route runs its own camera and model calls. Searches take turns on the CPU.</p></section>
  <div class="three">${Object.entries(names)
    .map(
      ([s, label]) =>
-       `<section class="card inset" id="compare-${s}"><h2>${label}</h2><div class="map"></div><img class="fit" hidden alt="Last actual camera observation"><div class="reading">Ready</div></section>`,
+       `<section class="card inset" id="compare-${s}"><h2>${label}</h2><div class="map"></div><img class="fit" hidden alt="Last actual camera observation"><div class="reading">Ready</div><div class="assessment"></div></section>`,
    )
    .join("")}</div>
  <p class="hint">Map outlines are projected from simulated camera poses. Coverage is the fraction of the entire scene observed. Repeated seeds on one scene are not independent emergencies.</p>
- <button class="btn" id="export" disabled>Export matched searches</button>`;
+ <div class="line3"><button id="revealStrategies" class="primary" hidden>Reveal evaluation</button><button class="btn" id="export" disabled>Export matched searches</button></div>`;
   bind();
   const namesList = Object.keys(names);
   for (const s of namesList) displayMap(q("#compare-" + s + " .map"), site);
   q("#go").onclick = async () => {
     const v = version,
-      results = {};
+      results = {},
+      keys = {},
+      hide = blind,
+      model = modelID;
+    sessions.forEach(stop);
+    const revealButton = q("#revealStrategies");
+    revealButton.hidden = true;
+    for (const s of namesList) {
+      const card = q("#compare-" + s);
+      card.querySelector(".reading").textContent = "Awaiting first observation";
+      card.querySelector("img.fit").hidden = true;
+      card.querySelector(".assessment").replaceChildren();
+      displayMap(card.querySelector(".map"), site);
+    }
+    function assessment(s) {
+      const summary = results[s].summary;
+      q("#compare-" + s + " .assessment").innerHTML =
+        `<a class="g3link" href="/api/live/result/${keys[s]}?fmt=csv&reveal=${+!!summary}" download>CSV ↓</a>${report(summary)}`;
+    }
     q("#go").disabled = true;
     q("#go").textContent = "Computing…";
+    q("#engine").disabled = q("#blind").disabled = true;
     q("#settings").disabled = true;
     q("#export").disabled = true;
     try {
@@ -629,8 +756,10 @@ function compareView() {
           if (v !== version) return;
           if (r.done) {
             item.done = true;
-            stop(item.session.session);
+            item.summary = r.summary;
+            keys[s] = item.session.session;
             delete item.session.session;
+            assessment(s);
             continue;
           }
           again = true;
@@ -642,11 +771,32 @@ function compareView() {
           img.src = r.camera;
           item.rows.push({ ...r.measurement, geo: compact(g) });
           el.querySelector(".reading").innerHTML =
-            `<b>${num(g.elapsed_s)} s · ${num(g.distance_m)} m</b><p>${pct(g.coverage)} seen · ${pct(g.ai_coverage)} classified</p><p>${labels[r.measurement.winner]} · ${pct(r.measurement.scores[r.measurement.winner])}</p><p>${g.revisits} revisits · ${g.repeated_edges} repeated edges</p><small>${esc(g.reason)}</small>`;
+            `<b>${num(g.elapsed_s)} s · ${num(g.distance_m)} m</b><p>${pct(g.coverage)} seen · ${pct(g.ai_coverage)} classified</p><p>${label(r.measurement)}</p><p>${g.revisits} revisits · ${g.repeated_edges} repeated edges</p><small>${esc(g.reason)}</small>`;
         }
       }
       if (v !== version) return;
+      revealButton.hidden = !hide;
+      revealButton.onclick = async () => {
+        revealButton.disabled = q("#go").disabled = q("#export").disabled = true;
+        try {
+          const data = await Promise.all(
+            namesList.map((s) => api("result/" + keys[s] + "?reveal=1")),
+          );
+          if (v !== version) return;
+          namesList.forEach((s, i) => {
+            results[s].summary = data[i].models[model].summary;
+            assessment(s);
+          });
+          revealButton.hidden = true;
+        } catch (e) {
+          if (v === version) failure(e);
+        } finally {
+          if (v === version)
+            revealButton.disabled = q("#go").disabled = q("#export").disabled = false;
+        }
+      };
       q("#go").textContent = "Run again";
+      q("#engine").disabled = q("#blind").disabled = false;
       q("#go").disabled = q("#settings").disabled = q("#export").disabled = false;
       q("#export").onclick = () => download("aider-routes.json", results);
     } catch (e) {
@@ -675,8 +825,15 @@ async function route() {
     catalog ??= await api("catalog");
     if (v !== version) return;
     q("#health").textContent = "CPU online";
+    modelID ??= catalog.default_model;
     if (["live", "search", "strategies"].includes(view)) mission();
-    else await page(view, root, catalog, () => v === version);
+    else if (view === "models")
+      await comparisons(root, catalog, selected, site, () => v === version);
+    else {
+      await page(view, root, catalog, () => v === version);
+      if (v === version && view === "research" && catalog.models.some((m) => m.recipe))
+        q(".head").insertAdjacentHTML("afterend", historical(catalog.models));
+    }
   } catch (e) {
     if (v === version) failure(e);
   }

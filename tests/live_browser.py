@@ -55,6 +55,13 @@ def capture(page, out, name):
     page.screenshot(path=out / f"{name}-{width}.jpg", quality=82)
 
 
+def select_aider(page):
+    page.locator("#engine").select_option("aider")
+    expect(page.locator("#engine")).to_have_value("aider")
+    page.locator("#blind").uncheck()
+    expect(page.locator("#blind")).not_to_be_checked()
+
+
 def inspect_default(page, out):
     loc = page.locator
     expect(loc("#source")).to_have_value("F01")
@@ -87,6 +94,7 @@ def inspect_default(page, out):
     expect(loc("#scores output")).to_have_count(5)
     partial = export(page)
     assert partial["source"] is None and partial["review"] is None
+    assert partial["summary"] is None and partial["model"]["id"] == "aider"
     a, b = partial["samples"][:2]
     assert a == {**m, "geo": None}
     for field in ("source_sha256", "scores", "utc"):
@@ -96,10 +104,13 @@ def inspect_default(page, out):
     expect(loc("#panel")).to_contain_text(MODEL)
     expect(loc("#tensor")).to_have_js_property("naturalWidth", 224)
     expect(loc("#tensor")).to_have_js_property("naturalHeight", 224)
-    raw = json.loads(loc("#raw").text_content())
+    inspector = json.loads(loc("#raw").text_content())
+    raw = inspector["component"]
     latest = partial["samples"][-1]
     assert raw == latest["raw"][latest["selected"]]
-    assert raw["scores"] == latest["scores"]
+    assert raw["scores"] == inspector["probabilities"] == latest["scores"]
+    assert inspector["positives"] == latest["positive"]
+    assert inspector["review"] == latest["review_flags"]
     payload = loc("#tensor").get_attribute("src").split(",", 1)[1]
     assert rgb_hash(b64decode(payload)) == raw["input_sha256"]
     source = download(page, "#panel a[download]")
@@ -128,6 +139,8 @@ def complete_video(page, out, code, samples, hits, misses):
     data = export(page)
     events = data["review"]["events"]
     assert data["settings"]["source"] == code
+    assert data["settings"]["model_id"] == "aider" and data["settings"]["reveal"]
+    assert data["summary"]["reviewed"]
     assert data["source"]["sha256"] and data["review"]["review_sha256"]
     assert [m["time_s"] for m in data["samples"]] == list(range(samples))
     assert data["review"]["hits"] == hits
@@ -325,6 +338,7 @@ def mobile(browser, base, out, errors):
     )
     monitor(page, errors)
     page.goto(base, wait_until="networkidle")
+    select_aider(page)
     page.locator("#start").tap()
     expect(page.locator("#chip img")).to_be_visible()
     page.locator("#start").tap()
@@ -358,6 +372,7 @@ def run(base, out):
             page = browser.new_page(viewport={"width": 1440, "height": 960})
             monitor(page, errors)
             page.goto(base, wait_until="networkidle")
+            select_aider(page)
             inspect_default(page, out)
             complete_video(page, out, "F01", 53, 0, 2)
             complete_video(page, out, "F16", 27, 1, 0)
