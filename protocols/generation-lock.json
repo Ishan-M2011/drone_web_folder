@@ -1,0 +1,73 @@
+{
+  "files": {
+    "exports/gen3/decision.json": "e0f73037a6984f79abfaf916f0a2cb35aa6c7017d1df7c146809ebe355452500",
+    "exports/gen3/system-lock.json": "f2bd6ef3f8668b8f5aa88c5039625da4b9c6ab59f0bc6c19e2a411bc637d92e1",
+    "exports/gen3/motion-branch.json": "9c799437fb9e43fce40b3b08041c020454b24c8ceaa22bb75359823bc03598c4",
+    "exports/gen3/tests/alerts.csv": "b67d30259c428751f4d8b7838213353af87b10d48d89b0cf9eda320feaa952a4",
+    "exports/gen3/tests/macro.csv": "8c699075bcbc12aa1fda66ec4d31d8387531875c6bce8f179c608c5b0d563018",
+    "exports/gen3/receipts/models.csv": "0b319fa95c605e02a3eda0cd8cf8af30f94861f17b58cac652b9099e49fefee3",
+    "exports/gen2/exports/verification.json": "461f44f654ff877db590317d751bc009a453faf16f5a6ab8d072bfe26873f3ea",
+    "exports/gen2/decision.json": "c86bf2cf512f0657a4f6abf19e736a8e90bf6586b1593f3077e3bc79f7eb4a26",
+    "exports/mnv3/exported/thresholds.json": "50f05f43dde0b4fe3470b1c024218fc8e56505bdb594dfbdd3f921095599b1ed",
+    "exports/mnv3/exported/onnx-verification.json": "22c57c17ca0894e245a0c0941bf80f07bf8583b4bfc169a38b0b6fbb3b17e67c",
+    "research/gen3/private_replay.py": "fe69db2d881bdbfcf745b47294ff76731c1eea21e62faeaabe34a32189c666ac",
+    "research/gen3/motion/runtime.py": "343e3e239c41e30334162aab5c89428a2dd163737e3143be35f94d72a08daa06",
+    "research/gen3/runtime.py": "68a7552ce7616d0e8e860657a52e89fbe138b2bae1de6d7014fd9261eff05ae4",
+    "research/gen3/base.py": "f6a0f506a9fa87da9f5c0b61b9ba052b65e85c803d6b1fe9e4ca84bfedb9f156",
+    "research/gen3/streams.py": "cfc18e69859c814b8750eaaf44f00238f6555b543ca000dfc8cb48c25ddc30c4",
+    "research/gen3/recognition.py": "d22b71b059526eb015670d50d2ab60eb6faeb3a37a32d0b260efc30ed8d8b6ac",
+    "research/gen3/video.py": "3f8da9c4c88a39a605f442f77cfac93f0e4f8fba7469600fc0e332823d5ec626",
+    "research/gen3/view.py": "1bcedf31727c7ba21b7edae25b926af82daad18736c34d4292496ab7929cd65e",
+    "research/gen3/dispatch.py": "660bfb729f0fcb041b38554bffeec9821cdcca11a674706ea4318ce1876e9602",
+    "research/gen2/alerts.py": "3ac17e200748d68719db2b08cfb9cd646fcafcb3712f5082f04ec9f0e594d956",
+    "research/gen2/events.py": "27b93148d30d7d7f3903fc37a664b92d1706af38154c59f3d9fb4d225bd24b8c",
+    "research/gen2/roster.py": "3043ab515a5a94dc103dfcc574abc8f8b52b2814eec9ff08a9bc87ee5f96503f"
+  },
+  "graphs": {
+    "shared": {
+      "path": "exports/gen3/onnx/shared.onnx",
+      "sha256": "7218dddf6384404749c87532b17b479e51e4b2bd2da6b310a03b1989da57b9de",
+      "size_bytes": 3900078
+    },
+    "scene": {
+      "path": "exports/gen3/onnx/scene.onnx",
+      "sha256": "d2a7913ca07b02c8c24ed1d139ac71afbaf935f1e528128fdd4dd471a59728a9",
+      "size_bytes": 3900078
+    },
+    "flood": {
+      "path": "exports/gen3/onnx/flood.onnx",
+      "sha256": "5c3d6d6c66b9488b3361881dd83c7172f2677ab4088027d71a384e031f1f47bf",
+      "size_bytes": 3900078
+    },
+    "fire": {
+      "path": "exports/gen3/onnx/fire.onnx",
+      "sha256": "9fcffec4a4a59572ca4b7f53d2c394b42c9371c378c4eca298107bfd1f3d4e94",
+      "size_bytes": 3900078
+    },
+    "damage": {
+      "path": "exports/gen3/onnx/damage.onnx",
+      "sha256": "9a4fe886352147ef0f79583f2b83251bc0571ecbd8630ca291f4749ee299a344",
+      "size_bytes": 3900078
+    },
+    "road": {
+      "path": "exports/gen3/motion/selected/road.onnx",
+      "sha256": "52e8a63d69408ec482f9cb18e297b0137fdbd60657e595d67918c6cfb2a8bc44",
+      "size_bytes": 4116054
+    },
+    "hires": {
+      "path": "exports/gen2/exports/hires-384.onnx",
+      "sha256": "7c5995e4fb0a5a97316b60b2bebf8ed9efb57356de8e4a2cc421000f215058ad",
+      "size_bytes": 6109880
+    },
+    "primary": {
+      "path": "exports/gen2/exports/weighted-448.onnx",
+      "sha256": "edd150e9f8ec1491c8eb1df19e884ee758144696cdd29054bdb605e63309be33",
+      "size_bytes": 6109883
+    },
+    "g1": {
+      "path": "exports/mnv3/exported/best.onnx",
+      "sha256": "45286090d3120af42c96f8a9645083b1af176945309a8117b12bec4479a59c73",
+      "size_bytes": 6097439
+    }
+  }
+}

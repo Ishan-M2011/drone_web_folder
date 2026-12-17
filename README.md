@@ -1,5 +1,21 @@
 # AIDER Flight Lab
 
+## Generation 3 local research edition
+
+[Start a live patrol](http://127.0.0.1:8943/#live) · [Compare models](http://127.0.0.1:8943/#models) · [Compare routes](http://127.0.0.1:8943/#strategies) · [Research results](http://127.0.0.1:8943/#research)
+
+On the prepared Mac, run this from the website checkout if the service is stopped.
+
+```sh
+.venv/bin/python -B -m uvicorn app:app --host 127.0.0.1 --port 8943 --workers 1
+```
+
+The local interface selects Generation 3 when the verified private study is installed. Choose **Start patrol** for fresh inference. In **Compare Models**, choose the systems and press **Run comparison**. A previous experiment opens in replay mode. Choose **Reveal evaluation** after completion to score reviewed footage and export results. All alerts are simulated.
+
+[Integration and verification](research/integration.md) · [Import recordings](research/imports.md) · [Sample manifest](protocols/import-example.json) · [Metric definitions](research/measurements.md) · [Earlier systems](research/previous-systems.md)
+
+## Earlier flight studies
+
 **Environmentally Adaptive Emergency Search UAV** asks whether a drone can find a simulated victim sooner by choosing its next view from an updated probability map. Compare three A* routes under the same 90-second budget. Evaluate recognition separately on synthetic views and real pilot recordings.
 
 [Completion report](research/REPORT.md) · [Reproduce the 6,300 trials](research/REPRODUCE.md) · [Design and calibration](research/design.md) · [Patrol attribution](research/footage.md) · [Research data, private ZIP](https://github.com/Ishan-M2011/safety_drone_model/releases/download/flight-lab-assets-v1/aider-research-v2.zip)
@@ -8,7 +24,7 @@
 
 [Verification report](VERIFICATION.md) · [Held-out study (private ZIP)](https://github.com/Ishan-M2011/safety_drone_model/releases/download/flight-lab-assets-v1/aider-blind-study-v1.zip) · [Demo and simulator exports (private ZIP)](https://github.com/Ishan-M2011/safety_drone_model/releases/download/flight-lab-assets-v1/aider-experiment-exports-v1.zip) · [Build and start](#clean-build)
 
-## Live site on the development branch
+## Earlier live site and installation
 
 Open [Live AI Patrol](http://127.0.0.1:8934/) on a running local server. Select **Start patrol** to run the original AIDER CPU model on a recorded flight. **Inspect inference** pauses at an actual call. The camera, selected input, raw scores, UTC execution time, model checksum and confirmation history can be checked or exported. A flight can end with zero deliveries.
 

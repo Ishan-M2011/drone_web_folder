@@ -1,0 +1,374 @@
+nav {
+  gap: clamp(12px, 1.33vw, 23px);
+}
+nav a {
+  font-size: 14px;
+}
+.rail3,
+.over3,
+.legend3,
+.engine3,
+.line3 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.rail3 {
+  border: 1px solid #dce6ea;
+  background: white;
+  border-radius: 12px;
+  padding: 11px 17px;
+  margin: 0 0 16px;
+  color: #476078;
+  font-size: 14px;
+}
+.rail3 > .toggle {
+  margin-left: auto;
+}
+.engine3 {
+  gap: 6px;
+  color: #0b766e;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+.engine3 svg {
+  width: 21px;
+  flex-shrink: 0;
+}
+.engine3 select,
+.over3 select,
+.line3 select,
+.job3 select {
+  max-width: 100%;
+  min-width: 0;
+  padding: 6px 8px;
+  font-weight: 600;
+  color: #153347;
+  cursor: pointer;
+}
+.engine3 select {
+  font-size: 16px;
+  background: #f3faf8;
+  border: 1px solid #cce5df;
+  border-radius: 6px;
+}
+.over3 {
+  margin: 0 17px;
+  padding: 12px 0 14px;
+  border-top: 1px solid #e7eaed;
+  color: #536b7b;
+  font-size: 13px;
+  gap: 8px 15px;
+}
+.over3 label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.over3 select,
+.line3 select,
+.job3 select {
+  background: #f6f9fb;
+  border: 1px solid #d7e3eb;
+  border-radius: 8px;
+}
+#spatial {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.gate3 {
+  display: block;
+  font-variant-numeric: tabular-nums;
+  color: #536979;
+  margin-top: 4px;
+  font-size: 12px;
+}
+.gate3:empty {
+  display: none;
+}
+#scores {
+  gap: 10px;
+}
+.rate3 {
+  font-size: 13px;
+  color: #435d74;
+  font-variant-numeric: tabular-nums;
+}
+.legend3 {
+  font-size: 12px;
+  gap: 5px 15px;
+  margin-bottom: 14px;
+}
+.rail3 .plain,
+.over3 label {
+  font-size: 14px;
+}
+.studyNote {
+  background: #eef8f6;
+  padding: 16px;
+  margin: 18px 0;
+  border-radius: 10px;
+}
+.studyNote small {
+  color: #08635a;
+  font-weight: 700;
+}
+.facts3 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+  margin: 16px 0;
+}
+.facts3 div {
+  background: #f2f7f9;
+  border-radius: 8px;
+  padding: 12px;
+  min-width: 0;
+}
+.facts3 strong {
+  display: block;
+  margin-top: 5px;
+  font-size: 17px;
+}
+.facts3 small {
+  display: block;
+  line-height: 1.3;
+}
+#ending,
+.inference,
+.stack,
+.match3 > * {
+  min-width: 0;
+}
+.facts3 strong,
+.replay3 {
+  font-variant-numeric: tabular-nums;
+}
+.match3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.line3 {
+  margin: 12px 0;
+}
+.line3 > * {
+  min-width: 0;
+}
+.line3 select {
+  padding: 10px 12px;
+}
+.line3 label {
+  display: block;
+  font-size: 13px;
+}
+.choice3 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin: 15px 0;
+}
+.choice3 label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #dbe5e9;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.choice3 label:has(input:checked) {
+  background: #e9f8f4;
+  border-color: #5eb6a9;
+  color: #0c5958;
+}
+.choice3 input {
+  accent-color: #037768;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.job3 progress {
+  width: 100%;
+  height: 10px;
+}
+.job3 select {
+  width: 100%;
+  margin-bottom: 14px;
+}
+.preview3 {
+  width: 100%;
+  display: block;
+  max-height: 345px;
+  background: #0c2032;
+  object-fit: contain;
+  border-radius: 10px;
+}
+.replay3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(243px, 100%), 1fr));
+  gap: 16px;
+  margin: 16px 0;
+  align-items: start;
+}
+.replay3 .card {
+  min-width: 0;
+  margin: 0;
+  padding: 18px;
+}
+.replay3 [id^="sample-"] > strong {
+  display: block;
+  min-height: 4.3em;
+  line-height: 1.38;
+}
+.assessment .facts3 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.assessment {
+  overflow-wrap: anywhere;
+}
+.replay3 h3 {
+  font-size: 17px;
+  line-height: 1.36;
+  min-height: 45px;
+}
+.replay3 .row {
+  font-size: 14px;
+  margin-top: 13px;
+}
+.replay3 .track {
+  height: 6px;
+}
+.replay3 .track i {
+  background: #087c74;
+}
+#scrub {
+  flex: 1;
+  min-width: 105px;
+  accent-color: #087c74;
+}
+.job3 .error {
+  color: #be411d;
+}
+#contest {
+  min-width: 0;
+}
+#contest code {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.match3 .inset {
+  margin: 0;
+}
+.g3link {
+  color: #09756e;
+  font-weight: 600;
+  font-size: 14px;
+}
+@media (min-width: 1101px) and (max-width: 1300px) {
+  .bar {
+    gap: 12px;
+  }
+  .health {
+    display: none;
+  }
+  nav {
+    gap: 13px;
+  }
+  nav a {
+    font-size: 13px;
+  }
+  .brand {
+    font-size: 18px;
+  }
+}
+@media (max-width: 1100px) {
+  .match3 {
+    grid-template-columns: 1fr;
+  }
+  nav.open {
+    z-index: 12;
+  }
+  .rate3 {
+    grid-column: 1/-1;
+  }
+  .rail3 {
+    gap: 10px;
+  }
+}
+@media (max-width: 800px) {
+  .facts3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .rail3 {
+    gap: 10px 14px;
+  }
+  .engine3 {
+    width: 100%;
+  }
+  .engine3 select {
+    flex: 1;
+  }
+  .rail3 > .toggle {
+    margin-left: 0;
+  }
+  .head > .actions {
+    flex-wrap: wrap;
+  }
+  .choice3 {
+    grid-template-columns: 1fr;
+  }
+  .over3 {
+    margin: 0 12px;
+  }
+  .over3 select {
+    padding: 5px;
+  }
+  .model {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+}
+@media (max-width: 500px) {
+  .rail3 {
+    font-size: 12px;
+  }
+  .head .picker {
+    width: 100%;
+    max-width: 100%;
+  }
+  .head > .actions {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .head .picker select {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .engine3 select {
+    font-size: 14px;
+  }
+  .line3 {
+    gap: 8px;
+  }
+  .line3 select {
+    font-size: 14px;
+  }
+  .model {
+    font-size: 14px;
+  }
+  .inference {
+    max-width: 100%;
+  }
+  .facts3 strong {
+    font-size: 15px;
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "recordings": [
+    {
+      "recording_id": "example-ill-river",
+      "file": "../assets/recordings/ill-river.webm",
+      "split": "locked-test",
+      "source": "https://commons.wikimedia.org/wiki/File:2018-01_Ill_flood_drone.webm",
+      "location": "Ill River near Colmar and Houssen, France",
+      "date": "2018-01",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "title": "Ill River aerial pass",
+      "credit": "Antoine Lamielle",
+      "description": "A single aerial shot from a January 2018 recording near Colmar and Houssen, France.",
+      "changes": "Selected 66.124–84.084 s of the Wikimedia Commons 480p VP9 rendition. Audio and container metadata removed. Original video packets retained, with the playback clock reset to zero.",
+      "limitations": "The full release combines several shots. This selection retains one shot at 854 × 480. The source is not a complete flight record.",
+      "sha256": "e848b5492ed69c36b4d4063f1b69653b77769fdc5b5cf0f58f2bda5263adb058",
+      "review": {
+        "annotation_source": "blinded AI visual review",
+        "source_lock": "1463350b88d7672df27af2ee01b1d9f1af08d3dbd6ecf8b7d4f6355c010850ce",
+        "scope": [
+          "flooded_areas"
+        ],
+        "normal": [
+          [
+            13.96,
+            17.96
+          ]
+        ],
+        "events": [
+          {
+            "id": "inundated-pasture",
+            "label": "flooded_areas",
+            "clear": [
+              [
+                0,
+                8.84
+              ]
+            ],
+            "uncertain": [
+              [
+                8.84,
+                13.96
+              ]
+            ],
+            "crop": [
+              [
+                0,
+                8.76
+              ]
+            ],
+            "crop_uncertain": [
+              [
+                8.76,
+                13.96
+              ]
+            ],
+            "confidence": null
+          }
+        ]
+      }
+    },
+    {
+      "recording_id": "example-austin",
+      "file": "../assets/recordings/austin.webm",
+      "split": "locked-test",
+      "source": "https://commons.wikimedia.org/wiki/File:Austin,_Texas_filmed_with_a_drone.webm",
+      "location": "Austin, Texas, USA",
+      "date": "2013-11-08",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "title": "Austin neighborhood ascent",
+      "credit": "Lars Plougmann",
+      "description": "The drone rises from a court past tree cover to views of nearby streets and the skyline.",
+      "changes": "Unmodified Wikimedia Commons WebM file.",
+      "limitations": "No apparent transition in sampled frames. A locked flood-only review found no clear flooding. Other emergencies remain unscored.",
+      "sha256": "311b7e44698fef24e970af3d545e6655c6608e79c7c247b6240c9252aad898e4",
+      "review": {
+        "annotation_source": "blinded AI visual review",
+        "source_lock": "1463350b88d7672df27af2ee01b1d9f1af08d3dbd6ecf8b7d4f6355c010850ce",
+        "scope": [
+          "flooded_areas"
+        ],
+        "normal": [
+          [
+            0,
+            52.519
+          ]
+        ],
+        "events": []
+      }
+    }
+  ]
+}

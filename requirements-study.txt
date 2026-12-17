@@ -1,0 +1,9 @@
+# Optional local Generation 3 runtime, pinned to the existing Mac installation.
+# The web service's base installation stays independent.
+-r requirements.txt
+scipy==1.16.3
+pandas==2.3.3
+scikit-learn==1.7.2
+opencv-python==5.0.0.93
+# Only the earlier AIDER + LADI adapter needs CPU PyTorch.
+torch==2.13.0

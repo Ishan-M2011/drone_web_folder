@@ -3,6 +3,9 @@
 import base64
 import io
 import math
+import bisect
+import os
+import json
 import secrets
 from functools import lru_cache
 from threading import BoundedSemaphore, Lock
@@ -15,7 +18,8 @@ from typing import Literal
 
 from . import recordings, people, aerial_assets
 from .core import model, read, BUILD, ROOT
-from .observations import Observer, MODES
+from .observations import MODES
+from . import generations, imports, measures
 from .assessment import assess
 
 router = APIRouter(prefix="/api/live")
@@ -69,6 +73,8 @@ class Calibration(Strict):
 class Settings(Strict):
     mode: Literal["video", "map"] = "video"
     source: str = Field(default="F01", max_length=45)
+    model_id: str = Field(default="aider", max_length=32)
+    reveal: bool = True
     strategy: Literal["grid", "bayes", "mcts"] = "grid"
     seed: int = Field(default=42, ge=0, le=999999)
     method: Literal["center", "full", "tiles", "multi", "region", "smooth"] = "center"
@@ -79,7 +85,30 @@ class Settings(Strict):
     calibration: Calibration = Field(default_factory=Calibration)
 
 
+def imported():
+    return [] if os.getenv("RENDER") else imports.catalog()
+
+
+def recording_preview(key, t):
+    if key.startswith("U"):
+        return imports.preview(key, t)
+    return recordings.preview(key, t)
+
+
+def summary(record, rows):
+    return measures.summarize(
+        record,
+        rows,
+        imports.reference(record["id"]) if record.get("group") == "imported" else None,
+    )
+
+
 def media(alias):
+    if alias.startswith("U"):
+        for rec in imported():
+            if rec["id"] == alias and rec["available"]:
+                return rec
+        raise HTTPException(404, "Recording unavailable")
     key = ALIASES.get(alias)
     entry = next(
         (r for r in recordings.catalog() if r["id"] == key and r["available"]), None
@@ -131,9 +160,38 @@ def catalog():
         for code, key in ALIASES.items()
         if key in data and data[key]["available"]
     ]
+    for n, item in enumerate(imported(), 1):
+        if item["available"]:
+            videos.append(
+                dict(
+                    code=item["id"],
+                    location="Local flight " + str(n),
+                    date="Private",
+                    credit="Local recording",
+                    license="Local use",
+                    license_url=None,
+                    imported=True,
+                    **{
+                        k: item[k]
+                        for k in (
+                            "duration_s",
+                            "width",
+                            "height",
+                            "format",
+                            "browser_playable",
+                        )
+                    },
+                )
+            )
     info = model().info
+    models = generations.registry()
     return dict(
         flights=videos,
+        models=models,
+        default_model="g3"
+        if any(x["id"] == "g3" and x["available"] for x in models)
+        else "aider",
+        uploads=not os.getenv("RENDER"),
         scenes=aerial_assets.scenes(),
         methods=MODES,
         detectors=people.available(),
@@ -155,18 +213,27 @@ def catalog():
 @router.get("/inventory")
 def inventory():
     data = {row["id"]: row for row in recordings.catalog()}
-    return [dict(code=k, **data[v]) for k, v in ALIASES.items()]
+    return [dict(code=k, **data[v]) for k, v in ALIASES.items()] + imported()
 
 
 @router.get("/stream/{alias}")
 def stream(alias: str):
     rec = media(alias)
-    return FileResponse(recordings.path_for(rec["id"]), media_type=rec["mime_type"])
+    path = (
+        imports.path_for(rec["id"])
+        if rec["group"] == "imported"
+        else recordings.path_for(rec["id"])
+    )
+    return FileResponse(
+        path,
+        media_type=rec["mime_type"],
+        headers={"Cache-Control": "private, no-store"},
+    )
 
 
 @lru_cache(maxsize=6)
 def _poster(key):
-    return encode(recordings.preview(key, 0)[0], "JPEG")
+    return encode(recording_preview(key, 0)[0], "JPEG")
 
 
 @router.get("/poster/{alias}")
@@ -212,28 +279,82 @@ def reports():
     return evidence
 
 
+def imported_samples(record):
+    """Mirror private_replay's time-grid tolerance on the first displayed PTS."""
+    with imports._open(imports.path_for(record["id"]), "." + record["format"]) as file:
+        stream = imports._video(file)
+        n = 0
+        previous = -1
+        for i, frame in enumerate(file.decode(stream)):
+            stamp = float((frame.pts - record["start_pts"]) * frame.time_base)
+            if stamp <= previous or not math.isfinite(stamp):
+                raise ValueError("Source clock changed")
+            previous = stamp
+            if stamp + 1e-6 < n:
+                continue
+            image = frame.to_image(threads=1)
+            if record["rotation"]:
+                image = image.rotate(-record["rotation"], expand=True)
+            yield image, stamp, i
+            n = max(n + 1, math.floor(stamp) + 1)
+
+
+def compact(geo):
+    return (
+        {
+            k: v
+            for k, v in geo.items()
+            if k not in ("heatmap", "coverage_grid", "ai_grid")
+        }
+        if geo
+        else None
+    )
+
+
 class Session:
     def __init__(self, cfg):
         self.cfg = cfg
         self.lock = Lock()
         self.touched = monotonic()
         self.rows = []
-        self.finished = False
-        self.cancelled = False
-        self.frame = None
-        self.reader = None
-        self.search = None
-        self.record = None
-        self.watch = Observer(
-            cfg.method, cfg.threshold, cfg.confirmations, cfg.detector
+        self.finished = self.cancelled = False
+        self.frame = self.reader = self.search = self.record = None
+        self.failure = None
+        self.model_info = next(
+            (
+                m
+                for m in generations.registry()
+                if m["id"] == cfg.model_id and m["available"]
+            ),
+            None,
         )
+        if not self.model_info:
+            raise ValueError("Choose an installed, verified system")
+        if cfg.model_id != "aider" and (
+            cfg.hz != 1
+            or cfg.detector
+            or cfg.method != "center"
+            or cfg.confirmations != 2
+            or cfg.threshold != 0.75
+        ):
+            raise ValueError(
+                "The selected study system requires its frozen policy and cadence"
+            )
         if cfg.detector and not any(
             i["id"] == cfg.detector for i in people.available()
         ):
             raise ValueError("Detector unavailable")
+        private = False
         if cfg.mode == "video":
             self.record = media(cfg.source)
-            self.reader = recordings.Flight(self.record["id"], cfg.hz)
+            private = self.record["group"] == "imported"
+            if private and cfg.hz != 1:
+                raise ValueError("Imported recordings use the study cadence of 1 Hz")
+            self.reader = (
+                imported_samples(self.record)
+                if private
+                else recordings.Flight(self.record["id"], cfg.hz)
+            )
             self.limit = self.record["duration_s"]
             self.delay = 0.25
         else:
@@ -244,62 +365,181 @@ class Session:
             self.search = Search(cfg.source, cfg.strategy, cfg.seed, opts)
             self.limit = opts["budget_s"]
             self.delay = opts["delay_s"]
+        self.watch = generations.Pipeline(
+            cfg.model_id,
+            route=bool(self.search),
+            private=private,
+            method=cfg.method,
+            threshold=cfg.threshold,
+            confirmations=cfg.confirmations,
+            detector=cfg.detector,
+        )
+
+    def experiment_record(self):
+        if self.record:
+            return self.record
+        import hashlib
+
+        src = aerial_assets.record(self.cfg.source)
+        fingerprint = hashlib.sha256(
+            json.dumps(src, sort_keys=True).encode()
+        ).hexdigest()
+        return dict(
+            id=self.cfg.source,
+            group="map",
+            sha256=fingerprint,
+            duration_s=self.limit,
+            strategy=self.cfg.strategy,
+            seed=self.cfg.seed,
+            calibration=self.cfg.calibration.model_dump(),
+        )
 
     def close(self):
         if self.reader:
             self.reader.close()
             self.reader = None
+        self.watch.close()
         self.frame = None
+
+    def report(self, reveal):
+        record = self.experiment_record()
+        allowed = reveal and self.finished and not self.failure
+        shown = (
+            record
+            if allowed
+            else dict(
+                code=self.cfg.source, duration_s=self.limit, sha256=record["sha256"]
+            )
+        )
+        return dict(
+            record=shown,
+            settings=self.cfg.model_dump(),
+            models={
+                self.cfg.model_id: dict(
+                    status="failed"
+                    if self.failure
+                    else "complete"
+                    if self.finished
+                    else "partial",
+                    error=self.failure,
+                    info=self.model_info,
+                    rows=self.rows,
+                    summary=summary(record, self.rows) if allowed else None,
+                )
+            },
+        )
 
     def finish(self):
         self.finished = True
+        # Release the decoder and temporal state, retaining one inspector still
+        # until explicit close or idle expiry. Never decode additional frames.
+        last_frame = self.frame
         self.close()
-        return dict(
+        self.frame = last_frame
+        result = dict(
             done=True,
             observations=len(self.rows),
-            review=assess(self.record, self.rows)
-            if self.record and self.rows
-            else None,
-            source=self.record,
+            review=None,
+            source=None,
+            summary=None,
         )
+        if self.cfg.reveal and self.rows and not self.failure:
+            result["summary"] = summary(self.experiment_record(), self.rows)
+            result["source"] = self.record
+            if (
+                self.record
+                and self.cfg.model_id == "aider"
+                and self.record["group"] != "imported"
+            ):
+                result["review"] = assess(self.record, self.rows)
+        return result
 
-    def step(self):
+    def step(self, visuals=True):
         if self.finished or (self.search and self.search.done):
             return self.finish()
         if self.search:
             t = self.search.elapsed_s
             im = self.search.observe()
             frame = len(self.rows)
+            shot = 0
         else:
             try:
                 im, t, frame = next(self.reader)
             except StopIteration:
                 return self.finish()
-        row, inputs, aux = self.watch.inspect(im, t, delay=self.delay, limit=self.limit)
+            shot = bisect.bisect_right(self.record.get("cuts", []), t)
+        try:
+            data = self.watch.inspect(
+                im, t, delay=self.delay, limit=self.limit, shot=shot, visuals=visuals
+            )
+        except Exception:
+            self.failure = "Inference interrupted"
+            self.rows.append(
+                dict(
+                    model_id=self.cfg.model_id,
+                    frame=frame,
+                    time_s=t,
+                    shot=shot,
+                    index=len(self.rows),
+                    source_sha256=generations.checksum(im),
+                    error=self.failure,
+                    scores=None,
+                    alerts=[],
+                )
+            )
+            raise
+        row = data["measurement"]
         row.update(frame=frame, index=len(self.rows))
         geo = None
         if self.search:
+            # The existing planner consumes 1 - normal. Multi-label evidence uses
+            # the largest independent emergency probability, without normalizing.
+            if self.cfg.model_id == "aider":
+                strength = 1 - row["scores"]["normal"]
+            else:
+                strength = max(row["scores"][k] for k in generations.TARGETS)
             geo = self.search.advance(
-                row["scores"],
+                {"normal": 1 - strength},
                 row["raw"][row["selected"]]["box"],
                 input_boxes=[v["box"] for v in row["raw"]],
             )
+            geo["evidence_strength"] = strength
             row["alerts"] = [dict(a, position=geo["position"]) for a in row["alerts"]]
-        self.rows.append(
-            {k: row[k] for k in ("mode", "frame", "time_s", "winner", "alerts")}
-        )
+        self.rows.append(dict(**row, geo=compact(geo)))
         self.frame = im
-        # Never allow a sequence of camera moves or a stale client to allocate unbounded memory.
         if len(self.rows) >= max(8, math.ceil(self.limit * self.cfg.hz) + 2):
             raise ValueError("Flight exceeded expected source timing")
+        if not visuals:
+            return dict(done=False, measurement=row, geo=geo)
+        aux = data["aux"]
         return dict(
             done=False,
             measurement=row,
             geo=geo,
             camera=uri(im, "JPEG"),
-            inputs=[uri(v) for v in inputs],
+            overlays=data["overlays"],
+            inputs=[v if isinstance(v, str) else uri(v) for v in data["inputs"]],
             detector_input=uri(aux) if aux else None,
         )
+
+
+@router.get("/result/{key}")
+def results(key: str, reveal: bool = False, fmt: Literal["json", "csv"] = "json"):
+    f = acquire(key)
+    try:
+        result = f.report(reveal)
+        if fmt == "csv":
+            return Response(
+                measures.csv_export(result),
+                media_type="text/csv",
+                headers={
+                    "Content-Disposition": 'attachment; filename="observations.csv"'
+                },
+            )
+        return result
+    finally:
+        f.touched = monotonic()
+        release(f, key)
 
 
 def expire():
@@ -358,12 +598,15 @@ def step(key: str, index: int):
             raise HTTPException(409, "Stale observation index")
         with work:
             return f.step()
-    except (OSError, ValueError):
+    except (OSError, ValueError, RuntimeError) as err:
+        f.failure = "Incomplete flight"
         f.close()
         f.finished = True
         raise HTTPException(
             422,
-            "Source could not be processed. Check the installed assets and calibration.",
+            str(err)
+            if isinstance(err, ValueError) and "/" not in str(err)
+            else "Source could not be processed. Check the installed assets and calibration.",
         ) from None
     finally:
         f.touched = monotonic()
